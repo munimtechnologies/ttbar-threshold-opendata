@@ -1,0 +1,118 @@
+===== setup-01-pip: pip install -q -r requirements.txt
+
+===== run-01-cd: cd /work && python -m py_compile toposhape_core.py toposhape_job.py test_toposhape_core.py && python -m unittest -v test_toposhape_core > /out/tests.txt 2>&1; rc=$?; cat /out/tests.txt; exit $rc
+test_asym_error_unweighted_binomial (test_toposhape_core.TestCore.test_asym_error_unweighted_binomial) ... ok
+test_delta_phi_range (test_toposhape_core.TestCore.test_delta_phi_range) ... ok
+test_diff_component (test_toposhape_core.TestCore.test_diff_component) ... ok
+test_frozen_constants (test_toposhape_core.TestCore.test_frozen_constants) ... ok
+test_gate (test_toposhape_core.TestCore.test_gate) ... ok
+test_grade_uses_frozen_measured (test_toposhape_core.TestCore.test_grade_uses_frozen_measured) ... ok
+test_inv_mass (test_toposhape_core.TestCore.test_inv_mass) ... ok
+test_mbin_overflow (test_toposhape_core.TestCore.test_mbin_overflow) ... ok
+test_mix_shift_identity (test_toposhape_core.TestCore.test_mix_shift_identity) ... ok
+test_predict_region (test_toposhape_core.TestCore.test_predict_region) ... ok
+test_quantile_bin_like_ttthresh (test_toposhape_core.TestCore.test_quantile_bin_like_ttthresh) ... ok
+test_region_sl_and_asym (test_toposhape_core.TestCore.test_region_sl_and_asym) ... ok
+test_regions_match_ttthresh_scheme (test_toposhape_core.TestCore.test_regions_match_ttthresh_scheme) ... ok
+test_verdict_boundaries (test_toposhape_core.TestCore.test_verdict_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.033s
+
+OK
+
+===== run-02-cd: cd /work && pip freeze | grep -iE '^(numpy|pythia8mc)==' | tee /out/versions.txt && sha256sum toposhape_core.py toposhape_job.py test_toposhape_core.py PREREG-TOPO-v0.2.md requirements.txt | tee /out/
+numpy==2.5.5
+pythia8mc==8.318.3
+681acadb2c6ce05f30b197d07f152459d63a708b2b3a95b711991972c23bcc49  toposhape_core.py
+b2d3db21cd76e1b236c50d24c38330c2d4830dcb8e745e8e8f9cbcb57f8a1467  toposhape_job.py
+c6da062b325e50a57e9940275a9b8ae3e3fd9dcac1c46792d9538d35dca40112  test_toposhape_core.py
+69d76eb5cd2644013004716934fbff7f51c87f88d9e98e3c6ab93700dbbd8ddd  PREREG-TOPO-v0.2.md
+08a8b96608187fd5c4741f83e52cf9fc4c88e36b171a1a8de04172cbc21f81da  requirements.txt
+
+===== run-03-cd: cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python toposhape_job.py --probe --n-events 300 --out-dir /out/probe > /out/probe.txt 2>&1; rc=$?; grep -E '^TOPO_' /out/probe.txt
+TOPO_START toposhape_job 0.1.0 core 0.1.0 pythia8mc 8.318.3 numpy 2.5.5
+TOPO_PROBE born settings_ok=True bad=[] error= model_read=0 n_ok=300 n_pass=54 n_eneg=0 e_available=True sigma_gen_pb=24.017903884298867
+TOPO_PROBE thr3ps settings_ok=True bad=[] error= model_read=3 n_ok=300 n_pass=58 n_eneg=7 e_available=True sigma_gen_pb=5.747577437397303
+TOPO_PROBE thr1 settings_ok=True bad=[] error= model_read=1 n_ok=300 n_pass=42 n_eneg=0 e_available=True sigma_gen_pb=5.768126273435378
+TOPO_PROBE thr3 settings_ok=True bad=[] error= model_read=3 n_ok=300 n_pass=58 n_eneg=14 e_available=True sigma_gen_pb=6.209106290694097
+TOPO_PROBE_VERDICT OK
+    29         21  g                   62    22    22     0     0   101   104      6.571      5.409  -1241.732   1241.761      0.000
+    30         21  g                   62    23    23     0     0   102   105      0.815     -6.808     28.315     29.133      0.000
+    31          2  u                   62    24    24     0     0   105     0      0.520      2.329   1151.677   1151.680      0.330
+    32       2101  ud_0                63     1     0     0     0     0   101     -0.699      0.710   5079.112   5079.112      0.579
+    33          2  u                   63     2     0     0     0   104     0     -0.782      0.872      0.564      1.341      0.330
+    34       2103  ud_1                63     2     0     0     0     0   102     -1.299     -0.154  -5116.703   5116.703      0.771
+    35         24  (W+)               -22    27     0    39    40     0     0    -20.565     82.172     19.260    120.458     83.450
+    36          5  b                   23    27     0     0     0   103     0    -31.791    -54.758      9.422     64.195      4.800
+    37        -24  (W-)               -22    28     0    41    42     0     0    -29.199    -42.461     72.359    117.959     77.609
+    38         -5  bbar                23    28     0     0     0     0   103     76.429     12.689     -2.274     77.657      4.800
+    39        -13  mu+                 23    35     0     0     0     0     0     -1.754      1.619     35.984     36.063      0.106
+    40         14  nu_mu               23    35     0     0     0     0     0    -18.811     80.554    -16.724     84.395      0.000
+    41         11  e-                  23    37     0     0     0     0     0      2.797    -32.453     77.478     84.047      0.001
+    42        -12  nu_ebar             23    37     0     0     0     0     0    -31.995    -10.008     -5.119     33.913      0.000
+                                   Charge sum:  2.000           Momentum sum:      0.000      0.000      0.000  13000.000  13000.000
+
+ --------  End PYTHIA Event Listing  -----------------------------------------------------------------------------------------------
+ PYTHIA Warning in PhaseSpace::trialKin123: maximum for cross section violated
+TOPO_PROBE thr3 settings_ok=True bad=[] error= model_read=3 n_ok=300 n_pass=58 n_eneg=14 e_available=True sigma_gen_pb=6.209106290694097
+TOPO_PROBE_VERDICT OK
+
+===== run-04-cd: cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python toposhape_job.py --n-events 300000 --workers 2 --out-dir /out > /out/run.txt 2>&1; rc=$?; grep -E '^TOPO_' /out/run.txt; t
+TOPO_START toposhape_job 0.1.0 core 0.1.0 pythia8mc 8.318.3 numpy 2.5.5
+TOPO_MEASURED blob_sha1=f775f678b0ff7ad52de6c5ca4e044b334a29e395 sha256=95bd94f2945c04672434cb906e12b8aac12fb7d58a51f6e67fdf2e39f0428fcb bytes=9905
+TOPO_MEASURED_CHECK frozen values match
+TOPO_SAMPLE born sigma_gen_pb=24.1617 n_ok=300000 n_fail=0 n_pass=54889 n_eneg=0 sum_w_eneg=0 e_available=True w_max=1.000 settings_ok=True s=68
+TOPO_SAMPLE thr3ps sigma_gen_pb=6.05574 n_ok=300000 n_fail=0 n_pass=52209 n_eneg=9354 sum_w_eneg=10524.6 e_available=True w_max=4.231 settings_ok=True s=72
+TOPO_SAMPLE thr1 sigma_gen_pb=5.84686 n_ok=300000 n_fail=0 n_pass=52059 n_eneg=0 sum_w_eneg=0 e_available=True w_max=1.000 settings_ok=True s=83
+TOPO_SAMPLE thr3 sigma_gen_pb=6.04965 n_ok=300000 n_fail=0 n_pass=52444 n_eneg=9549 sum_w_eneg=10707.9 e_available=True w_max=3.989 settings_ok=True s=92
+TOPO_GATE PASS mode=E rC=0.00876 sigma_c_gen_pb=0.21162 n_c_pass=1510 n_born_pass=54889 
+TOPO_REGION T parton_m=[0.0,255.0) acc_sm=0.03817 acc_c=0.14163 A_C=0.4746+-0.0252 A_SM_ref=-0.0231 f=0.03982 dA_pred=0.01982+-0.00100 measured_dA=0.01698
+TOPO_SCAN T 4.0:0.00872 6.5:0.01402 9.3:0.01982 13.1:0.02747
+TOPO_REGION C parton_m=[325.0,inf) acc_sm=0.08892 acc_c=0.00000 A_C=nan+-nan A_SM_ref=-0.4649 f=nan dA_pred=nan+-nan measured_dA=0.00733
+TOPO_SCAN C 4.0:nan 6.5:nan 9.3:nan 13.1:nan
+TOPO_REGION incl parton_m=[0.0,inf) acc_sm=0.18296 acc_c=0.16425 A_C=0.4478+-0.0238 A_SM_ref=-0.3003 f=0.00993 dA_pred=0.00743+-0.00024 measured_dA=0.01316
+TOPO_SCAN incl 4.0:0.00321 6.5:0.00521 9.3:0.00743 13.1:0.01043
+TOPO_REGION B1 parton_m=[0.0,255.0) acc_sm=0.03817 acc_c=0.14163 A_C=0.4746+-0.0252 A_SM_ref=-0.0231 f=0.03982 dA_pred=0.01982+-0.00100 measured_dA=0.01698
+TOPO_SCAN B1 4.0:0.00872 6.5:0.01402 9.3:0.01982 13.1:0.02747
+TOPO_REGION B2 parton_m=[255.0,300.0) acc_sm=0.03754 acc_c=0.02242 A_C=0.2826+-0.0688 A_SM_ref=-0.1897 f=0.00663 dA_pred=0.00313+-0.00046 measured_dA=0.00276
+TOPO_SCAN B2 4.0:0.00135 6.5:0.00219 9.3:0.00313 13.1:0.00440
+TOPO_REGION B3 parton_m=[300.0,390.0) acc_sm=0.05411 acc_c=0.00019 A_C=0.0000+-0.7071 A_SM_ref=-0.3692 f=0.00004 dA_pred=0.00001+-0.00003 measured_dA=0.00567
+TOPO_SCAN B3 4.0:0.00001 6.5:0.00001 9.3:0.00001 13.1:0.00002
+TOPO_REGION B4 parton_m=[390.0,inf) acc_sm=0.05314 acc_c=0.00000 A_C=nan+-nan A_SM_ref=-0.5048 f=nan dA_pred=nan+-nan measured_dA=0.00570
+TOPO_SCAN B4 4.0:nan 6.5:nan 9.3:nan 13.1:nan
+TOPO_H1 {"R_incl": 0.5649856607351493, "verdict": "EXPLAINS PART"}
+TOPO_H2 {"Z_res": 1.1293310562030332, "residual": 0.005722686272579108, "verdict": "REDUCED"}
+TOPO_H3 {"P_C": NaN, "measured_C": 0.007328030488733928, "verdict": "NOT GRADABLE"}
+TOPO_H4 {"R_T": 1.1670874563843072, "verdict": "EXPLAINS MOST"}
+TOPO_DONE total_s=165
+    42        -12  nu_ebar             23    37     0     0     0     0     0    -31.995    -10.008     -5.119     33.913      0.000
+                                   Charge sum:  2.000           Momentum sum:      0.000      0.000      0.000  13000.000  13000.000
+
+ --------  End PYTHIA Event Listing  -----------------------------------------------------------------------------------------------
+ PYTHIA Warning in PhaseSpace::trialKin123: maximum for cross section violated
+ PYTHIA Warning in SimpleSpaceShower::pT2nextQCD: weight above unity
+TOPO_SAMPLE born sigma_gen_pb=24.1617 n_ok=300000 n_fail=0 n_pass=54889 n_eneg=0 sum_w_eneg=0 e_available=True w_max=1.000 settings_ok=True s=68
+TOPO_SAMPLE thr3ps sigma_gen_pb=6.05574 n_ok=300000 n_fail=0 n_pass=52209 n_eneg=9354 sum_w_eneg=10524.6 e_available=True w_max=4.231 settings_ok=True s=72
+TOPO_SAMPLE thr1 sigma_gen_pb=5.84686 n_ok=300000 n_fail=0 n_pass=52059 n_eneg=0 sum_w_eneg=0 e_available=True w_max=1.000 settings_ok=True s=83
+TOPO_SAMPLE thr3 sigma_gen_pb=6.04965 n_ok=300000 n_fail=0 n_pass=52444 n_eneg=9549 sum_w_eneg=10707.9 e_available=True w_max=3.989 settings_ok=True s=92
+TOPO_GATE PASS mode=E rC=0.00876 sigma_c_gen_pb=0.21162 n_c_pass=1510 n_born_pass=54889 
+TOPO_REGION T parton_m=[0.0,255.0) acc_sm=0.03817 acc_c=0.14163 A_C=0.4746+-0.0252 A_SM_ref=-0.0231 f=0.03982 dA_pred=0.01982+-0.00100 measured_dA=0.01698
+TOPO_SCAN T 4.0:0.00872 6.5:0.01402 9.3:0.01982 13.1:0.02747
+TOPO_REGION C parton_m=[325.0,inf) acc_sm=0.08892 acc_c=0.00000 A_C=nan+-nan A_SM_ref=-0.4649 f=nan dA_pred=nan+-nan measured_dA=0.00733
+TOPO_SCAN C 4.0:nan 6.5:nan 9.3:nan 13.1:nan
+TOPO_REGION incl parton_m=[0.0,inf) acc_sm=0.18296 acc_c=0.16425 A_C=0.4478+-0.0238 A_SM_ref=-0.3003 f=0.00993 dA_pred=0.00743+-0.00024 measured_dA=0.01316
+TOPO_SCAN incl 4.0:0.00321 6.5:0.00521 9.3:0.00743 13.1:0.01043
+TOPO_REGION B1 parton_m=[0.0,255.0) acc_sm=0.03817 acc_c=0.14163 A_C=0.4746+-0.0252 A_SM_ref=-0.0231 f=0.03982 dA_pred=0.01982+-0.00100 measured_dA=0.01698
+TOPO_SCAN B1 4.0:0.00872 6.5:0.01402 9.3:0.01982 13.1:0.02747
+TOPO_REGION B2 parton_m=[255.0,300.0) acc_sm=0.03754 acc_c=0.02242 A_C=0.2826+-0.0688 A_SM_ref=-0.1897 f=0.00663 dA_pred=0.00313+-0.00046 measured_dA=0.00276
+TOPO_SCAN B2 4.0:0.00135 6.5:0.00219 9.3:0.00313 13.1:0.00440
+TOPO_REGION B3 parton_m=[300.0,390.0) acc_sm=0.05411 acc_c=0.00019 A_C=0.0000+-0.7071 A_SM_ref=-0.3692 f=0.00004 dA_pred=0.00001+-0.00003 measured_dA=0.00567
+TOPO_SCAN B3 4.0:0.00001 6.5:0.00001 9.3:0.00001 13.1:0.00002
+TOPO_REGION B4 parton_m=[390.0,inf) acc_sm=0.05314 acc_c=0.00000 A_C=nan+-nan A_SM_ref=-0.5048 f=nan dA_pred=nan+-nan measured_dA=0.00570
+TOPO_SCAN B4 4.0:nan 6.5:nan 9.3:nan 13.1:nan
+TOPO_H1 {"R_incl": 0.5649856607351493, "verdict": "EXPLAINS PART"}
+TOPO_H2 {"Z_res": 1.1293310562030332, "residual": 0.005722686272579108, "verdict": "REDUCED"}
+TOPO_H3 {"P_C": NaN, "measured_C": 0.007328030488733928, "verdict": "NOT GRADABLE"}
+TOPO_H4 {"R_T": 1.1670874563843072, "verdict": "EXPLAINS MOST"}
+TOPO_DONE total_s=165

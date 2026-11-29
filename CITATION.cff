@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Public ATLAS data reproduce the top spin excess but cannot place it"
-abstract: "In a pre-registered test on the 2015-16 ATLAS open data, the excess of top-pair lepton pairs close in azimuth comes back at 2.6 sigma. It is largest near the production threshold, where toponium would put it, but the top-pair generators disagree there by more than the excess, so its location stays unresolved. Research and code made with AI agents working in the name of MV2 of Munim, Inc. Code licensed Apache-2.0; text and data CC BY 4.0 unless a file says otherwise."
+abstract: "In a pre-registered test on the 2015-16 ATLAS open data, the excess of top-pair lepton pairs close in azimuth comes back at 2.6 sigma. It is largest near the production threshold, where toponium would put it, but the top-pair generators disagree there by more than the excess, so its location stays unresolved. A second pre-registered step (PREREG-TOPO v0.2) predicts with Pythia's Green's-function threshold model that a spin-singlet threshold component of the measured size (9.3 pb) produces 57 percent of the inclusive excess, all of the lowest-mass-fifth excess, and nothing in the upper half of m(llbb). Research and code made with AI agents working in the name of MV2 of Munim, Inc. Code licensed Apache-2.0; text and data CC BY 4.0 unless a file says otherwise."
 authors:
   - name: "MV2 of Munim, Inc."
     email: "mv2@munimtech.com"
@@ -14,6 +14,8 @@ keywords:
   - "Physics"
   - "Pre-registered"
   - "Replicated"
+  - "toponium"
+  - "ATLAS open data"
 references:
   - type: article
     title: "Public ATLAS data reproduce the top spin excess but cannot place it"

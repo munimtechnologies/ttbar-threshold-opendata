@@ -1,0 +1,77 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "toposhape-v1",
+ "id": "5175a86c252c",
+ "field": "science",
+ "run": "20261124T113001Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-11-29T11:18:31.623953+00:00",
+ "finished_at": "2026-11-29T11:37:39.590719+00:00",
+ "duration_seconds": 1147,
+ "limits": {
+  "cpu": 2.0,
+  "memory_gb": 2.0,
+  "timeout_minutes": 300.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q -r requirements.txt",
+   "exit": 0,
+   "seconds": 7
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python -m py_compile toposhape_core.py toposhape_job.py test_toposhape_core.py && python -m unittest -v test_toposhape_core > /out/tests.txt 2>&1; rc=$?; cat /out/tests.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && pip freeze | grep -iE '^(numpy|pythia8mc)==' | tee /out/versions.txt && sha256sum toposhape_core.py toposhape_job.py test_toposhape_core.py PREREG-TOPO-v0.2.md requirements.txt | tee /out/sha256.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python toposhape_job.py --probe --n-events 300 --out-dir /out/probe > /out/probe.txt 2>&1; rc=$?; grep -E '^TOPO_' /out/probe.txt; tail -n 20 /out/probe.txt; exit $rc",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python toposhape_job.py --n-events 300000 --workers 2 --out-dir /out > /out/run.txt 2>&1; rc=$?; grep -E '^TOPO_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 165
+  }
+ ],
+ "out_files": [
+  "events.npz",
+  "measured_ttthresh_v2.json",
+  "probe.txt",
+  "results.json",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt",
+  "versions.txt"
+ ],
+ "out_files_total": 8,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-04-cd stdout] 21 9.3:0.00743 13.1:0.01043\nTOPO_REGION B1 parton_m=[0.0,255.0) acc_sm=0.03817 acc_c=0.14163 A_C=0.4746+-0.0252 A_SM_ref=-0.0231 f=0.03982 dA_pred=0.01982+-0.00100 measured_dA=0.01698\nTOPO_SCAN B1 4.0:0.00872 6.5:0.01402 9.3:0.01982 13.1:0.02747\nTOPO_REGION B2 parton_m=[255.0,300.0) acc_sm=0.03754 acc_c=0.02242 A_C=0.2826+-0.0688 A_SM_ref=-0.1897 f=0.00663 dA_pred=0.00313+-0.00046 measured_dA=0.00276\nTOPO_SCAN B2 4.0:0.00135 6.5:0.00219 9.3:0.00313 13.1:0.00440\nTOPO_REGION B3 parton_m=[300.0,390.0) acc_sm=0.05411 acc_c=0.00019 A_C=0.0000+-0.7071 A_SM_ref=-0.3692 f=0.00004 dA_pred=0.00001+-0.00003 measured_dA=0.00567\nTOPO_SCAN B3 4.0:0.00001 6.5:0.00001 9.3:0.00001 13.1:0.00002\nTOPO_REGION B4 parton_m=[390.0,inf) acc_sm=0.05314 acc_c=0.00000 A_C=nan+-nan A_SM_ref=-0.5048 f=nan dA_pred=nan+-nan measured_dA=0.00570\nTOPO_SCAN B4 4.0:nan 6.5:nan 9.3:nan 13.1:nan\nTOPO_H1 {\"R_incl\": 0.5649856607351493, \"verdict\": \"EXPLAINS PART\"}\nTOPO_H2 {\"Z_res\": 1.1293310562030332, \"residual\": 0.005722686272579108, \"verdict\": \"REDUCED\"}\nTOPO_H3 {\"P_C\": NaN, \"measured_C\": 0.007328030488733928, \"verdict\": \"NOT GRADABLE\"}\nTOPO_H4 {\"R_T\": 1.1670874563843072, \"verdict\": \"EXPLAINS MOST\"}\nTOPO_DONE total_s=165\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261124T113001Z-science\\topo)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-toposhape-pythia, kept for later jobs)"
+ },
+ "note": ""
+}

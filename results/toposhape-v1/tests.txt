@@ -1,0 +1,19 @@
+test_asym_error_unweighted_binomial (test_toposhape_core.TestCore.test_asym_error_unweighted_binomial) ... ok
+test_delta_phi_range (test_toposhape_core.TestCore.test_delta_phi_range) ... ok
+test_diff_component (test_toposhape_core.TestCore.test_diff_component) ... ok
+test_frozen_constants (test_toposhape_core.TestCore.test_frozen_constants) ... ok
+test_gate (test_toposhape_core.TestCore.test_gate) ... ok
+test_grade_uses_frozen_measured (test_toposhape_core.TestCore.test_grade_uses_frozen_measured) ... ok
+test_inv_mass (test_toposhape_core.TestCore.test_inv_mass) ... ok
+test_mbin_overflow (test_toposhape_core.TestCore.test_mbin_overflow) ... ok
+test_mix_shift_identity (test_toposhape_core.TestCore.test_mix_shift_identity) ... ok
+test_predict_region (test_toposhape_core.TestCore.test_predict_region) ... ok
+test_quantile_bin_like_ttthresh (test_toposhape_core.TestCore.test_quantile_bin_like_ttthresh) ... ok
+test_region_sl_and_asym (test_toposhape_core.TestCore.test_region_sl_and_asym) ... ok
+test_regions_match_ttthresh_scheme (test_toposhape_core.TestCore.test_regions_match_ttthresh_scheme) ... ok
+test_verdict_boundaries (test_toposhape_core.TestCore.test_verdict_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.033s
+
+OK
