@@ -1,0 +1,96 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "tsplit-keys-v1",
+ "id": "77119c10d669",
+ "field": "science",
+ "run": "20261126T043442Z-science",
+ "kind": "compete",
+ "status": "failed",
+ "reason": "run step exited 1",
+ "host": "dell",
+ "image": "python:3.12",
+ "started_at": "2026-11-28T23:04:17.224939+00:00",
+ "finished_at": "2026-11-28T23:54:39.895837+00:00",
+ "duration_seconds": 3022,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 2.0,
+  "timeout_minutes": 120.0
+ },
+ "peak_memory_gb": 1.68,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q -r requirements.txt",
+   "exit": 0,
+   "seconds": 11
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python -m py_compile keys_job.py prep.py test_keys_job.py && python -m unittest -v test_keys_job > /out/keys_tests.txt 2>&1; rc=$?; cat /out/keys_tests.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python prep.py --work /work > /out/prep.txt 2>&1; rc=$?; cat /out/prep.txt; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && python fix_ttthresh.py --dest /work/src --reqs /work/requirements.txt > /out/fix.txt 2>&1; rc=$?; cat /out/fix.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work/src && python -m unittest -v test_ttthresh_core > /out/tests_ttthresh.txt 2>&1; rc=$?; cat /out/tests_ttthresh.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work/tsplit && python -m unittest -v test_tsplit_core > /out/tests_tsplit.txt 2>&1; rc=$?; cat /out/tests_tsplit.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-06-cd",
+   "cmd": "cd /work && sha256sum keys_job.py prep.py test_keys_job.py requirements.txt fix_ttthresh.py src/ttthresh_core.py src/ttthresh_job.py tsplit/tsplit_core.py tsplit/test_tsplit_core.py | tee /out/sha256.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-07-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python keys_job.py --src /work/src --tsplit /work/tsplit --data-dir /data --out /out > /out/run.txt 2>&1; rc=$?; grep -E '^KEYS_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc",
+   "exit": 1,
+   "seconds": 2211
+  }
+ ],
+ "out_files": [
+  "fix.txt",
+  "keys_T.csv.gz",
+  "keys_summary.json",
+  "keys_tests.txt",
+  "prep.txt",
+  "run.txt",
+  "sha256.txt",
+  "tests_tsplit.txt",
+  "tests_ttthresh.txt"
+ ],
+ "out_files_total": 9,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-07-cd stdout] 1 S_T=8020.2050 L_T=8392.3563 sumw_os=77860.9161 n_T=37517 dup_T=0/0 dup_os=0/0 dsids=601491,601497\nTraceback (most recent call last):\n  File \"/work/keys_job.py\", line 239, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/work/keys_job.py\", line 226, in main\n    json.dump(summ, fh, indent=1, sort_keys=True)\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 179, in dump\n    for chunk in iterable:\n                 ^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/encoder.py\", line 432, in _iterencode\n    yield from _iterencode_dict(o, _current_indent_level)\n  File \"/usr/local/lib/python3.12/json/encoder.py\", line 406, in _iterencode_dict\n    yield from chunks\n  File \"/usr/local/lib/python3.12/json/encoder.py\", line 406, in _iterencode_dict\n    yield from chunks\n  File \"/usr/local/lib/python3.12/json/encoder.py\", line 406, in _iterencode_dict\n    yield from chunks\n  File \"/usr/local/lib/python3.12/json/encoder.py\", line 439, in _iterencode\n    o = _default(o)\n        ^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/encoder.py\", line 180, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\nTypeError: Object of type bool is not JSON serializable\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261126T043442Z-science\\tsplit-keys)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-atlas13tev25-2j2lmet30, kept for later jobs)"
+ },
+ "note": ""
+}
