@@ -1,10 +1,17 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""Unit tests for keys_job 0.1.0 and prep 0.1.0 (standard library only)."""
+"""Unit tests for keys_job 0.1.1 and prep 0.1.0 (standard library only).
+
+The first 9 tests are the 0.1.0 tests, unchanged. The rest cover the two 0.1.1 changes
+(AMENDMENT-0.2.4): JSON output of NumPy-like scalars, and the chunked keys parts."""
+import gzip
 import hashlib
+import json
 import math
 import os
+import shutil
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -70,6 +77,113 @@ class Prep(unittest.TestCase):
     def test_pinned_value(self):
         self.assertEqual(prep.PINNED["fix_ttthresh.py"][:8], "9c2bdd68")
         self.assertEqual(len(prep.PINNED["fix_ttthresh.py"]), 64)
+
+
+# ----------------------------------------------------------------------------- 0.1.1 tests
+class FakeBool:
+    """Stands in for numpy 2's np.bool_ (not a Python bool subclass; has .item())."""
+
+    def __init__(self, v):
+        self.v = v
+
+    def item(self):
+        return bool(self.v)
+
+
+class FakeArray:
+    def __init__(self, xs):
+        self.xs = xs
+
+    def item(self):
+        raise ValueError("can only convert an array of size 1")
+
+    def tolist(self):
+        return list(self.xs)
+
+
+class JsonFix(unittest.TestCase):
+    def test_version(self):
+        self.assertEqual(kj.VERSION, "0.1.1")
+
+    def test_plain_dump_fails_fixed_dump_works(self):
+        summ = {"G0": {"checks": {"pass": FakeBool(True), "yield": FakeBool(1)}},
+                "a": FakeArray([1, 2])}
+        with self.assertRaises(TypeError):
+            json.dumps(summ)                           # what 0.1.0 hit
+        s = json.dumps(summ, sort_keys=True, default=kj.json_default)
+        back = json.loads(s)
+        self.assertIs(back["G0"]["checks"]["pass"], True)
+        self.assertEqual(back["a"], [1, 2])
+
+    def test_unknown_still_raises(self):
+        with self.assertRaises(TypeError):
+            json.dumps({"x": object()}, default=kj.json_default)
+
+
+class KeysParts(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def _rows(self, n):
+        return [kj.csv_row(410470, 284500, 1000 + i, "nom", 0.0006 * (i + 1), 0.1 * i,
+                           100.0 + i, i % 2 == 0) for i in range(n)]
+
+    def _read(self, name):
+        with gzip.open(os.path.join(self.d, name), "rt", encoding="utf-8", newline="") as fh:
+            return fh.read()
+
+    def test_parts_rebuild_and_sha(self):
+        rows = self._rows(5)
+        kw = kj.KeysWriter(self.d, chunk_rows=2)
+        for r in rows:
+            kw.write_row(r)
+        info = kw.close()
+        full = kj.CSV_HEADER + "\n" + "".join(r + "\n" for r in rows)
+        self.assertEqual(self._read("keys_T.csv.gz"), full)
+        self.assertEqual(info["rows"], 5)
+        self.assertEqual([p["rows"] for p in info["parts"]], [2, 2, 1])
+        self.assertEqual([p["first_row"] for p in info["parts"]], [0, 2, 4])
+        texts = [self._read(p["file"]) for p in info["parts"]]
+        for t in texts:
+            self.assertTrue(t.startswith(kj.CSV_HEADER + "\n"))
+        self.assertEqual(kj.rebuild_from_parts(texts), full)
+        self.assertEqual(info["text_sha256"], hashlib.sha256(full.encode("utf-8")).hexdigest())
+
+    def test_exact_multiple_and_empty(self):
+        kw = kj.KeysWriter(self.d, chunk_rows=2)
+        for r in self._rows(4):
+            kw.write_row(r)
+        self.assertEqual([p["rows"] for p in kw.close()["parts"]], [2, 2])
+        d2 = os.path.join(self.d, "e")
+        os.makedirs(d2)
+        info = kj.KeysWriter(d2, chunk_rows=2).close()
+        self.assertEqual((info["rows"], info["parts"]), (0, []))
+
+    def test_gzip_mtime_zero_reproducible(self):
+        for sub in ("a", "b"):
+            os.makedirs(os.path.join(self.d, sub))
+            kw = kj.KeysWriter(os.path.join(self.d, sub), chunk_rows=3)
+            for r in self._rows(4):
+                kw.write_row(r)
+            kw.close()
+        with open(os.path.join(self.d, "a", "keys_T.csv.gz"), "rb") as fh:
+            a = fh.read()
+        with open(os.path.join(self.d, "b", "keys_T.csv.gz"), "rb") as fh:
+            b = fh.read()
+        self.assertEqual(a[4:8], b"\x00\x00\x00\x00")   # gzip MTIME field
+        self.assertEqual(a, b)
+
+    def test_chunk_size_under_commit_limit(self):
+        widest = kj.csv_row(601497, 999999, 18446744073709551615, "pth1", -1.23456789012e-05,
+                            3.141593, 1999.9999, False)
+        self.assertLess((len(widest) + 1) * kj.CHUNK_ROWS + 64, 2000000)
+
+    def test_rebuild_rejects_mixed_headers(self):
+        with self.assertRaises(ValueError):
+            kj.rebuild_from_parts(["h\n1\n", "x\n2\n"])
 
 
 if __name__ == "__main__":
