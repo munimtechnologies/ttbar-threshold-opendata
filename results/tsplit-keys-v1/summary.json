@@ -1,0 +1,116 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "tsplit-keys-v2",
+ "id": "c1faea35a210",
+ "field": "science",
+ "run": "20261129T021038Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "tango",
+ "image": "python:3.12",
+ "started_at": "2026-12-03T18:57:11.363508+00:00",
+ "finished_at": "2026-12-03T20:03:11.146510+00:00",
+ "duration_seconds": 3959,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 2.0,
+  "timeout_minutes": 120.0
+ },
+ "peak_memory_gb": 1.46,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q -r requirements.txt",
+   "exit": 0,
+   "seconds": 6
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python -m py_compile keys_job.py prep.py test_keys_job.py check_parts.py && python -m unittest -v test_keys_job > /out/keys_tests.txt 2>&1; rc=$?; cat /out/keys_tests.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python prep.py --work /work > /out/prep.txt 2>&1; rc=$?; cat /out/prep.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && python fix_ttthresh.py --dest /work/src --reqs /work/requirements.txt > /out/fix.txt 2>&1; rc=$?; cat /out/fix.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work/src && python -m unittest -v test_ttthresh_core > /out/tests_ttthresh.txt 2>&1; rc=$?; cat /out/tests_ttthresh.txt; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work/tsplit && python -m unittest -v test_tsplit_core > /out/tests_tsplit.txt 2>&1; rc=$?; cat /out/tests_tsplit.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-06-cd",
+   "cmd": "cd /work && sha256sum keys_job.py prep.py test_keys_job.py check_parts.py requirements.txt fix_ttthresh.py src/ttthresh_core.py src/ttthresh_job.py tsplit/tsplit_core.py tsplit/test_tsplit_core.py | tee /out/sha256.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-07-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python keys_job.py --src /work/src --tsplit /work/tsplit --data-dir /data --out /out > /out/run.txt 2>&1; rc=$?; grep -E '^KEYS_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 3446
+  },
+  {
+   "step": "run-08-cd",
+   "cmd": "cd /work && python check_parts.py --out /out > /out/parts.txt 2>&1; rc=$?; cat /out/parts.txt; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-09-cd",
+   "cmd": "cd /out && sha256sum keys_summary.json keys_T*.csv.gz | tee /out/out_sha256.txt",
+   "exit": 0,
+   "seconds": 0
+  }
+ ],
+ "out_files": [
+  "fix.txt",
+  "keys_T.csv.gz",
+  "keys_T_part0.csv.gz",
+  "keys_T_part1.csv.gz",
+  "keys_T_part2.csv.gz",
+  "keys_T_part3.csv.gz",
+  "keys_T_part4.csv.gz",
+  "keys_T_part5.csv.gz",
+  "keys_summary.json",
+  "keys_tests.txt",
+  "out_sha256.txt",
+  "parts.txt",
+  "prep.txt",
+  "run.txt",
+  "sha256.txt",
+  "tests_tsplit.txt",
+  "tests_ttthresh.txt"
+ ],
+ "out_files_total": 17,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-09-cd stdout] fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df  keys_summary.json\n76a8720c8280572dcac7ccd64bdbe26ba906f7fe3d4f5d9c13ad3d4c36a9dddf  keys_T.csv.gz\n097bb4c76e1766b80a323cc00d04eeb8bb7f23fe69bdfe9971d21a8e16fb10ad  keys_T_part0.csv.gz\n9deee8891f66a5d289b8b5066c07a00be4baf2dbda8d77fe9a1d5c69025e1333  keys_T_part1.csv.gz\nab43afe4781fb906df0a3f1f40a2ca2ec73ce7c807ac3af66bd0f61b046599e5  keys_T_part2.csv.gz\nb08e829d01377f6ae84d79db636274b148903f23f3f34cad535b81b839b6a1df  keys_T_part3.csv.gz\n0fe563d9e2fef021ea3ac2673cf33741707a7282e1df383e751f93c8a2d5e400  keys_T_part4.csv.gz\ndd7cde235584a1cc453bed74328b2aa8dffe2c140dffdc42e4de35220dc946d7  keys_T_part5.csv.gz\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261129T021038Z-science\\tsplit-keys)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-atlas13tev25-2j2lmet30, kept for later jobs)"
+ },
+ "note": ""
+}

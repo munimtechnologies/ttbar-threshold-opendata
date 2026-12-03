@@ -1,0 +1,7 @@
+PARTS_FILE keys_T_part0.csv.gz rows=20000 bytes=414298 OK
+PARTS_FILE keys_T_part1.csv.gz rows=20000 bytes=415340 OK
+PARTS_FILE keys_T_part2.csv.gz rows=20000 bytes=409214 OK
+PARTS_FILE keys_T_part3.csv.gz rows=20000 bytes=408452 OK
+PARTS_FILE keys_T_part4.csv.gz rows=20000 bytes=409286 OK
+PARTS_FILE keys_T_part5.csv.gz rows=1461 bytes=30811 OK
+PARTS_CHECK OK parts=6 rows=101461 full_text_sha256=c9c6a03d4580ed9309091470c89d8ebd1ff71bded0c0fb06350ef1397a44af3c {"rebuilt_equals_full": true, "rows_match_summary": true, "sha_matches_record": true}

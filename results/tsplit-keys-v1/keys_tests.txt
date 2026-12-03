@@ -1,0 +1,22 @@
+test_plain_dump_fails_fixed_dump_works (test_keys_job.JsonFix.test_plain_dump_fails_fixed_dump_works) ... ok
+test_unknown_still_raises (test_keys_job.JsonFix.test_unknown_still_raises) ... ok
+test_version (test_keys_job.JsonFix.test_version) ... ok
+test_chunk_size_under_commit_limit (test_keys_job.KeysParts.test_chunk_size_under_commit_limit) ... ok
+test_exact_multiple_and_empty (test_keys_job.KeysParts.test_exact_multiple_and_empty) ... ok
+test_gzip_mtime_zero_reproducible (test_keys_job.KeysParts.test_gzip_mtime_zero_reproducible) ... ok
+test_parts_rebuild_and_sha (test_keys_job.KeysParts.test_parts_rebuild_and_sha) ... ok
+test_rebuild_rejects_mixed_headers (test_keys_job.KeysParts.test_rebuild_rejects_mixed_headers) ... ok
+test_blob_sha1 (test_keys_job.Prep.test_blob_sha1) ... ok
+test_pin (test_keys_job.Prep.test_pin) ... ok
+test_pinned_value (test_keys_job.Prep.test_pinned_value) ... ok
+test_constants (test_keys_job.RegionAndShort.test_constants) ... ok
+test_region_t_edges (test_keys_job.RegionAndShort.test_region_t_edges) ... ok
+test_short_edges (test_keys_job.RegionAndShort.test_short_edges) ... ok
+test_bkg_and_close (test_keys_job.Rows.test_bkg_and_close) ... ok
+test_csv_row (test_keys_job.Rows.test_csv_row) ... ok
+test_duplicates (test_keys_job.Rows.test_duplicates) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.005s
+
+OK

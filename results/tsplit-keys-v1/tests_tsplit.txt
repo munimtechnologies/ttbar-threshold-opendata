@@ -1,0 +1,20 @@
+test_A_matches_totals (test_tsplit_core.TestTsplitCore.test_A_matches_totals) ... ok
+test_accumulate_and_bkg (test_tsplit_core.TestTsplitCore.test_accumulate_and_bkg) ... ok
+test_bootstrap_reproducible (test_tsplit_core.TestTsplitCore.test_bootstrap_reproducible) ... ok
+test_c_pieces_sum (test_tsplit_core.TestTsplitCore.test_c_pieces_sum) ... ok
+test_duplicates_dropped (test_tsplit_core.TestTsplitCore.test_duplicates_dropped) ... ok
+test_gates (test_tsplit_core.TestTsplitCore.test_gates) ... ok
+test_grades (test_tsplit_core.TestTsplitCore.test_grades) ... ok
+test_inv_mass (test_tsplit_core.TestTsplitCore.test_inv_mass) ... ok
+test_mass_bin_edges (test_tsplit_core.TestTsplitCore.test_mass_bin_edges) ... ok
+test_percentile_matches_numpy_linear (test_tsplit_core.TestTsplitCore.test_percentile_matches_numpy_linear) ... ok
+test_pick_tops_rules (test_tsplit_core.TestTsplitCore.test_pick_tops_rules) ... ok
+test_pure_angular (test_tsplit_core.TestTsplitCore.test_pure_angular) ... ok
+test_pure_composition (test_tsplit_core.TestTsplitCore.test_pure_composition) ... ok
+test_split_identity_random (test_tsplit_core.TestTsplitCore.test_split_identity_random) ... ok
+test_zero_delta_not_gradable (test_tsplit_core.TestTsplitCore.test_zero_delta_not_gradable) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.076s
+
+OK

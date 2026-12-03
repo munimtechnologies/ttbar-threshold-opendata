@@ -1,0 +1,16 @@
+KEYS_VERSIONS keys_job=0.1.1 ttthresh_job=0.1.1 ttthresh_core=0.1.0 tsplit_core=0.1.0 {"awkward": "2.15.1", "numpy": "2.5.5", "python": "3.12.16", "uproot": "5.7.8"}
+KEYS_FILE ttbar_nom ODEO_FEB2025_v0_2J2LMET30_mc_410470.PhPy8EG_A14_ttbar_hdamp258p75_nonallhad.2J2LMET30.root bytes=699911723 adler32=8d5c9cdd norm=0.000678039338617 n_os=197751 n_T=41906
+KEYS_XCHECK ttbar_nom flags S=9149.944082 L=9529.680614 sumw_os=88766.364310 | hist S=9149.944082 L=9529.680614 sumw_os=88766.364310 | OK
+KEYS_GROUP ttbar_nom S_T=9149.9441 L_T=9529.6806 sumw_os=88766.3643 n_T=41906 dup_T=0/0 dup_os=0/0 dsids=410470
+KEYS_FILE ttbar_ph7 ODEO_FEB2025_v0_2J2LMET30_mc_411233.PowhegHerwig7EvtGen_tt_hdamp258p75_713_SingleLep.2J2LMET30.root bytes=23696928 adler32=52259ab7 norm=0.00242492754041 n_os=67 n_T=19
+KEYS_FILE ttbar_ph7 ODEO_FEB2025_v0_2J2LMET30_mc_411234.PowhegHerwig7EvtGen_tt_hdamp258p75_713_dil.2J2LMET30.root bytes=322797239 adler32=f1b4568a norm=0.00115124514046 n_os=102033 n_T=22019
+KEYS_XCHECK ttbar_ph7 flags S=8156.687260 L=8821.824193 sumw_os=78942.458628 | hist S=8156.687260 L=8821.824193 sumw_os=78942.458628 | OK
+KEYS_GROUP ttbar_ph7 S_T=8156.6873 L_T=8821.8242 sumw_os=78942.4586 n_T=22038 dup_T=62/124 dup_os=1303/2615 dsids=411233,411234
+KEYS_FILE ttbar_pth1 ODEO_FEB2025_v0_2J2LMET30_mc_601491.PhPy8EG_A14_ttbar_pThard1_dil.2J2LMET30.root bytes=532828220 adler32=07fac77f norm=0.00066660794582 n_os=176120 n_T=37446
+KEYS_FILE ttbar_pth1 ODEO_FEB2025_v0_2J2LMET30_mc_601497.PhPy8EG_A14_ttbar_pThard1_singlelep.2J2LMET30.root bytes=89109540 adler32=db12047d norm=0.000677888104705 n_os=259 n_T=71
+KEYS_XCHECK ttbar_pth1 flags S=8020.204959 L=8392.356297 sumw_os=77860.916129 | hist S=8020.204959 L=8392.356297 sumw_os=77860.916129 | OK
+KEYS_GROUP ttbar_pth1 S_T=8020.2050 L_T=8392.3563 sumw_os=77860.9161 n_T=37517 dup_T=0/0 dup_os=0/0 dsids=601491,601497
+KEYS_PARTS rows=101461 parts=6 chunk_rows=20000 text_sha256=c9c6a03d4580ed9309091470c89d8ebd1ff71bded0c0fb06350ef1397a44af3c
+KEYS_G0 verdict=PASS ttbar_nom_os=88766.3643 (ref 88766.36) dS_tt=-993.2568 (ref -993.26) dL_tt=-707.8564 (ref -707.86) bkg_T=(373.3403, 444.8533) checks={"bkg_nonneg": true, "dL": true, "dS": true, "pass": true, "yield": true}
+KEYS_INFO_PTH1 {"dL_pred": -1137.3243176842025, "dL_tt": -1137.324317684177, "dS_pred": -1129.7391228826018, "dS_tt": -1129.73912288252}
+KEYS_DONE rows=101461 xcheck_all=True total_s=3446

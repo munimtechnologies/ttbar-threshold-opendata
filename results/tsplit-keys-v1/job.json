@@ -1,0 +1,74 @@
+{
+ "source": "E:\\MV2-Pursuit\\work\\20261129T021038Z-science\\compete\\tsplit-keys\\job.json",
+ "normalized": {
+  "id": "c1faea35a210",
+  "name": "tsplit-keys-v2",
+  "job_path": "E:\\MV2-Pursuit\\work\\20261129T021038Z-science\\compete\\tsplit-keys\\job.json",
+  "run": "20261129T021038Z-science",
+  "field": "science",
+  "kind": "compete",
+  "workdir": "E:\\MV2-Pursuit\\work\\20261129T021038Z-science\\tsplit-keys",
+  "image": "python:3.12",
+  "run_network": true,
+  "network": true,
+  "setup": [
+   {
+    "name": "setup-01-pip",
+    "cmd": "pip install -q -r requirements.txt",
+    "timeout_seconds": 0
+   }
+  ],
+  "run_steps": [
+   {
+    "name": "run-01-cd",
+    "cmd": "cd /work && python -m py_compile keys_job.py prep.py test_keys_job.py check_parts.py && python -m unittest -v test_keys_job > /out/keys_tests.txt 2>&1; rc=$?; cat /out/keys_tests.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-02-cd",
+    "cmd": "cd /work && python prep.py --work /work > /out/prep.txt 2>&1; rc=$?; cat /out/prep.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-03-cd",
+    "cmd": "cd /work && python fix_ttthresh.py --dest /work/src --reqs /work/requirements.txt > /out/fix.txt 2>&1; rc=$?; cat /out/fix.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-04-cd",
+    "cmd": "cd /work/src && python -m unittest -v test_ttthresh_core > /out/tests_ttthresh.txt 2>&1; rc=$?; cat /out/tests_ttthresh.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-05-cd",
+    "cmd": "cd /work/tsplit && python -m unittest -v test_tsplit_core > /out/tests_tsplit.txt 2>&1; rc=$?; cat /out/tests_tsplit.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-06-cd",
+    "cmd": "cd /work && sha256sum keys_job.py prep.py test_keys_job.py check_parts.py requirements.txt fix_ttthresh.py src/ttthresh_core.py src/ttthresh_job.py tsplit/tsplit_core.py tsplit/test_tsplit_core.py | tee /out/sha256.txt",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-07-cd",
+    "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python keys_job.py --src /work/src --tsplit /work/tsplit --data-dir /data --out /out > /out/run.txt 2>&1; rc=$?; grep -E '^KEYS_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-08-cd",
+    "cmd": "cd /work && python check_parts.py --out /out > /out/parts.txt 2>&1; rc=$?; cat /out/parts.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-09-cd",
+    "cmd": "cd /out && sha256sum keys_summary.json keys_T*.csv.gz | tee /out/out_sha256.txt",
+    "timeout_seconds": 0
+   }
+  ],
+  "data_urls": [],
+  "data_key": "atlas13tev25-2j2lmet30",
+  "cpu": 1,
+  "memory_gb": 2.0,
+  "timeout_minutes": 120.0
+ }
+}

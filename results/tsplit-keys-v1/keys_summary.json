@@ -1,0 +1,270 @@
+{
+ "G0": {
+  "bkg_T": [
+   373.3402532925338,
+   444.85333363367863
+  ],
+  "checks": {
+   "bkg_nonneg": true,
+   "dL": true,
+   "dS": true,
+   "pass": true,
+   "yield": true
+  },
+  "dL_tt": -707.8564215811839,
+  "dS_tt": -993.2568217908201,
+  "ref_dL_pred": -707.86,
+  "ref_dS_pred": -993.26,
+  "ref_ttbar_nom_os": 88766.36,
+  "ttbar_nom_os": 88766.3643104451,
+  "verdict": "PASS"
+ },
+ "files": [
+  {
+   "adler32": "8d5c9cdd",
+   "bytes": 699911723,
+   "group": "ttbar_nom",
+   "key": "ODEO_FEB2025_v0_2J2LMET30_mc_410470.PhPy8EG_A14_ttbar_hdamp258p75_nonallhad.2J2LMET30.root",
+   "n_T": 41906,
+   "n_os": 197751,
+   "norm": 0.000678039338617127,
+   "source": "https://opendata.cern.ch/eos/opendata/atlas/rucio/opendata/ODEO_FEB2025_v0_2J2LMET30_mc_410470.PhPy8EG_A14_ttbar_hdamp258p75_nonallhad.2J2LMET30.root"
+  },
+  {
+   "adler32": "52259ab7",
+   "bytes": 23696928,
+   "group": "ttbar_ph7",
+   "key": "ODEO_FEB2025_v0_2J2LMET30_mc_411233.PowhegHerwig7EvtGen_tt_hdamp258p75_713_SingleLep.2J2LMET30.root",
+   "n_T": 19,
+   "n_os": 67,
+   "norm": 0.0024249275404127713,
+   "source": "https://opendata.cern.ch/eos/opendata/atlas/rucio/opendata/ODEO_FEB2025_v0_2J2LMET30_mc_411233.PowhegHerwig7EvtGen_tt_hdamp258p75_713_SingleLep.2J2LMET30.root"
+  },
+  {
+   "adler32": "f1b4568a",
+   "bytes": 322797239,
+   "group": "ttbar_ph7",
+   "key": "ODEO_FEB2025_v0_2J2LMET30_mc_411234.PowhegHerwig7EvtGen_tt_hdamp258p75_713_dil.2J2LMET30.root",
+   "n_T": 22019,
+   "n_os": 102033,
+   "norm": 0.001151245140461287,
+   "source": "https://opendata.cern.ch/eos/opendata/atlas/rucio/opendata/ODEO_FEB2025_v0_2J2LMET30_mc_411234.PowhegHerwig7EvtGen_tt_hdamp258p75_713_dil.2J2LMET30.root"
+  },
+  {
+   "adler32": "07fac77f",
+   "bytes": 532828220,
+   "group": "ttbar_pth1",
+   "key": "ODEO_FEB2025_v0_2J2LMET30_mc_601491.PhPy8EG_A14_ttbar_pThard1_dil.2J2LMET30.root",
+   "n_T": 37446,
+   "n_os": 176120,
+   "norm": 0.0006666079458203496,
+   "source": "https://opendata.cern.ch/eos/opendata/atlas/rucio/opendata/ODEO_FEB2025_v0_2J2LMET30_mc_601491.PhPy8EG_A14_ttbar_pThard1_dil.2J2LMET30.root"
+  },
+  {
+   "adler32": "db12047d",
+   "bytes": 89109540,
+   "group": "ttbar_pth1",
+   "key": "ODEO_FEB2025_v0_2J2LMET30_mc_601497.PhPy8EG_A14_ttbar_pThard1_singlelep.2J2LMET30.root",
+   "n_T": 71,
+   "n_os": 259,
+   "norm": 0.0006778881047049931,
+   "source": "https://opendata.cern.ch/eos/opendata/atlas/rucio/opendata/ODEO_FEB2025_v0_2J2LMET30_mc_601497.PhPy8EG_A14_ttbar_pThard1_singlelep.2J2LMET30.root"
+  }
+ ],
+ "groups": {
+  "ttbar_nom": {
+   "L_T": 9529.680614446375,
+   "S_T": 9149.944082158901,
+   "cutflow": {
+    "OS": 197751,
+    "SS": 1011,
+    "emu": 289048,
+    "ge2jets_ge1b": 199490,
+    "in": 1388001,
+    "mll15": 198762,
+    "tight_iso_pt25_nocrack": 583157,
+    "trigger_match27": 283464,
+    "two_lep": 1308146
+   },
+   "dup_T": {
+    "duplicated": 0,
+    "keys": 41906,
+    "rows": 0
+   },
+   "dup_all_os": {
+    "duplicated": 0,
+    "keys": 197751,
+    "rows": 0
+   },
+   "hist_L_T": 9529.680614446374,
+   "hist_S_T": 9149.944082158941,
+   "hist_sumw_os": 88766.36431044528,
+   "per_dsid": {
+    "410470": {
+     "L_T": 9529.680614446375,
+     "S_T": 9149.944082158901,
+     "n_T": 41906,
+     "n_os": 197751,
+     "runs": {
+      "284500": 197751
+     },
+     "sumw_os": 88766.3643104451
+    }
+   },
+   "sumw_os": 88766.3643104451,
+   "xcheck": true
+  },
+  "ttbar_ph7": {
+   "L_T": 8821.824192865191,
+   "S_T": 8156.687260368081,
+   "cutflow": {
+    "OS": 102100,
+    "SS": 472,
+    "emu": 153249,
+    "ge2jets_ge1b": 102963,
+    "in": 688216,
+    "mll15": 102572,
+    "tight_iso_pt25_nocrack": 309170,
+    "trigger_match27": 150265,
+    "two_lep": 648941
+   },
+   "dup_T": {
+    "duplicated": 62,
+    "keys": 22038,
+    "rows": 124
+   },
+   "dup_all_os": {
+    "duplicated": 1303,
+    "keys": 102100,
+    "rows": 2615
+   },
+   "hist_L_T": 8821.824192865151,
+   "hist_S_T": 8156.687260368057,
+   "hist_sumw_os": 78942.45862815621,
+   "per_dsid": {
+    "411233": {
+     "L_T": 14.475302712856989,
+     "S_T": 15.791963522169182,
+     "n_T": 19,
+     "n_os": 67,
+     "runs": {
+      "284500": 67
+     },
+     "sumw_os": 110.10787908681057
+    },
+    "411234": {
+     "L_T": 8807.348890152332,
+     "S_T": 8140.895296845911,
+     "n_T": 22019,
+     "n_os": 102033,
+     "runs": {
+      "284500": 102033
+     },
+     "sumw_os": 78832.35074906833
+    }
+   },
+   "sumw_os": 78942.4586281552,
+   "xcheck": true
+  },
+  "ttbar_pth1": {
+   "L_T": 8392.356296762198,
+   "S_T": 8020.2049592763815,
+   "cutflow": {
+    "OS": 176379,
+    "SS": 947,
+    "emu": 258418,
+    "ge2jets_ge1b": 178007,
+    "in": 1236450,
+    "mll15": 177326,
+    "tight_iso_pt25_nocrack": 520542,
+    "trigger_match27": 253454,
+    "two_lep": 1165406
+   },
+   "dup_T": {
+    "duplicated": 0,
+    "keys": 37517,
+    "rows": 0
+   },
+   "dup_all_os": {
+    "duplicated": 0,
+    "keys": 176379,
+    "rows": 0
+   },
+   "hist_L_T": 8392.356296762173,
+   "hist_S_T": 8020.204959276338,
+   "hist_sumw_os": 77860.9161290116,
+   "per_dsid": {
+    "601491": {
+     "L_T": 8371.59689308334,
+     "S_T": 8008.45174278983,
+     "n_T": 37446,
+     "n_os": 176120,
+     "runs": {
+      "284500": 176120
+     },
+     "sumw_os": 77743.29637918949
+    },
+    "601497": {
+     "L_T": 20.759403678864153,
+     "S_T": 11.753216486550748,
+     "n_T": 71,
+     "n_os": 259,
+     "runs": {
+      "284500": 259
+     },
+     "sumw_os": 117.61974982052257
+    }
+   },
+   "sumw_os": 77860.91612901,
+   "xcheck": true
+  }
+ },
+ "info_pth1": {
+  "dL_pred": -1137.3243176842025,
+  "dL_tt": -1137.324317684177,
+  "dS_pred": -1129.7391228826018,
+  "dS_tt": -1129.73912288252
+ },
+ "keys_T": {
+  "chunk_rows": 20000,
+  "file": "keys_T.csv.gz",
+  "parts": [
+   {
+    "file": "keys_T_part0.csv.gz",
+    "first_row": 0,
+    "rows": 20000
+   },
+   {
+    "file": "keys_T_part1.csv.gz",
+    "first_row": 20000,
+    "rows": 20000
+   },
+   {
+    "file": "keys_T_part2.csv.gz",
+    "first_row": 40000,
+    "rows": 20000
+   },
+   {
+    "file": "keys_T_part3.csv.gz",
+    "first_row": 60000,
+    "rows": 20000
+   },
+   {
+    "file": "keys_T_part4.csv.gz",
+    "first_row": 80000,
+    "rows": 20000
+   },
+   {
+    "file": "keys_T_part5.csv.gz",
+    "first_row": 100000,
+    "rows": 1461
+   }
+  ],
+  "rows": 101461,
+  "text_sha256": "c9c6a03d4580ed9309091470c89d8ebd1ff71bded0c0fb06350ef1397a44af3c"
+ },
+ "keys_job": "0.1.1",
+ "rows_keys_T": 101461,
+ "seconds": 3445.58770942688,
+ "xcheck_all": true
+}
