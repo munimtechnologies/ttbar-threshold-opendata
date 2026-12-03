@@ -1,12 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""Unit tests for match_job 0.1.0 (standard library only; the tsplit_core tests run when
-tsplit_core.py is found in ../ (repository layout) or ./tsplit (job layout))."""
+"""Unit tests for match_job 0.1.1 (standard library; NumPy tests run when numpy is installed; the
+tsplit_core tests run when tsplit_core.py is found in ../ (repository layout) or ./tsplit (job
+layout))."""
 import gzip
 import hashlib
+import json
 import math
 import os
+import re
 import sys
+import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +26,11 @@ for _d in (os.path.join(HERE, "tsplit"), os.path.dirname(HERE)):
         except Exception:  # pragma: no cover
             TS = None
         break
+
+try:
+    import numpy as NP  # noqa: N812
+except Exception:  # pragma: no cover
+    NP = None
 
 
 def _inv_mass(a, b):
@@ -58,15 +67,15 @@ class Index(unittest.TestCase):
         self.assertTrue(files[1]["uri"].endswith("DAOD_PHYSLITE.2._000002.pool.root.1"))
 
     def test_regexes_distinct(self):
-        self.assertIsNone(__import__("re").search(
+        self.assertIsNone(re.search(
             mj.SAMPLES["ph7"]["index"],
             "mc20_13TeV_MC_PowhegHerwig7EvtGen_tt_hdamp258p75_713_SingleLep_file_index.json"))
-        self.assertIsNotNone(__import__("re").search(
+        self.assertIsNotNone(re.search(
             mj.SAMPLES["pth1"]["index"], "mc20_13TeV_MC_PhPy8EG_A14_ttbar_pThard1_dil_file_index.json"))
-        self.assertIsNone(__import__("re").search(
+        self.assertIsNone(re.search(
             mj.SAMPLES["pth1"]["index"],
             "mc20_13TeV_MC_PhPy8EG_A14_ttbar_pThard1_singlelep_file_index.json"))
-        self.assertIsNotNone(__import__("re").search(
+        self.assertIsNotNone(re.search(
             mj.SAMPLES["nom"]["index"],
             "mc20_13TeV_MC_PhPy8EG_A14_ttbar_hdamp258p75_nonallhad_file_index.json"))
 
@@ -107,6 +116,114 @@ class Keys(unittest.TestCase):
         self.assertEqual(keys, {334982429})
 
 
+def _split(text, chunk):
+    """Parts the way keys_job 0.1.1 writes them: header on every part, <= chunk rows each."""
+    head, body = text.split("\n", 1)
+    rows = body.splitlines(True)
+    parts = [rows[i:i + chunk] for i in range(0, len(rows), chunk)]
+    return [head + "\n" + "".join(p) for p in parts]
+
+
+def _summary(text, parts, sha=None, rows=None):
+    plist, first = [], 0
+    for k, p in enumerate(parts):
+        n = p.count("\n") - 1
+        plist.append({"file": "keys_T_part%d.csv.gz" % k, "first_row": first, "rows": n})
+        first += n
+    nrows = text.count("\n") - 1 if rows is None else rows
+    return {"rows_keys_T": nrows,
+            "keys_T": {"file": "keys_T.csv.gz", "rows": nrows, "chunk_rows": 2,
+                       "text_sha256": sha or hashlib.sha256(text.encode("utf-8")).hexdigest(),
+                       "parts": plist}}
+
+
+class Parts(unittest.TestCase):
+    TEXT = Keys.TEXT
+
+    def test_rebuild_matches_and_keys_equal(self):
+        parts = _split(self.TEXT, 2)
+        self.assertEqual(len(parts), 2)
+        summ = _summary(self.TEXT, parts)
+        blobs = [gzip.compress(p.encode("utf-8"), mtime=0) for p in parts]
+        full, checks = mj.keys_text_from_parts(summ, blobs)
+        self.assertEqual(full, self.TEXT)
+        self.assertTrue(all(checks.values()), checks)
+        self.assertEqual(mj.load_keys(full, 411234), mj.load_keys(self.TEXT, 411234))
+
+    def test_single_part_and_header_only(self):
+        parts = _split(self.TEXT, 100)
+        full, checks = mj.keys_text_from_parts(
+            _summary(self.TEXT, parts), [gzip.compress(parts[0].encode("utf-8"))])
+        self.assertEqual(full, self.TEXT)
+        self.assertTrue(all(checks.values()))
+        self.assertEqual(mj.rebuild_from_parts([]), "")
+
+    def test_wrong_sha_is_caught(self):
+        parts = _split(self.TEXT, 2)
+        summ = _summary(self.TEXT, parts, sha="0" * 64)
+        _, checks = mj.keys_text_from_parts(
+            summ, [gzip.compress(p.encode("utf-8")) for p in parts])
+        self.assertFalse(checks["text_sha256_match"])
+        self.assertTrue(checks["rows_match"])
+
+    def test_dropped_row_is_caught(self):
+        parts = _split(self.TEXT, 2)
+        summ = _summary(self.TEXT, parts)
+        bad = parts[1].rsplit("\n", 2)[0] + "\n"
+        _, checks = mj.keys_text_from_parts(
+            summ, [gzip.compress(parts[0].encode("utf-8")), gzip.compress(bad.encode("utf-8"))])
+        self.assertFalse(checks["part_rows_match"])
+        self.assertFalse(checks["text_sha256_match"])
+        self.assertFalse(checks["rows_match"])
+
+    def test_plan_rejects_bad_summaries(self):
+        parts = _split(self.TEXT, 2)
+        s = _summary(self.TEXT, parts)
+        s["keys_T"]["parts"][0]["file"] = "../evil.csv.gz"
+        with self.assertRaises(ValueError):
+            mj.parts_plan(s)
+        s = _summary(self.TEXT, parts, rows=99)
+        with self.assertRaises(ValueError):
+            mj.parts_plan(s)
+        s = _summary(self.TEXT, parts)
+        s["keys_T"]["text_sha256"] = "xyz"
+        with self.assertRaises(ValueError):
+            mj.parts_plan(s)
+        s = _summary(self.TEXT, parts)
+        with self.assertRaises(ValueError):
+            mj.keys_text_from_parts(s, [gzip.compress(parts[0].encode("utf-8"))])
+
+    def test_header_mismatch(self):
+        with self.assertRaises(ValueError):
+            mj.rebuild_from_parts(["a,b\n1,2\n", "a,c\n3,4\n"])
+        with self.assertRaises(ValueError):
+            mj.rebuild_from_parts(["a,b\n1,2\n", "a,b"])
+
+
+class Json(unittest.TestCase):
+    def test_default_plain_objects(self):
+        class Fake:
+            def item(self):
+                return True
+        self.assertEqual(json.loads(json.dumps({"x": Fake()}, default=mj.json_default)),
+                         {"x": True})
+        with self.assertRaises(TypeError):
+            json.dumps({"x": object()}, default=mj.json_default)
+
+    @unittest.skipUnless(NP is not None, "numpy not installed")
+    def test_numpy_values_and_write_summary(self):
+        summ = {"gate": NP.bool_(True), "n": NP.int64(7), "x": NP.float64(0.5),
+                "arr": NP.arange(3), "files": [{"rows": NP.uint64(2)}]}
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "match_nom_p0.json")
+            mj.write_summary(p, summ)
+            with open(p) as fh:
+                back = json.load(fh)
+        self.assertEqual(back, {"gate": True, "n": 7, "x": 0.5, "arr": [0, 1, 2],
+                                "files": [{"rows": 2}]})
+        self.assertIs(back["gate"], True)
+
+
 class Rows(unittest.TestCase):
     def test_entries_and_mass(self):
         ents = mj.entries_from_lists([6, -6], [1, 2], [62, 62], [0, 0], [0, 0], [0, 0],
@@ -138,11 +255,14 @@ class Rows(unittest.TestCase):
         self.assertTrue(mj.pin_ok(h, "record"))
         self.assertFalse(mj.pin_ok(h, "0" * 64))
 
-    def test_samples(self):
+    def test_samples_and_paths(self):
+        self.assertEqual(mj.VERSION, "0.1.1")
         self.assertEqual({k: v["dsid"] for k, v in mj.SAMPLES.items()},
                          {"nom": 410470, "ph7": 411234, "pth1": 601491})
         self.assertEqual({k: v["files"] for k, v in mj.SAMPLES.items()},
                          {"nom": 190, "ph7": 35, "pth1": 28})
+        self.assertEqual(mj.KEYS_SUMMARY_PATH, "results/tsplit-keys-v1/keys_summary.json")
+        self.assertTrue(re.fullmatch(mj.PART_RE, "keys_T_part12.csv.gz"))
 
 
 @unittest.skipUnless(TS is not None, "tsplit_core.py not found next to the tests")

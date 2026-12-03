@@ -1,12 +1,20 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""match_job 0.1.0 -- the PHYSLITE match jobs of PREREG-v0.2 (tsplit), ttbar-threshold-opendata.
+"""match_job 0.1.1 -- the PHYSLITE match jobs of PREREG-v0.2 (tsplit), ttbar-threshold-opendata.
+
+Staged 2026-11-29; committed 2026-12-03 with AMENDMENT-0.2.5, after gate G0 of tsplit-keys-v2
+PASSED (results/tsplit-keys-v1/). Changes from 0.1.0 and nothing else:
+  (1) the region-T keys are rebuilt from keys_T_part<k>.csv.gz (keys_job 0.1.1 writes them so
+      each stays under the 2,000,000-byte commit limit); the rebuilt text must have the sha256
+      and row count recorded in keys_summary.json, which is itself pinned by sha256 at a fixed
+      commit (--keys-source parts, the default). --keys-source full keeps the 0.1.0 path.
+  (2) every json.dump / json.dumps uses json_default (NumPy scalars and arrays -> Python), the
+      bug that crashed tsplit-keys-v1 (AMENDMENT-0.2.4).
 
 For one top-pair sample (group nom / ph7 / pth1) and one part of its PHYSLITE files, this job
 reads EventInfo (mcChannelNumber, eventNumber, runNumber if present) and the TruthTop container
 of every event, keeps the events whose (mcChannelNumber, eventNumber) is a selected region-T key
-of job A (keys_T.csv.gz, fetched from the repository and PINNED by sha256), and writes for EVERY
-occurrence of such a key one row:
+of job A, and writes for EVERY occurrence of such a key one row:
 
     match_<group>_p<part>.csv.gz
     dsid,event,run,file,entry,n_t,n_tbar,mtt_l,mtt_s,st_t,st_tbar,s62
@@ -17,14 +25,11 @@ mtt_s: the same with the smallest barcode (information only). 'nan' if the rule 
 st_t / st_tbar: status of the largest-barcode copies (-1 if none). s62: 1 if both are status 62
 (gate G2 helper, tsplit_core.largest_is_status62).
 
-Nothing is graded here. Duplicate keys (a key seen twice in the PHYSLITE files of its DSID) are
-detected by the grade job, which reads every part; that is why every occurrence is written.
-tsplit_core 0.1.0 is fetched from the repository and PINNED by sha256 (the value job A recorded
-in prep.txt), so the copy rule and the mass formula are not retyped. Four-momenta are read as
-(px, py, pz, e) in MeV and converted to GeV; m(tt) uses tsplit_core.inv_mass.
+Nothing is graded here. Duplicate keys are detected by the grade job, which reads every part.
+tsplit_core 0.1.0 is fetched from the repository and PINNED by sha256.
 
-    python match_job.py --group nom --part 0 --nparts 4 --keys-sha256 <hex> \
-        --tsplit-sha256 <hex> --work /work --out /out
+    python match_job.py --group nom --part 0 --nparts 4 --keys-summary-sha256 <hex> \
+        --keys-ref <40-hex commit> --tsplit-sha256 <hex> --work /work --out /out
 """
 import argparse
 import csv
@@ -39,11 +44,14 @@ import sys
 import time
 import urllib.request
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 RAW = "https://raw.githubusercontent.com/munimtechnologies/ttbar-threshold-opendata/main/"
-KEYS_PATH = "results/tsplit-keys-v1/keys_T.csv.gz"
+KEYS_DIR = "results/tsplit-keys-v1/"
+KEYS_PATH = KEYS_DIR + "keys_T.csv.gz"
+KEYS_SUMMARY_PATH = KEYS_DIR + "keys_summary.json"
 TSPLIT_PATH = "tsplit/tsplit_core.py"
 API = "https://opendata.cern.ch/api/records/%d"
+PART_RE = r"keys_T_part\d+\.csv\.gz"
 
 # Fixed by PREREG-v0.2 and AMENDMENT-0.2.2 (index keys read from the CERN Open Data records on
 # 2026-11-26; file counts as listed there).
@@ -66,6 +74,18 @@ ATTEMPTS = 3
 
 
 # ----------------------------------------------------------------------------- pure helpers
+def json_default(o):
+    """JSON fallback for NumPy scalars/arrays without importing numpy (0.1.1 fix)."""
+    if hasattr(o, "item") and callable(o.item):
+        try:
+            return o.item()
+        except (TypeError, ValueError):
+            pass
+    if hasattr(o, "tolist") and callable(o.tolist):
+        return o.tolist()
+    raise TypeError("Object of type %s is not JSON serializable" % type(o).__name__)
+
+
 def is_root(f):
     for k in ("uri", "filename", "key"):
         if re.search(r"\.root(\.\d+)?$", str(f.get(k, ""))):
@@ -128,6 +148,64 @@ def load_keys(text, dsid):
     return keys, n_dsid, n_all
 
 
+def rebuild_from_parts(texts):
+    """Same rule as keys_job 0.1.1: decoded part texts in order -> full CSV text (header once).
+    Every part must carry the same header line."""
+    if not texts:
+        return ""
+    head = texts[0].split("\n", 1)[0]
+    body = []
+    for t in texts:
+        if "\n" not in t:
+            raise ValueError("part without a header line")
+        h, rest = t.split("\n", 1)
+        if h != head:
+            raise ValueError("part header differs")
+        body.append(rest)
+    return head + "\n" + "".join(body)
+
+
+def parts_plan(summary):
+    """keys_summary.json (keys_job 0.1.1) -> (list of part file names, recorded rows, recorded
+    text sha256). Raises ValueError on anything unexpected (names outside PART_RE, row counts
+    that do not add up, a missing hash)."""
+    info = summary["keys_T"]
+    parts = info["parts"]
+    names = [str(p["file"]) for p in parts]
+    for nm in names:
+        if not re.fullmatch(PART_RE, nm):
+            raise ValueError("unexpected part name %r" % nm)
+    if len(set(names)) != len(names):
+        raise ValueError("duplicate part names")
+    rows = int(info["rows"])
+    if sum(int(p["rows"]) for p in parts) != rows:
+        raise ValueError("part rows do not add up to %d" % rows)
+    if "rows_keys_T" in summary and int(summary["rows_keys_T"]) != rows:
+        raise ValueError("rows_keys_T differs from keys_T.rows")
+    sha = str(info["text_sha256"]).lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", sha):
+        raise ValueError("bad text_sha256")
+    return names, rows, sha
+
+
+def keys_text_from_parts(summary, part_blobs):
+    """summary: parsed keys_summary.json; part_blobs: gzip bytes of each part, in the order of
+    summary['keys_T']['parts']. Returns (full text, checks dict). The text is accepted only if
+    every check is True: same number of parts, each part's row count as recorded, the rebuilt
+    text's sha256 equal to the recorded text_sha256, and its row count as recorded."""
+    names, rows, sha = parts_plan(summary)
+    if len(part_blobs) != len(names):
+        raise ValueError("got %d parts, summary lists %d" % (len(part_blobs), len(names)))
+    texts = [gzip.decompress(b).decode("utf-8") for b in part_blobs]
+    want_rows = [int(p["rows"]) for p in summary["keys_T"]["parts"]]
+    got_rows = [t.count("\n") - 1 for t in texts]
+    full = rebuild_from_parts(texts) if texts else ""
+    checks = {"part_rows_match": got_rows == want_rows,
+              "text_sha256_match": hashlib.sha256(full.encode("utf-8")).hexdigest() == sha,
+              "rows_match": (full.count("\n") - 1) == rows}
+    return full, checks
+
+
 def entries_from_lists(pdg, bc, st, px, py, pz, e):
     """One event's TruthTop lists -> list of dicts (MeV kept)."""
     return [{"pdgId": int(pdg[i]), "barcode": int(bc[i]), "status": int(st[i]),
@@ -176,6 +254,12 @@ def git_blob_sha1(data):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
+def write_summary(path, summ):
+    """The 0.1.1 fix: NumPy values in the summary can never crash the final write."""
+    with open(path, "w") as fh:
+        json.dump(summ, fh, indent=1, sort_keys=True, default=json_default)
+
+
 # ----------------------------------------------------------------------------- network
 def http_get(url, tries=4, timeout=180):
     last = None
@@ -218,6 +302,27 @@ def fetch_pinned(path, want, dest=None, ref="main"):
         path, ref, got, git_blob_sha1(data), len(data),
         "RECORDED" if want == "record" else "OK"), flush=True)
     return data
+
+
+def fetch_keys_text(args):
+    """Returns (keys text, dict of what was pinned/checked). Exits 8 if the parts do not
+    reproduce the recorded text."""
+    if args.keys_source == "full":
+        raw = fetch_pinned(KEYS_PATH, args.keys_sha256, ref=args.keys_ref)
+        return gzip.decompress(raw).decode("utf-8"), {"source": "full",
+                                                      "keys_sha256": sha256_hex(raw)}
+    sraw = fetch_pinned(KEYS_SUMMARY_PATH, args.keys_summary_sha256, ref=args.keys_ref)
+    summary = json.loads(sraw.decode("utf-8"))
+    names, rows, sha = parts_plan(summary)
+    blobs = [http_get(raw_url(KEYS_DIR + nm, args.keys_ref)) for nm in names]
+    full, checks = keys_text_from_parts(summary, blobs)
+    print("MATCH_KEYS_PARTS parts=%d rows=%d text_sha256=%s %s" % (
+        len(names), rows, sha, json.dumps(checks, sort_keys=True)), flush=True)
+    if not all(checks.values()):
+        print("MATCH_FATAL keys parts do not reproduce keys_summary.json", flush=True)
+        raise SystemExit(8)
+    return full, {"source": "parts", "keys_summary_sha256": sha256_hex(sraw),
+                  "text_sha256": sha, "parts": len(names), "rows": rows}
 
 
 # ----------------------------------------------------------------------------- job
@@ -272,8 +377,8 @@ def process_file(fidx, f, dsid, keys_arr, ts, gz, np, ak, uproot):
             both += 1 if (tr["n_t"] >= 1 and tr["n_tbar"] >= 1) else 0
     for ln in lines:  # written only after the whole file was read (no partial files)
         gz.write(ln + "\n")
-    return {"entries": n, "rows": rows, "foreign_dsid": foreign, "s62": s62, "both": both,
-            "run_branch": run_br, "source": how}
+    return {"entries": n, "rows": int(rows), "foreign_dsid": int(foreign), "s62": int(s62),
+            "both": int(both), "run_branch": run_br, "source": how}
 
 
 def main():
@@ -281,12 +386,20 @@ def main():
     ap.add_argument("--group", required=True, choices=sorted(SAMPLES))
     ap.add_argument("--part", type=int, required=True)
     ap.add_argument("--nparts", type=int, required=True)
-    ap.add_argument("--keys-sha256", required=True, help="64-hex sha256 or 'record'")
+    ap.add_argument("--keys-source", default="parts", choices=["parts", "full"])
+    ap.add_argument("--keys-summary-sha256", default=None,
+                    help="64-hex sha256 of keys_summary.json, or 'record' (parts source)")
+    ap.add_argument("--keys-sha256", default=None,
+                    help="64-hex sha256 of keys_T.csv.gz, or 'record' (full source)")
     ap.add_argument("--keys-ref", default="main", help="'main' or the 40-hex commit sha")
     ap.add_argument("--tsplit-sha256", required=True)
     ap.add_argument("--work", required=True)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
+    if args.keys_source == "parts" and not args.keys_summary_sha256:
+        ap.error("--keys-summary-sha256 is required with --keys-source parts")
+    if args.keys_source == "full" and not args.keys_sha256:
+        ap.error("--keys-sha256 is required with --keys-source full")
     t0 = time.time()
     os.makedirs(args.out, exist_ok=True)
     smp = SAMPLES[args.group]
@@ -297,9 +410,9 @@ def main():
     import tsplit_core as ts
     if ts.VERSION != "0.1.0":
         raise SystemExit("FATAL tsplit_core version %s" % ts.VERSION)
-    raw = fetch_pinned(KEYS_PATH, args.keys_sha256, ref=args.keys_ref)
-    keys_sha = sha256_hex(raw)
-    keys, n_dsid, n_all = load_keys(gzip.decompress(raw).decode("utf-8"), dsid)
+    text, kinfo = fetch_keys_text(args)
+    keys_text_sha = sha256_hex(text.encode("utf-8"))
+    keys, n_dsid, n_all = load_keys(text, dsid)
     print("MATCH_KEYS group=%s dsid=%d keys=%d rows_dsid=%d rows_all=%d" % (
         args.group, dsid, len(keys), n_dsid, n_all), flush=True)
     import numpy as np
@@ -311,7 +424,8 @@ def main():
     js = json.loads(http_get(API % smp["record"]).decode("utf-8"))
     ikeys, files = index_files(js, smp["index"])
     print("MATCH_INDEX record=%d indices=%s files=%d expected=%d" % (
-        smp["record"], json.dumps(ikeys), len(files), smp["files"]), flush=True)
+        smp["record"], json.dumps(ikeys, default=json_default), len(files), smp["files"]),
+        flush=True)
     if len(files) != smp["files"]:
         print("MATCH_FATAL file count %d != %d" % (len(files), smp["files"]), flush=True)
         return 6
@@ -319,9 +433,9 @@ def main():
     fidx_of = {str(f.get("uri")): i for i, f in enumerate(files)}
     summ = {"match_job": VERSION, "group": args.group, "dsid": dsid, "part": args.part,
             "nparts": args.nparts, "record": smp["record"], "indices": ikeys,
-            "files_total": len(files), "keys": len(keys), "keys_sha256": keys_sha,
-            "keys_pin": args.keys_sha256, "keys_ref": args.keys_ref,
-            "tsplit_sha256": args.tsplit_sha256, "files": []}
+            "files_total": len(files), "keys": len(keys), "keys_info": kinfo,
+            "keys_text_sha256": keys_text_sha,
+            "keys_ref": args.keys_ref, "tsplit_sha256": args.tsplit_sha256, "files": []}
     out_csv = os.path.join(args.out, "match_%s_p%d.csv.gz" % (args.group, args.part))
     n_fail = 0
     with gzip.open(out_csv, "wt", newline="\n") as gz:
@@ -355,8 +469,7 @@ def main():
     summ["entries"] = sum(r["entries"] for r in ok)
     summ["failed_files"] = n_fail
     summ["seconds"] = round(time.time() - t0, 1)
-    with open(os.path.join(args.out, "match_%s_p%d.json" % (args.group, args.part)), "w") as fh:
-        json.dump(summ, fh, indent=1, sort_keys=True)
+    write_summary(os.path.join(args.out, "match_%s_p%d.json" % (args.group, args.part)), summ)
     print("MATCH_DONE group=%s part=%d/%d files=%d failed=%d entries=%d rows=%d s=%.0f" % (
         args.group, args.part, args.nparts, len(mine), n_fail, summ["entries"], summ["rows"],
         summ["seconds"]), flush=True)

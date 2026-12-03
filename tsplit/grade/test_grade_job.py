@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""Unit tests for grade_job 0.1.0. Standard library only, except the end-to-end tests, which run
-when tsplit_core.py is found in ../ (repository layout) or ./tsplit (job layout) and numpy is
-installed."""
+"""Unit tests for grade_job 0.1.1. Standard library only, except the end-to-end tests, which run
+when tsplit_core.py is found in ./tsplit (job layout) or ../ (repository layout) and numpy is
+installed. The 14 tests of 0.1.0 are kept (fixtures moved to the 0.1.1 fields: match_job
+"0.1.1", keys_text_sha256 = sha256 of the uncompressed key text); 11 tests are new (25 total)."""
 import gzip
 import hashlib
 import json
@@ -54,22 +55,27 @@ CORE = TS if TS is not None else StubTS
 MASSES = (350.0, 400.0, 500.0, 600.0)
 
 
+def sha_text(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def mrow(dsid, ev, mtt=400.0, mtt_s=345.0, run=284500, s62=1, n_t=1, n_tbar=1, fidx=0):
     return "%d,%d,%d,%d,0,%d,%d,%s,%s,62,62,%d" % (
         dsid, ev, run, fidx, n_t, n_tbar, "nan" if mtt is None else "%.4f" % mtt,
         "nan" if mtt_s is None else "%.4f" % mtt_s, s62)
 
 
-def part_summary(group, part, keys_sha, tsplit_sha="", files=None, failed=0):
+def part_summary(group, part, keys_id, tsplit_sha="", files=None, failed=0, version="0.1.1"):
+    """A match_job 0.1.1 per-part summary (the fields grade_job 0.1.1 checks)."""
     g = gj.GROUPS[group]
     idx = range(part, g["files"], g["nparts"]) if files is None else files
-    return {"match_job": "0.1.0", "group": group, "dsid": g["dsid"], "part": part,
-            "nparts": g["nparts"], "files_total": g["files"], "keys_sha256": keys_sha,
-            "tsplit_sha256": tsplit_sha, "failed_files": failed,
+    return {"match_job": version, "group": group, "dsid": g["dsid"], "part": part,
+            "nparts": g["nparts"], "files_total": g["files"], "keys_text_sha256": keys_id,
+            "keys_info": {"source": "parts"}, "tsplit_sha256": tsplit_sha, "failed_files": failed,
             "files": [{"file": i, "status": "OK"} for i in idx]}
 
 
-def make_inputs(perfect=True, keys_sha="k" * 64, tsplit_sha=""):
+def make_inputs(perfect=True, keys_id="k" * 64, tsplit_sha=""):
     """Synthetic keys_T text, keys_summary, and parts {group: [(csv, summary)]}."""
     keys = [gj.KEYS_HEADER]
     sums = {"nom": [0.0, 0.0], "ph7": [0.0, 0.0], "pth1": [0.0, 0.0]}
@@ -111,9 +117,25 @@ def make_inputs(perfect=True, keys_sha="k" * 64, tsplit_sha=""):
         lst = []
         for p in range(gj.GROUPS[g]["nparts"]):
             text = "\n".join(match[g] if p == 0 else [gj.MATCH_HEADER]) + "\n"
-            lst.append((text, part_summary(g, p, keys_sha, tsplit_sha)))
+            lst.append((text, part_summary(g, p, keys_id, tsplit_sha)))
         parts[g] = lst
     return "\n".join(keys) + "\n", ksum, parts
+
+
+def split_parts(text, chunk):
+    """keys_job 0.1.1's split: header on every part, at most `chunk` rows each. Returns
+    (list of (name, part text, rows), keys_T info dict for keys_summary.json)."""
+    head, body = text.split("\n", 1)
+    rows = [r for r in body.split("\n") if r != ""]
+    out, info = [], []
+    for k, i in enumerate(range(0, len(rows), chunk)):
+        chunk_rows = rows[i:i + chunk]
+        name = "keys_T_part%d.csv.gz" % k
+        out.append((name, head + "\n" + "".join(r + "\n" for r in chunk_rows), len(chunk_rows)))
+        info.append({"file": name, "first_row": i, "rows": len(chunk_rows)})
+    kinfo = {"file": "keys_T.csv.gz", "rows": len(rows), "text_sha256": sha_text(text),
+             "chunk_rows": chunk, "parts": info}
+    return out, kinfo
 
 
 class Parse(unittest.TestCase):
@@ -177,6 +199,95 @@ class Parts(unittest.TestCase):
         self.assertTrue(gj.check_parts("ph7", s, "a" * 64, "c" * 64)["ok"])
         self.assertFalse(gj.check_parts("ph7", s, "a" * 64, "d" * 64)["ok"])
         self.assertFalse(gj.check_parts("nom", [part_summary("nom", 0, "a" * 64)], "a" * 64)["ok"])
+
+    def test_requires_match_job_011(self):                                   # new (0.2.5 3b)
+        s = [part_summary("ph7", 0, "a" * 64, version="0.1.0")]
+        r = gj.check_parts("ph7", s, "a" * 64)
+        self.assertFalse(r["ok"])
+        self.assertIn("part 0 match_job '0.1.0'", r["problems"])
+
+    def test_old_keys_field_not_accepted(self):                              # new (0.2.5 3b)
+        s = [part_summary("ph7", 0, "a" * 64)]
+        del s[0]["keys_text_sha256"]
+        s[0]["keys_sha256"] = "a" * 64          # the 0.1.0 field (gzip hash) does not count
+        r = gj.check_parts("ph7", s, "a" * 64)
+        self.assertIn("part 0 keys_text_sha256 differs", r["problems"])
+
+
+class KeysParts(unittest.TestCase):                                          # new (0.2.5 3a)
+    def setUp(self):
+        self.text, self.ksum, _ = make_inputs(perfect=True)
+        self.parts, self.ksum["keys_T"] = split_parts(self.text, 30)
+
+    def test_plan_and_rebuild(self):
+        names, rows, sha = gj.parts_plan(self.ksum)
+        self.assertEqual(names, ["keys_T_part0.csv.gz", "keys_T_part1.csv.gz",
+                                 "keys_T_part2.csv.gz"])
+        self.assertEqual((rows, sha), (80, sha_text(self.text)))
+        self.assertTrue(gj.summary_lists_parts(self.ksum))
+        blobs = [gzip.compress(t.encode("utf-8")) for _, t, _ in self.parts]
+        full, checks = gj.keys_text_from_parts(self.ksum, blobs)
+        self.assertEqual(full, self.text)
+        self.assertTrue(all(checks.values()), checks)
+
+    def test_plan_rejects(self):
+        for mutate in (lambda k: k["keys_T"]["parts"][0].update(file="../keys_T.csv.gz"),
+                       lambda k: k["keys_T"]["parts"][1].update(file="keys_T_part0.csv.gz"),
+                       lambda k: k["keys_T"]["parts"][2].update(rows=21),
+                       lambda k: k["keys_T"].update(text_sha256="xyz"),
+                       lambda k: k.update(rows_keys_T=79)):
+            ksum = json.loads(json.dumps(self.ksum))
+            mutate(ksum)
+            with self.assertRaises(ValueError):
+                gj.parts_plan(ksum)
+
+    def test_tampered_part_fails_checks(self):
+        blobs = [gzip.compress(t.encode("utf-8")) for _, t, _ in self.parts]
+        bad = self.parts[1][1].replace("411234,284500,1,ph7,180", "411234,284500,1,ph7,181")
+        self.assertNotEqual(bad, self.parts[1][1])
+        blobs[1] = gzip.compress(bad.encode("utf-8"))
+        _, checks = gj.keys_text_from_parts(self.ksum, blobs)
+        self.assertFalse(checks["text_sha256_match"])
+        with self.assertRaises(ValueError):
+            gj.keys_text_from_parts(self.ksum, blobs[:2])
+
+    def test_no_parts_listed(self):
+        self.assertFalse(gj.summary_lists_parts({"rows_keys_T": 3}))
+        self.assertFalse(gj.summary_lists_parts({"keys_T": {"parts": []}}))
+
+
+class Json(unittest.TestCase):                                               # new (0.2.5 3c)
+    def test_default(self):
+        class Scalar:
+            def item(self):
+                return 3
+
+        class Arr:
+            def tolist(self):
+                return [1, 2]
+
+        class Other:
+            def __str__(self):
+                return "other"
+
+        self.assertEqual(json.loads(json.dumps({"a": Scalar(), "b": Arr(), "c": Other()},
+                                               default=gj.json_default)),
+                         {"a": 3, "b": [1, 2], "c": "other"})
+        tmp = tempfile.mkdtemp()
+        try:
+            p = os.path.join(tmp, "r.json")
+            gj.write_json(p, {"x": Scalar(), "y": [Arr()]})
+            with open(p) as fh:
+                self.assertEqual(json.load(fh), {"x": 3, "y": [[1, 2]]})
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    @unittest.skipUnless(HAVE_NP, "numpy not available")
+    def test_numpy_values(self):
+        import numpy as np
+        s = json.dumps({"b": np.bool_(True), "i": np.int64(7), "f": np.float64(0.5),
+                        "a": np.arange(3)}, default=gj.json_default, sort_keys=True)
+        self.assertEqual(json.loads(s), {"a": [0, 1, 2], "b": True, "f": 0.5, "i": 7})
 
 
 class Classify(unittest.TestCase):
@@ -262,44 +373,100 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(res["gates"]["G0"], "FAIL")
         self.assertEqual(res["H1"], "NOT GRADABLE")
 
+    def test_wrong_match_version_fails_files(self):                         # new (0.2.5 3b)
+        text, ksum, parts = make_inputs(perfect=True)
+        parts["ph7"][0][1]["match_job"] = "0.1.0"
+        res = gj.grade(text, ksum, parts, TS, "k" * 64, boot=False)
+        self.assertEqual(res["gates"]["FILES"], "FAIL")
+        self.assertEqual(res["H1"], "NOT GRADABLE")
+
+    # ---- main() on a local copy of the repository layout
+    def _layout(self, tmp, mode, tamper=False):
+        """mode 'full' (0.1.0 layout: keys_T.csv.gz only) or 'parts' (keys_job 0.1.1 layout:
+        parts listed in keys_summary.json and NO keys_T.csv.gz, so it cannot be read)."""
+        with open(TS.__file__, "rb") as fh:
+            tdata = fh.read()
+        tsha = hashlib.sha256(tdata).hexdigest()
+        os.makedirs(os.path.join(tmp, "tsplit"))
+        with open(os.path.join(tmp, "tsplit", "tsplit_core.py"), "wb") as fh:
+            fh.write(tdata)
+        text0, _, _ = make_inputs(perfect=True)
+        kid = sha_text(text0)
+        text, ksum, parts = make_inputs(perfect=True, keys_id=kid, tsplit_sha=tsha)
+        self.assertEqual(text, text0)
+        kd = os.path.join(tmp, "results", "tsplit-keys-v1")
+        os.makedirs(kd)
+        if mode == "full":
+            with open(os.path.join(kd, "keys_T.csv.gz"), "wb") as fh:
+                fh.write(gzip.compress(text0.encode("utf-8")))
+        else:
+            plist, ksum["keys_T"] = split_parts(text0, 30)
+            for k, (name, ptext, _) in enumerate(plist):
+                if tamper and k == 2:
+                    ptext = ptext.replace(",100,", ",101,", 1)
+                with open(os.path.join(kd, name), "wb") as fh:
+                    fh.write(gzip.compress(ptext.encode("utf-8")))
+        with open(os.path.join(kd, "keys_summary.json"), "w") as fh:
+            json.dump(ksum, fh)
+        for (g, p), d in gj.default_dirs().items():
+            os.makedirs(os.path.join(tmp, d))
+            csv_text, summ = parts[g][p]
+            with open(os.path.join(tmp, d, "match_%s_p%d.csv.gz" % (g, p)), "wb") as fh:
+                fh.write(gzip.compress(csv_text.encode("utf-8")))
+            with open(os.path.join(tmp, d, "match_%s_p%d.json" % (g, p)), "w") as fh:
+                json.dump(summ, fh)
+        return tsha, kid
+
+    def _main(self, tmp, tsha):
+        out = os.path.join(tmp, "out")
+        rc = gj.main(["--ref", "local", "--tsplit-sha256", tsha, "--work",
+                      os.path.join(tmp, "work"), "--out", out, "--local", tmp])
+        return rc, out
+
     def test_main_local(self):
         tmp = tempfile.mkdtemp()
         try:
-            with open(TS.__file__, "rb") as fh:
-                tdata = fh.read()
-            tsha = hashlib.sha256(tdata).hexdigest()
-            os.makedirs(os.path.join(tmp, "tsplit"))
-            with open(os.path.join(tmp, "tsplit", "tsplit_core.py"), "wb") as fh:
-                fh.write(tdata)
-            text0, _, _ = make_inputs(perfect=True)
-            kraw = gzip.compress(text0.encode("utf-8"))
-            ksha = hashlib.sha256(kraw).hexdigest()
-            text, ksum, parts = make_inputs(perfect=True, keys_sha=ksha, tsplit_sha=tsha)
-            self.assertEqual(text, text0)
-            kd = os.path.join(tmp, "results", "tsplit-keys-v1")
-            os.makedirs(kd)
-            with open(os.path.join(kd, "keys_T.csv.gz"), "wb") as fh:
-                fh.write(kraw)
-            with open(os.path.join(kd, "keys_summary.json"), "w") as fh:
-                json.dump(ksum, fh)
-            for (g, p), d in gj.default_dirs().items():
-                os.makedirs(os.path.join(tmp, d))
-                csv_text, summ = parts[g][p]
-                with open(os.path.join(tmp, d, "match_%s_p%d.csv.gz" % (g, p)), "wb") as fh:
-                    fh.write(gzip.compress(csv_text.encode("utf-8")))
-                with open(os.path.join(tmp, d, "match_%s_p%d.json" % (g, p)), "w") as fh:
-                    json.dump(summ, fh)
-            out = os.path.join(tmp, "out")
-            rc = gj.main(["--ref", "local", "--tsplit-sha256", tsha, "--work",
-                          os.path.join(tmp, "work"), "--out", out, "--local", tmp])
+            tsha, kid = self._layout(tmp, "full")
+            rc, out = self._main(tmp, tsha)
             self.assertEqual(rc, 0)
             with open(os.path.join(out, "results.json")) as fh:
                 res = json.load(fh)
             self.assertTrue(res["gates_ok"], res["gates"])
             self.assertEqual(res["bootstrap"]["reps"], 200)
-            self.assertEqual(len(res["inputs"]), 15)
+            self.assertEqual(len(res["inputs"]), 15)   # tsplit, summary, keys_T.csv.gz, 12 match
+            self.assertEqual(res["keys_info"]["source"], "full")
+            self.assertEqual(res["keys_text_sha256"], kid)
             with open(os.path.join(out, "grade.txt")) as fh:
                 self.assertIn("GRADE_H1R ", fh.read())
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_main_local_parts(self):                                         # new (0.2.5 3a)
+        tmp = tempfile.mkdtemp()
+        try:
+            tsha, kid = self._layout(tmp, "parts")
+            rc, out = self._main(tmp, tsha)
+            self.assertEqual(rc, 0)
+            with open(os.path.join(out, "results.json")) as fh:
+                res = json.load(fh)
+            self.assertTrue(res["gates_ok"], res["gates"])
+            self.assertEqual(len(res["inputs"]), 17)   # tsplit, summary, 3 key parts, 12 match
+            self.assertNotIn("results/tsplit-keys-v1/keys_T.csv.gz", res["inputs"])
+            self.assertEqual(res["keys_info"]["source"], "parts")
+            self.assertEqual(res["keys_info"]["parts"], 3)
+            self.assertEqual(res["keys_text_sha256"], kid)
+            self.assertEqual(res["files"]["nom"]["problems"], [])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_main_local_tampered_part_exits_8(self):                         # new (0.2.5 3a)
+        tmp = tempfile.mkdtemp()
+        try:
+            tsha, _ = self._layout(tmp, "parts", tamper=True)
+            with self.assertRaises(SystemExit) as cm:
+                self._main(tmp, tsha)
+            self.assertEqual(cm.exception.code, 8)
+            self.assertFalse(os.path.exists(os.path.join(tmp, "out", "results.json")))
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

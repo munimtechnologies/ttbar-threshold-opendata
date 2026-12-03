@@ -1,19 +1,27 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""grade_job 0.1.0 -- the grade step of PREREG-v0.2 (tsplit), ttbar-threshold-opendata.
+"""grade_job 0.1.1 -- the grade step of PREREG-v0.2 (tsplit), ttbar-threshold-opendata.
+
+STAGED, NOT COMMITTED (2026-11-29). Commit only with AMENDMENT-0.2.5, and only after gate G0 of
+tsplit-keys-v2 has PASSED. Changes from 0.1.0 (AMENDMENT-0.2.5 point 3) and nothing else:
+  (a) keys_summary.json is read first; when it lists key parts (keys_job 0.1.1), the region-T
+      key text is rebuilt from keys_T_part<k>.csv.gz with the same rule and checks as
+      match_job 0.1.1 (every part's row count, the recorded text sha256, the total row count;
+      exit 8 otherwise) instead of reading keys_T.csv.gz. The key identity compared across
+      match parts is the sha256 of the UNCOMPRESSED key text.
+  (b) the FILES check requires match_job "0.1.1" and compares each part's keys_text_sha256
+      with that identity.
+  (c) results.json is written with json_default (NumPy scalars/arrays -> Python values, then
+      str only as a last resort).
+Classification, gates G0 to G3, closure, the split, the bootstrap seed and size, the H1/H1r
+bands and the information-only items are unchanged.
 
 Reads, at ONE fixed 40-hex commit of the repository (so no input can change afterwards):
-  results/tsplit-keys-v1/keys_T.csv.gz and keys_summary.json      (job A, keys_job 0.1.0)
-  <part dir>/match_<group>_p<k>.csv.gz and match_<group>_p<k>.json  (match_job 0.1.0)
+  results/tsplit-keys-v1/keys_summary.json and keys_T_part<k>.csv.gz (job A, keys_job 0.1.1)
+      (or keys_T.csv.gz when the summary lists no parts)
+  <part dir>/match_<group>_p<k>.csv.gz and match_<group>_p<k>.json  (match_job 0.1.1)
   tsplit/tsplit_core.py                                            (PINNED by sha256)
-and grades PREREG-v0.2 as fixed by AMENDMENTS 0.2.1, 0.2.2 and 0.2.3:
-  gates G0 (+ consistency), FILES, G1, G2, G3, CLOSURE -> H1 (R_C band), H1r (68 % interval),
-  plus the information-only items (pth1 split, smallest-barcode rule, share of S below
-  380 GeV, single-lepton share, runNumber agreement).
-
-Every number that the prereg fixes (bins, bands, gates, bootstrap seed and size, the split
-formulae) comes from tsplit_core; nothing is retyped here. Outputs: /out/results.json and
-/out/grade.txt (GRADE_* lines).
+Outputs: /out/results.json and /out/grade.txt (GRADE_* lines).
 
     python grade_job.py --ref <40-hex commit> --tsplit-sha256 <hex> --work /work --out /out
 """
@@ -31,10 +39,12 @@ import sys
 import time
 import urllib.request
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
+MATCH_JOB = "0.1.1"
 RAW = "https://raw.githubusercontent.com/munimtechnologies/ttbar-threshold-opendata/%s/"
 KEYS_DIR = "results/tsplit-keys-v1"
 TSPLIT_PATH = "tsplit/tsplit_core.py"
+PART_RE = r"keys_T_part\d+\.csv\.gz"
 MATCH_HEADER = "dsid,event,run,file,entry,n_t,n_tbar,mtt_l,mtt_s,st_t,st_tbar,s62"
 KEYS_HEADER = "dsid,run,event,group,w,dphi,mllbb,short"
 
@@ -61,6 +71,89 @@ def default_dirs():
     d[("ph7", 0)] = "results/tsplit-match-ph7-v1"
     d[("pth1", 0)] = "results/tsplit-match-pth1-v1"
     return d
+
+
+# ----------------------------------------------------------------------------- json (0.1.1 c)
+def json_default(o):
+    """JSON fallback: NumPy scalars/arrays -> Python values (without importing numpy), then str
+    as a last resort so the final write can never crash (the tsplit-keys-v1 bug)."""
+    if hasattr(o, "item") and callable(o.item):
+        try:
+            return o.item()
+        except (TypeError, ValueError):
+            pass
+    if hasattr(o, "tolist") and callable(o.tolist):
+        try:
+            return o.tolist()
+        except (TypeError, ValueError):
+            pass
+    return str(o)
+
+
+def write_json(path, obj):
+    with open(path, "w") as fh:
+        json.dump(obj, fh, indent=1, sort_keys=True, default=json_default)
+
+
+# ----------------------------------------------------------------------------- keys parts (0.1.1 a)
+def rebuild_from_parts(texts):
+    """Same rule as keys_job 0.1.1 and match_job 0.1.1: decoded part texts in order -> full CSV
+    text (header once). Every part must carry the same header line."""
+    if not texts:
+        return ""
+    head = texts[0].split("\n", 1)[0]
+    body = []
+    for t in texts:
+        if "\n" not in t:
+            raise ValueError("part without a header line")
+        h, rest = t.split("\n", 1)
+        if h != head:
+            raise ValueError("part header differs")
+        body.append(rest)
+    return head + "\n" + "".join(body)
+
+
+def summary_lists_parts(summary):
+    info = summary.get("keys_T")
+    return isinstance(info, dict) and bool(info.get("parts"))
+
+
+def parts_plan(summary):
+    """keys_summary.json (keys_job 0.1.1) -> (part file names, recorded rows, recorded text
+    sha256). Raises ValueError on anything unexpected. Identical to match_job 0.1.1."""
+    info = summary["keys_T"]
+    parts = info["parts"]
+    names = [str(p["file"]) for p in parts]
+    for nm in names:
+        if not re.fullmatch(PART_RE, nm):
+            raise ValueError("unexpected part name %r" % nm)
+    if len(set(names)) != len(names):
+        raise ValueError("duplicate part names")
+    rows = int(info["rows"])
+    if sum(int(p["rows"]) for p in parts) != rows:
+        raise ValueError("part rows do not add up to %d" % rows)
+    if "rows_keys_T" in summary and int(summary["rows_keys_T"]) != rows:
+        raise ValueError("rows_keys_T differs from keys_T.rows")
+    sha = str(info["text_sha256"]).lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", sha):
+        raise ValueError("bad text_sha256")
+    return names, rows, sha
+
+
+def keys_text_from_parts(summary, part_blobs):
+    """summary: parsed keys_summary.json; part_blobs: gzip bytes of each part, in the order of
+    summary['keys_T']['parts']. Returns (full text, checks dict); accept only if all True."""
+    names, rows, sha = parts_plan(summary)
+    if len(part_blobs) != len(names):
+        raise ValueError("got %d parts, summary lists %d" % (len(part_blobs), len(names)))
+    texts = [gzip.decompress(b).decode("utf-8") for b in part_blobs]
+    want_rows = [int(p["rows"]) for p in summary["keys_T"]["parts"]]
+    got_rows = [t.count("\n") - 1 for t in texts]
+    full = rebuild_from_parts(texts) if texts else ""
+    checks = {"part_rows_match": got_rows == want_rows,
+              "text_sha256_match": hashlib.sha256(full.encode("utf-8")).hexdigest() == sha,
+              "rows_match": (full.count("\n") - 1) == rows}
+    return full, checks
 
 
 # ----------------------------------------------------------------------------- parsing
@@ -113,9 +206,9 @@ def parse_part_dirs(overrides):
 
 
 # ----------------------------------------------------------------------------- checks
-def check_parts(group, summaries, keys_sha, tsplit_sha=""):
-    """AMENDMENT-0.2.2 s4 / 0.2.3 s3: every file of the sample read exactly once, by the
-    expected code, with the same keys file. summaries: list of match_*.json dicts."""
+def check_parts(group, summaries, keys_id, tsplit_sha=""):
+    """AMENDMENT-0.2.2 s4 / 0.2.3 s3 / 0.2.5 3(b): every file of the sample read exactly once, by
+    match_job 0.1.1, with the same key text (sha256 of the uncompressed text = keys_id)."""
     g = GROUPS[group]
     probs = []
     parts = sorted(int(s.get("part", -1)) for s in summaries)
@@ -124,7 +217,7 @@ def check_parts(group, summaries, keys_sha, tsplit_sha=""):
     seen = collections.Counter()
     for s in summaries:
         tag = "part %s" % (s.get("part"),)
-        if s.get("match_job") != "0.1.0":
+        if s.get("match_job") != MATCH_JOB:
             probs.append("%s match_job %r" % (tag, s.get("match_job")))
         if s.get("group") != group:
             probs.append("%s group %r" % (tag, s.get("group")))
@@ -134,8 +227,8 @@ def check_parts(group, summaries, keys_sha, tsplit_sha=""):
             probs.append("%s nparts %r" % (tag, s.get("nparts")))
         if int(s.get("files_total", -1)) != g["files"]:
             probs.append("%s files_total %r" % (tag, s.get("files_total")))
-        if str(s.get("keys_sha256", "")).lower() != str(keys_sha).lower():
-            probs.append("%s keys_sha256 differs" % tag)
+        if str(s.get("keys_text_sha256", "")).lower() != str(keys_id).lower():
+            probs.append("%s keys_text_sha256 differs" % tag)
         ps = str(s.get("tsplit_sha256", "")).lower()
         if re.fullmatch(r"[0-9a-f]{64}", str(tsplit_sha).lower()) and ps != str(tsplit_sha).lower():
             probs.append("%s tsplit_sha256 differs" % tag)
@@ -230,9 +323,10 @@ def _close(a, b, scale):
     return abs(a - b) <= CONSIST_TOL * max(1.0, abs(scale))
 
 
-def grade(keys_text, keys_summary, parts, ts, keys_sha, tsplit_sha="", n_rep=None, boot=True):
-    """parts: {group: [(match_csv_text, match_summary_dict), ...]}. Returns the results dict."""
-    res = {"grade_job": VERSION, "tsplit_core": ts.VERSION, "keys_sha256": keys_sha,
+def grade(keys_text, keys_summary, parts, ts, keys_id, tsplit_sha="", n_rep=None, boot=True):
+    """parts: {group: [(match_csv_text, match_summary_dict), ...]}. keys_id: sha256 of the
+    uncompressed key text. Returns the results dict."""
+    res = {"grade_job": VERSION, "tsplit_core": ts.VERSION, "keys_text_sha256": keys_id,
            "tsplit_sha256": tsplit_sha}
     rows = parse_keys(keys_text)
     by_group = {g: [r for r in rows if r["group"] == g] for g in GROUPS}
@@ -263,7 +357,7 @@ def grade(keys_text, keys_summary, parts, ts, keys_sha, tsplit_sha="", n_rep=Non
     cls, files, stats, ev, ev_s = {}, {}, {}, {}, {}
     for g, spec in GROUPS.items():
         plist = parts.get(g, [])
-        files[g] = check_parts(g, [p[1] for p in plist], keys_sha, tsplit_sha)
+        files[g] = check_parts(g, [p[1] for p in plist], keys_id, tsplit_sha)
         prow = []
         for text, _ in plist:
             prow.extend(parse_match(text))
@@ -301,6 +395,7 @@ def grade(keys_text, keys_summary, parts, ts, keys_sha, tsplit_sha="", n_rep=Non
         "G3": ts.gate_g3(dec["f_nom"][ts.UM], dec["f_ph7"][ts.UM]),
         "CLOSURE": dec["closure"] <= CLOSURE_TOL,
     }
+    gates = {k: bool(v) for k, v in gates.items()}
     gates_ok = all(gates.values())
     res["gates"] = {k: ("PASS" if v else "FAIL") for k, v in gates.items()}
     res["gates_ok"] = gates_ok
@@ -314,7 +409,7 @@ def grade(keys_text, keys_summary, parts, ts, keys_sha, tsplit_sha="", n_rep=Non
         "A_pred_ph7": (PRED_T["ph7"][0] - PRED_T["ph7"][1]) / (PRED_T["ph7"][0] + PRED_T["ph7"][1]),
         "A_T_prereg": REF_A_T, "Delta_prereg": 0.01825}
     res["H1"] = ts.grade_h1(rc, gates_ok)
-    res["R_C_outside_0_1"] = (rc is not None) and (rc < 0.0 or rc > 1.0)
+    res["R_C_outside_0_1"] = bool((rc is not None) and (rc < 0.0 or rc > 1.0))
     if boot:
         reps = ts.BOOT_REPS if n_rep is None else int(n_rep)
         rcs = ts.bootstrap_rc(ev["nom"], ev["ph7"], bkg, n_rep=reps, seed=ts.BOOT_SEED)
@@ -329,8 +424,8 @@ def grade(keys_text, keys_summary, parts, ts, keys_sha, tsplit_sha="", n_rep=Non
     # ---- information only (PREREG-v0.2 'not graded')
     info = {}
     pth = ts.decompose(sl["nom"], sl["pth1"])
-    info["pth1_vs_nom"] = {"valid": files["pth1"]["ok"] and ts.gate_fraction(
-        stats["pth1"]["matched_w"], stats["pth1"]["selected_w"], G1_FLOOR) and gates["G0"],
+    info["pth1_vs_nom"] = {"valid": bool(files["pth1"]["ok"] and ts.gate_fraction(
+        stats["pth1"]["matched_w"], stats["pth1"]["selected_w"], G1_FLOOR) and gates["G0"]),
         "A_nom": pth["A_nom"], "A_pth1": pth["A_ph7"], "Delta": pth["Delta"], "C": pth["C"],
         "S": pth["S"], "R_C": pth["R_C"], "band": ts.band(pth["R_C"])}
     sm = ts.decompose(ts.with_bkg(ts.accumulate(ev_s["nom"]), bkg),
@@ -413,11 +508,34 @@ def http_get(url, tries=4, timeout=180):
     raise SystemExit("FATAL could not download %s: %r" % (url, last))
 
 
+def load_keys(get, ksum, keys_sha256="record"):
+    """Returns (key text, key identity = sha256 of the uncompressed text, info dict).
+    Parts path when the summary lists parts (exit 8 if they do not reproduce it), else the
+    0.1.0 full-file path (keys_sha256 then pins the gzip file, or 'record')."""
+    if summary_lists_parts(ksum):
+        names, rows, sha = parts_plan(ksum)
+        blobs = [get(KEYS_DIR + "/" + nm) for nm in names]
+        text, checks = keys_text_from_parts(ksum, blobs)
+        print("GRADE_KEYS_PARTS parts=%d rows=%d text_sha256=%s %s" % (
+            len(names), rows, sha, json.dumps(checks, sort_keys=True)), flush=True)
+        if not all(checks.values()):
+            print("GRADE_FATAL keys parts do not reproduce keys_summary.json", flush=True)
+            raise SystemExit(8)
+        return text, sha, {"source": "parts", "parts": len(names), "rows": rows, "checks": checks}
+    kraw = get(KEYS_DIR + "/keys_T.csv.gz")
+    ksha = sha256_hex(kraw)
+    if keys_sha256 != "record" and ksha != keys_sha256.lower():
+        raise SystemExit("FATAL keys sha256 %s != pinned %s" % (ksha, keys_sha256))
+    text = gzip.decompress(kraw).decode("utf-8")
+    return text, sha256_hex(text.encode("utf-8")), {"source": "full", "keys_gz_sha256": ksha}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--ref", required=True, help="full 40-hex commit sha holding every input")
     ap.add_argument("--tsplit-sha256", required=True)
-    ap.add_argument("--keys-sha256", default="record")
+    ap.add_argument("--keys-sha256", default="record", help="pins keys_T.csv.gz (full source)")
+    ap.add_argument("--keys-summary-sha256", default="record", help="pins keys_summary.json")
     ap.add_argument("--part-dir", action="append", default=[], help="group:part=repo/dir")
     ap.add_argument("--work", required=True)
     ap.add_argument("--out", required=True)
@@ -455,26 +573,27 @@ def main(argv=None):
     if ts.VERSION != "0.1.0":
         raise SystemExit("FATAL tsplit_core version %s" % ts.VERSION)
 
-    kraw = get(KEYS_DIR + "/keys_T.csv.gz")
-    ksha = sha256_hex(kraw)
-    if a.keys_sha256 != "record" and ksha != a.keys_sha256.lower():
-        raise SystemExit("FATAL keys sha256 %s != pinned %s" % (ksha, a.keys_sha256))
-    ktext = gzip.decompress(kraw).decode("utf-8")
-    ksum = json.loads(get(KEYS_DIR + "/keys_summary.json").decode("utf-8"))
+    sraw = get(KEYS_DIR + "/keys_summary.json")
+    if a.keys_summary_sha256 != "record" and sha256_hex(sraw) != a.keys_summary_sha256.lower():
+        raise SystemExit("FATAL keys_summary sha256 %s != pinned %s" % (
+            sha256_hex(sraw), a.keys_summary_sha256))
+    ksum = json.loads(sraw.decode("utf-8"))
+    ktext, kid, kinfo = load_keys(get, ksum, a.keys_sha256)
     dirs = parse_part_dirs(a.part_dir)
     parts = {g: [] for g in GROUPS}
     for (g, p), d in sorted(dirs.items()):
         craw = get("%s/match_%s_p%d.csv.gz" % (d, g, p))
         jraw = get("%s/match_%s_p%d.json" % (d, g, p))
         parts[g].append((gzip.decompress(craw).decode("utf-8"), json.loads(jraw.decode("utf-8"))))
-    res = grade(ktext, ksum, parts, ts, ksha, pin)
+    res = grade(ktext, ksum, parts, ts, kid, pin)
+    res["keys_info"] = kinfo
+    res["keys_summary_sha256"] = sha256_hex(sraw)
     res["ref"] = a.ref
     res["part_dirs"] = {"%s:%d" % k: v for k, v in sorted(dirs.items())}
     res["inputs"] = inputs
     res["seconds"] = round(time.time() - t0, 1)
     lines = grade_lines(res)
-    with open(os.path.join(a.out, "results.json"), "w") as fh:
-        json.dump(res, fh, indent=1, sort_keys=True, default=str)
+    write_json(os.path.join(a.out, "results.json"), res)
     with open(os.path.join(a.out, "grade.txt"), "w") as fh:
         fh.write("\n".join(lines) + "\n")
     for ln in lines:
