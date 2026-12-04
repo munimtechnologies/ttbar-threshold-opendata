@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""Order guard for the tsplit match jobs (AMENDMENT-0.2.5 point 4).
+"""Order guard for the tsplit match jobs (AMENDMENT-0.2.5 point 4; AMENDMENT-0.2.6 point 4).
 
 Refuses to let a match job run unless, on the main branch of ttbar-threshold-opendata,
-  * AMENDMENT-0.2.5.md exists,
+  * AMENDMENT-0.2.5.md and AMENDMENT-0.2.6.md exist,
   * tsplit/match/match_job.py equals the copy shipped with this job (line endings ignored),
   * results/tsplit-keys-v1/keys_summary.json exists (job A's G0-PASSED outputs).
 Prints CHECK_MAIN lines; exit 9 on any failure. Standard library only."""
@@ -13,13 +13,14 @@ import time
 import urllib.request
 
 RAW = "https://raw.githubusercontent.com/munimtechnologies/ttbar-threshold-opendata/main/"
+AMENDMENTS = (("AMENDMENT-0.2.5.md", b"AMENDMENT 0.2.5"), ("AMENDMENT-0.2.6.md", b"AMENDMENT 0.2.6"))
 
 
 def get(path):
     last = None
     for k in range(4):
         try:
-            req = urllib.request.Request(RAW + path, headers={"User-Agent": "mv2-tsplit-check/0.1"})
+            req = urllib.request.Request(RAW + path, headers={"User-Agent": "mv2-tsplit-check/0.2"})
             with urllib.request.urlopen(req, timeout=120) as fh:
                 return fh.read()
         except Exception as exc:  # noqa: BLE001
@@ -35,12 +36,13 @@ def norm(b):
 
 def main():
     ok = True
-    amend = get("AMENDMENT-0.2.5.md")
-    if amend is None or b"AMENDMENT 0.2.5" not in amend:
-        print("CHECK_MAIN FAIL AMENDMENT-0.2.5.md missing on main", flush=True)
-        ok = False
-    else:
-        print("CHECK_MAIN OK AMENDMENT-0.2.5.md sha256=%s" % hashlib.sha256(amend).hexdigest())
+    for path, marker in AMENDMENTS:
+        amend = get(path)
+        if amend is None or marker not in amend:
+            print("CHECK_MAIN FAIL %s missing on main" % path, flush=True)
+            ok = False
+        else:
+            print("CHECK_MAIN OK %s sha256=%s" % (path, hashlib.sha256(amend).hexdigest()))
     remote = get("tsplit/match/match_job.py")
     with open("match_job.py", "rb") as fh:
         local = fh.read()

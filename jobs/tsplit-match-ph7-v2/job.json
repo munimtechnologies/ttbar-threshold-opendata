@@ -1,0 +1,19 @@
+{
+  "name": "tsplit-match-ph7-v2",
+  "kind": "compete",
+  "workdir": "E:/MV2-Pursuit/work/20261204T121119Z-science/tsplit-match",
+  "image": "python:3.12",
+  "setup": ["pip install -q -r requirements.txt"],
+  "run": [
+    "cd /work && python check_main.py > /out/check_main.txt 2>&1; rc=$?; cat /out/check_main.txt; exit $rc",
+    "cd /work && python -m py_compile match_job.py test_match_job.py && python -m unittest -v test_match_job > /out/match_tests.txt 2>&1; rc=$?; tail -n 8 /out/match_tests.txt; exit $rc",
+    "cd /work && sha256sum match_job.py test_match_job.py requirements.txt check_main.py | tee /out/sha256.txt && pip freeze | grep -iE '^(numpy|awkward|uproot|fsspec|aiohttp)==' | tee /out/versions.txt",
+    "cd /work && mkdir -p /data/dl-ph7 && rm -f /data/dl-ph7/*.part && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python match_job.py --group ph7 --part 0 --nparts 1 --keys-summary-sha256 fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df --keys-ref main --tsplit-sha256 5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 --work /work --out /out --cache-dir /data/dl-ph7 > /out/run.txt 2>&1; rc=$?; grep -E '^MATCH_(KEYS|INDEX|PIN|VERSIONS|METHODS|DONE|FATAL)' /out/run.txt | cut -c1-600; grep -m 3 '^MATCH_LADDER' /out/run.txt | cut -c1-900; tail -n 12 /out/run.txt | cut -c1-600; exit $rc"
+  ],
+  "network": true,
+  "data_urls": [],
+  "data_key": "tsplit-match",
+  "cpu": 1,
+  "memory_gb": 2,
+  "timeout_minutes": 715
+}

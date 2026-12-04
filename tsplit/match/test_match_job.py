@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""Unit tests for match_job 0.1.1 (standard library; NumPy tests run when numpy is installed; the
+"""Unit tests for match_job 0.1.2 (standard library; NumPy tests run when numpy is installed; the
 tsplit_core tests run when tsplit_core.py is found in ../ (repository layout) or ./tsplit (job
-layout))."""
+layout)). The tests of 0.1.1 are kept (the version test now expects 0.1.2); the Ladder class is
+new in 0.1.2 (AMENDMENT-0.2.6)."""
 import gzip
 import hashlib
+import io
 import json
 import math
 import os
@@ -256,13 +258,119 @@ class Rows(unittest.TestCase):
         self.assertFalse(mj.pin_ok(h, "0" * 64))
 
     def test_samples_and_paths(self):
-        self.assertEqual(mj.VERSION, "0.1.1")
+        self.assertEqual(mj.VERSION, "0.1.2")
         self.assertEqual({k: v["dsid"] for k, v in mj.SAMPLES.items()},
                          {"nom": 410470, "ph7": 411234, "pth1": 601491})
         self.assertEqual({k: v["files"] for k, v in mj.SAMPLES.items()},
                          {"nom": 190, "ph7": 35, "pth1": 28})
         self.assertEqual(mj.KEYS_SUMMARY_PATH, "results/tsplit-keys-v1/keys_summary.json")
         self.assertTrue(re.fullmatch(mj.PART_RE, "keys_T_part12.csv.gz"))
+
+
+class _Resp(io.BytesIO):
+    """Fake urlopen response: a readable byte stream with a status and context manager."""
+    status = 206
+
+
+class Ladder(unittest.TestCase):
+    """0.1.2 (AMENDMENT-0.2.6): read-method ladder, download and probe helpers."""
+
+    def test_methods_fixed(self):
+        self.assertEqual(mj.METHODS, ("fsspec-portal", "http-portal", "fsspec-eos", "http-eos",
+                                      "download"))
+        urls = mj.https_urls("root://e//eos/opendata/atlas/x/F.root.1")
+        self.assertEqual(mj.method_url("http-portal", urls), urls[0])
+        self.assertEqual(mj.method_url("fsspec-eos", urls), urls[1])
+        with self.assertRaises(ValueError):
+            mj.method_url("download", urls)
+
+    def test_method_plan(self):
+        self.assertEqual(mj.method_plan(0, 5), [0, 1, 2, 3, 4])
+        self.assertEqual(mj.method_plan(3, 5), [3, 4, 0, 1, 2])
+        self.assertEqual(sorted(mj.method_plan(4, 5)), list(range(5)))
+        with self.assertRaises(ValueError):
+            mj.method_plan(5, 5)
+
+    def test_ladder_falls_through_in_order(self):
+        tried = []
+
+        def read(name):
+            tried.append(name)
+            if name in ("a", "b"):
+                raise TypeError("'ClientResponseError' object is not subscriptable")
+            return "rows-from-" + name
+        i, res, errs = mj.read_ladder(("a", "b", "c", "d"), 0, read)
+        self.assertEqual((i, res), (2, "rows-from-c"))
+        self.assertEqual(tried, ["a", "b", "c"])
+        self.assertEqual(len(errs), 2)
+        self.assertTrue(errs[0].startswith("a: TypeError"))
+
+    def test_ladder_sticky_start_and_all_fail(self):
+        tried = []
+
+        def read(name):
+            tried.append(name)
+            return name
+        self.assertEqual(mj.read_ladder(("a", "b", "c"), 2, read)[:2], (2, "c"))
+        self.assertEqual(tried, ["c"])
+
+        def bad(name):
+            raise IOError("down " + name)
+        with self.assertRaises(mj.LadderError) as cm:
+            mj.read_ladder(("a", "b"), 1, bad)
+        self.assertEqual([e.split(":")[0] for e in cm.exception.errors], ["b", "a"])
+
+    def test_describe_exc_chain(self):
+        try:
+            try:
+                raise ValueError("inner")
+            except ValueError as e:
+                raise TypeError("outer") from e
+        except TypeError as exc:
+            txt = mj.describe_exc(exc)
+        self.assertIn("TypeError('outer')", txt)
+        self.assertIn("ValueError('inner')", txt)
+
+    def test_download_ok_and_size_check(self):
+        data = b"x" * 1000 + b"y" * 37
+        with tempfile.TemporaryDirectory() as d:
+            dest = os.path.join(d, "F.root.1")
+            n = mj.download_to("https://h/F", dest, len(data),
+                               opener=lambda req, timeout: _Resp(data), chunk=100)
+            self.assertEqual(n, len(data))
+            with open(dest, "rb") as fh:
+                self.assertEqual(fh.read(), data)
+            dest2 = os.path.join(d, "G.root.1")
+            with self.assertRaises(IOError):
+                mj.download_to("https://h/G", dest2, len(data) + 1,
+                               opener=lambda req, timeout: _Resp(data))
+            self.assertFalse(os.path.exists(dest2))
+            self.assertFalse(os.path.exists(dest2 + ".part"))
+
+    def test_download_error_leaves_nothing(self):
+        def boom(req, timeout):
+            raise IOError("reset")
+        with tempfile.TemporaryDirectory() as d:
+            dest = os.path.join(d, "H.root.1")
+            with self.assertRaises(IOError):
+                mj.download_to("https://h/H", dest, 10, opener=boom)
+            self.assertEqual(os.listdir(d), [])
+
+    def test_probe_range(self):
+        seen = {}
+
+        def op(req, timeout):
+            seen["range"] = req.get_header("Range")
+            return _Resp(b"z" * 1024)
+        self.assertEqual(mj.probe_range("https://h/F", 2048, opener=op), "HTTP 206 1024 bytes")
+        self.assertEqual(seen["range"], "bytes=2048-3071")
+
+        class E(Exception):
+            code = 429
+
+        def op2(req, timeout):
+            raise E("too many")
+        self.assertTrue(mj.probe_range("https://h/F", 0, opener=op2).startswith("HTTP 429 "))
 
 
 @unittest.skipUnless(TS is not None, "tsplit_core.py not found next to the tests")
