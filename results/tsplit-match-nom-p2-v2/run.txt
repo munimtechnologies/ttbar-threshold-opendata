@@ -1,0 +1,8 @@
+MATCH_PIN tsplit/tsplit_core.py ref=main sha256=5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 blob=08c9317af2dd6065cd0b6689847e9f85e92c7f64 bytes=9290 OK
+MATCH_PIN results/tsplit-keys-v1/keys_summary.json ref=main sha256=fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df blob=d227c44290c31bc3efbceceb750bff27e1da435b bytes=6415 OK
+MATCH_KEYS_PARTS parts=6 rows=101461 text_sha256=c9c6a03d4580ed9309091470c89d8ebd1ff71bded0c0fb06350ef1397a44af3c {"part_rows_match": true, "rows_match": true, "text_sha256_match": true}
+MATCH_KEYS group=nom dsid=410470 keys=41906 rows_dsid=41906 rows_all=101461
+MATCH_VERSIONS match_job=0.1.2 tsplit_core=0.1.0 numpy=1.26.4 awkward=2.6.7 uproot=5.3.10
+MATCH_INDEX record=80017 indices=["mc20_13TeV_MC_PhPy8EG_A14_ttbar_hdamp258p75_nonallhad_file_index.json"] files=190 expected=190
+MATCH_FILE nom idx=2 status=OK entries=150000 rows=208 foreign=0 s62=208 both=208 att=1 s=92 via=http-portal probe=HTTP 206 1024 bytes
+MATCH_LADDER idx=2 fsspec-portal: TypeError("'ClientResponseError' object is not subscriptable")

@@ -1,0 +1,50 @@
+{
+ "source": "E:\\MV2-Pursuit\\work\\20261204T121119Z-science\\compete\\tsplit-match-nom-p2\\job.json",
+ "normalized": {
+  "id": "ec7dc2c1386a",
+  "name": "tsplit-match-nom-p2-v2",
+  "job_path": "E:\\MV2-Pursuit\\work\\20261204T121119Z-science\\compete\\tsplit-match-nom-p2\\job.json",
+  "run": "20261204T121119Z-science",
+  "field": "science",
+  "kind": "compete",
+  "workdir": "E:\\MV2-Pursuit\\work\\20261204T121119Z-science\\tsplit-match",
+  "image": "python:3.12",
+  "run_network": true,
+  "network": true,
+  "setup": [
+   {
+    "name": "setup-01-pip",
+    "cmd": "pip install -q -r requirements.txt",
+    "timeout_seconds": 0
+   }
+  ],
+  "run_steps": [
+   {
+    "name": "run-01-cd",
+    "cmd": "cd /work && python check_main.py > /out/check_main.txt 2>&1; rc=$?; cat /out/check_main.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-02-cd",
+    "cmd": "cd /work && python -m py_compile match_job.py test_match_job.py && python -m unittest -v test_match_job > /out/match_tests.txt 2>&1; rc=$?; tail -n 8 /out/match_tests.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-03-cd",
+    "cmd": "cd /work && sha256sum match_job.py test_match_job.py requirements.txt check_main.py | tee /out/sha256.txt && pip freeze | grep -iE '^(numpy|awkward|uproot|fsspec|aiohttp)==' | tee /out/versions.txt",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-04-cd",
+    "cmd": "cd /work && mkdir -p /data/dl-nom-p2 && rm -f /data/dl-nom-p2/*.part && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python match_job.py --group nom --part 2 --nparts 4 --keys-summary-sha256 fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df --keys-ref main --tsplit-sha256 5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 --work /work --out /out --cache-dir /data/dl-nom-p2 > /out/run.txt 2>&1; rc=$?; grep -E '^MATCH_(KEYS|INDEX|PIN|VERSIONS|METHODS|DONE|FATAL)' /out/run.txt | cut -c1-600; grep -m 3 '^MATCH_LADDER' /out/run.txt | cut -c1-900; tail -n 12 /out/run.txt | cut -c1-600; exit $rc",
+    "timeout_seconds": 0
+   }
+  ],
+  "data_urls": [],
+  "data_key": "tsplit-match",
+  "cpu": 1,
+  "memory_gb": 2.0,
+  "timeout_minutes": 715.0,
+  "host_choice": "any"
+ }
+}

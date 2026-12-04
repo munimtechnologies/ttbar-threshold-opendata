@@ -1,0 +1,75 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "tsplit-match-nom-p2-v2",
+ "id": "ec7dc2c1386a",
+ "field": "science",
+ "run": "20261204T121119Z-science",
+ "kind": "compete",
+ "status": "failed",
+ "reason": "run ran out of memory (cap 2 GB)",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-04T12:58:25.750886+00:00",
+ "finished_at": "2026-12-04T13:13:46.999105+00:00",
+ "duration_seconds": 921,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 2.0,
+  "timeout_minutes": 715.0
+ },
+ "peak_memory_gb": 1.84,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q -r requirements.txt",
+   "exit": 0,
+   "seconds": 8
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python check_main.py > /out/check_main.txt 2>&1; rc=$?; cat /out/check_main.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python -m py_compile match_job.py test_match_job.py && python -m unittest -v test_match_job > /out/match_tests.txt 2>&1; rc=$?; tail -n 8 /out/match_tests.txt; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && sha256sum match_job.py test_match_job.py requirements.txt check_main.py | tee /out/sha256.txt && pip freeze | grep -iE '^(numpy|awkward|uproot|fsspec|aiohttp)==' | tee /out/versions.txt",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && mkdir -p /data/dl-nom-p2 && rm -f /data/dl-nom-p2/*.part && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python match_job.py --group nom --part 2 --nparts 4 --keys-summary-sha256 fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df --keys-ref main --tsplit-sha256 5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 --work /work --out /out --cache-d",
+   "exit": 137,
+   "seconds": 762
+  }
+ ],
+ "out_files": [
+  "check_main.txt",
+  "match_nom_p2.csv.gz",
+  "match_tests.txt",
+  "run.txt",
+  "sha256.txt",
+  "versions.txt"
+ ],
+ "out_files_total": 6,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-04-cd stderr] /mv2/steps/run-04-cd.sh: line 3:    60 Killed                  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python match_job.py --group nom --part 2 --nparts 4 --keys-summary-sha256 fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df --keys-ref main --tsplit-sha256 5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 --work /work --out /out --cache-dir /data/dl-nom-p2 > /out/run.txt 2>&1\n[run-04-cd stdout]  files=190 expected=190\nMATCH_LADDER idx=2 fsspec-portal: TypeError(\"'ClientResponseError' object is not subscriptable\")\nMATCH_PIN tsplit/tsplit_core.py ref=main sha256=5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 blob=08c9317af2dd6065cd0b6689847e9f85e92c7f64 bytes=9290 OK\nMATCH_PIN results/tsplit-keys-v1/keys_summary.json ref=main sha256=fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df blob=d227c44290c31bc3efbceceb750bff27e1da435b bytes=6415 OK\nMATCH_KEYS_PARTS parts=6 rows=101461 text_sha256=c9c6a03d4580ed9309091470c89d8ebd1ff71bded0c0fb06350ef1397a44af3c {\"part_rows_match\": true, \"rows_match\": true, \"text_sha256_match\": true}\nMATCH_KEYS group=nom dsid=410470 keys=41906 rows_dsid=41906 rows_all=101461\nMATCH_VERSIONS match_job=0.1.2 tsplit_core=0.1.0 numpy=1.26.4 awkward=2.6.7 uproot=5.3.10\nMATCH_INDEX record=80017 indices=[\"mc20_13TeV_MC_PhPy8EG_A14_ttbar_hdamp258p75_nonallhad_file_index.json\"] files=190 expected=190\nMATCH_FILE nom idx=2 status=OK entries=150000 rows=208 foreign=0 s62=208 both=208 att=1 s=92 via=http-portal probe=HTTP 206 1024 bytes\nMATCH_LADDER idx=2 fsspec-portal: TypeError(\"'ClientResponseError' object is not subscriptable\")\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261204T121119Z-science\\tsplit-match)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-tsplit-match, kept for later jobs)"
+ },
+ "note": ""
+}
