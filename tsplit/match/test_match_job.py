@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""Unit tests for match_job 0.1.2 (standard library; NumPy tests run when numpy is installed; the
-tsplit_core tests run when tsplit_core.py is found in ../ (repository layout) or ./tsplit (job
-layout)). The tests of 0.1.1 are kept (the version test now expects 0.1.2); the Ladder class is
-new in 0.1.2 (AMENDMENT-0.2.6)."""
+"""Unit tests for match_job 0.1.3 (standard library; NumPy tests run when numpy is installed;
+the uproot test runs when uproot is installed (inside the job); the tsplit_core tests run when
+tsplit_core.py is found in ../ (repository layout) or ./tsplit (job layout)). The tests of 0.1.2
+are kept (the version and METHODS tests now expect 0.1.3's values); the RangeReads class is new in
+0.1.3 (AMENDMENT-0.2.7)."""
 import gzip
 import hashlib
 import io
@@ -33,6 +34,11 @@ try:
     import numpy as NP  # noqa: N812
 except Exception:  # pragma: no cover
     NP = None
+
+try:
+    import uproot as UPROOT  # noqa: N812
+except Exception:  # pragma: no cover
+    UPROOT = None
 
 
 def _inv_mass(a, b):
@@ -258,13 +264,15 @@ class Rows(unittest.TestCase):
         self.assertFalse(mj.pin_ok(h, "0" * 64))
 
     def test_samples_and_paths(self):
-        self.assertEqual(mj.VERSION, "0.1.2")
+        self.assertEqual(mj.VERSION, "0.1.3")
         self.assertEqual({k: v["dsid"] for k, v in mj.SAMPLES.items()},
                          {"nom": 410470, "ph7": 411234, "pth1": 601491})
         self.assertEqual({k: v["files"] for k, v in mj.SAMPLES.items()},
                          {"nom": 190, "ph7": 35, "pth1": 28})
         self.assertEqual(mj.KEYS_SUMMARY_PATH, "results/tsplit-keys-v1/keys_summary.json")
         self.assertTrue(re.fullmatch(mj.PART_RE, "keys_T_part12.csv.gz"))
+        self.assertEqual(mj.STEP, 50000)
+        self.assertEqual(mj.ATTEMPTS, 3)
 
 
 class _Resp(io.BytesIO):
@@ -272,15 +280,21 @@ class _Resp(io.BytesIO):
     status = 206
 
 
+class _Resp200(io.BytesIO):
+    status = 200
+
+
 class Ladder(unittest.TestCase):
     """0.1.2 (AMENDMENT-0.2.6): read-method ladder, download and probe helpers."""
 
     def test_methods_fixed(self):
         self.assertEqual(mj.METHODS, ("fsspec-portal", "http-portal", "fsspec-eos", "http-eos",
-                                      "download"))
+                                      "download", "range-portal", "range-eos"))
         urls = mj.https_urls("root://e//eos/opendata/atlas/x/F.root.1")
         self.assertEqual(mj.method_url("http-portal", urls), urls[0])
         self.assertEqual(mj.method_url("fsspec-eos", urls), urls[1])
+        self.assertEqual(mj.method_url("range-portal", urls), urls[0])
+        self.assertEqual(mj.method_url("range-eos", urls), urls[1])
         with self.assertRaises(ValueError):
             mj.method_url("download", urls)
 
@@ -371,6 +385,207 @@ class Ladder(unittest.TestCase):
         def op2(req, timeout):
             raise E("too many")
         self.assertTrue(mj.probe_range("https://h/F", 0, opener=op2).startswith("HTTP 429 "))
+
+
+class RangeReads(unittest.TestCase):
+    """0.1.3 (AMENDMENT-0.2.7): range-file transport, method choice, throttle, time budget."""
+
+    DATA = bytes(bytearray((i * 7 + 3) % 256 for i in range(5000)))
+
+    def _fetcher(self, log=None, fail_first=0):
+        state = {"n": 0}
+
+        def fetch(url, start, stop):
+            state["n"] += 1
+            if state["n"] <= fail_first:
+                raise IOError("HTTP 503 try %d" % state["n"])
+            if log is not None:
+                log.append((start, stop))
+            return self.DATA[start:stop]
+        return fetch
+
+    def test_parse_methods(self):
+        self.assertEqual(mj.parse_methods(mj.DEFAULT_METHODS),
+                         ("range-portal", "range-eos", "download"))
+        self.assertEqual(mj.parse_methods(" download , range-eos "), ("download", "range-eos"))
+        for bad in ("", " , ", "range-portal,ftp", "download,download"):
+            with self.assertRaises(ValueError):
+                mj.parse_methods(bad)
+
+    def test_rangefile_matches_bytes_any_access(self):
+        log = []
+        rf = mj.RangeFile("https://h/F", len(self.DATA), fetch=self._fetcher(log), min_fetch=64,
+                          sleep=lambda s: None)
+        for start, stop in [(0, 403), (100, 200), (4990, 5000), (2500, 2501), (10, 4000),
+                            (0, 5000)]:
+            rf.seek(start)
+            self.assertEqual(rf.read(stop - start), self.DATA[start:stop])
+            self.assertEqual(rf.tell(), stop)
+        rf.seek(-10, 2)
+        self.assertEqual(rf.read(), self.DATA[-10:])
+        rf.seek(4995)
+        self.assertEqual(rf.read(100), self.DATA[4995:])
+        self.assertEqual(rf.read(5), b"")
+        rf.seek(5)
+        rf.seek(5, 1)
+        self.assertEqual(rf.read(3), self.DATA[10:13])
+        self.assertTrue(all(0 <= a < b <= len(self.DATA) for a, b in log))
+        self.assertEqual(rf.requests, len(log))
+        self.assertEqual(rf.retries, 0)
+        with self.assertRaises(ValueError):
+            rf.seek(-1)
+
+    def test_rangefile_readahead_serves_small_reads(self):
+        log = []
+        rf = mj.RangeFile("https://h/F", len(self.DATA), fetch=self._fetcher(log), min_fetch=1000)
+        rf.seek(0)
+        self.assertEqual(rf.read(10), self.DATA[:10])
+        rf.seek(500)
+        self.assertEqual(rf.read(400), self.DATA[500:900])
+        self.assertEqual(log, [(0, 1000)])
+        rf.seek(4500)
+        self.assertEqual(rf.read(10), self.DATA[4500:4510])
+        self.assertEqual(log, [(0, 1000), (4500, 5000)])
+
+    def test_rangefile_retries_then_fails(self):
+        sleeps = []
+        rf = mj.RangeFile("https://h/F", len(self.DATA), fetch=self._fetcher(fail_first=2),
+                          tries=3, sleep=sleeps.append)
+        self.assertEqual(rf.read(50), self.DATA[:50])
+        self.assertEqual((rf.retries, rf.requests, sleeps), (2, 1, [2, 4]))
+        self.assertTrue(rf.errors[0].startswith("OSError('HTTP 503 try 1'"))
+        rf2 = mj.RangeFile("https://h/F", len(self.DATA), fetch=self._fetcher(fail_first=9),
+                           tries=3, sleep=lambda s: None)
+        with self.assertRaises(IOError):
+            rf2.read(10)
+        self.assertEqual(rf2.stats()["retries"], 3)
+        rf2.close()
+        with self.assertRaises(ValueError):
+            rf2.read(1)
+        with self.assertRaises(ValueError):
+            mj.RangeFile("https://h/F", -1)
+
+    def test_merge_ranges(self):
+        rs = [(1000, 1100), (100, 200), (150, 300), (5000, 6000), (7, 7)]
+        self.assertEqual(mj.merge_ranges(rs, gap=500, max_block=10000),
+                         [(100, 300), (1000, 1100), (5000, 6000)])
+        self.assertEqual(mj.merge_ranges(rs, gap=800, max_block=10000),
+                         [(100, 1100), (5000, 6000)])
+        self.assertEqual(mj.merge_ranges(rs, gap=800, max_block=500),
+                         [(100, 300), (1000, 1100), (5000, 6000)])
+        self.assertEqual(mj.merge_ranges(rs, gap=0, max_block=10000, size=5500),
+                         [(100, 300), (1000, 1100), (5000, 5500)])
+        self.assertEqual(mj.merge_ranges([]), [])
+
+    def test_prefetch_serves_reads(self):
+        for workers in (1, 3):
+            log = []
+            rf = mj.RangeFile("https://h/F", len(self.DATA), fetch=self._fetcher(log),
+                              min_fetch=16)
+            n = rf.prefetch([(300, 400), (100, 200), (3000, 3100)], workers=workers, gap=150)
+            self.assertEqual(n, 2)
+            self.assertEqual(sorted(log), [(100, 400), (3000, 3100)])
+            for a, b in [(150, 250), (100, 400), (3050, 3100), (300, 301)]:
+                rf.seek(a)
+                self.assertEqual(rf.read(b - a), self.DATA[a:b])
+            self.assertEqual(len(log), 2)
+            self.assertEqual(rf.block_hits, 4)
+            rf.seek(390)
+            self.assertEqual(rf.read(20), self.DATA[390:410])
+            self.assertEqual(len(log), 3)
+            self.assertEqual(rf.prefetch([]), 0)
+            rf.seek(150)
+            self.assertEqual(rf.read(10), self.DATA[150:160])
+            self.assertEqual(rf.stats()["prefetched_blocks"], 2)
+
+    def test_prefetch_hook_never_raises(self):
+        rf = mj.RangeFile("https://h/F", len(self.DATA), fetch=self._fetcher())
+
+        class BadTree(object):
+            def __getitem__(self, k):
+                raise KeyError(k)
+        mj.prefetch_hook(rf)(BadTree(), ["a"], 0, 10)
+        self.assertEqual(rf.prefetch_errors, 1)
+        self.assertTrue(rf.errors[0].startswith("prefetch: KeyError"))
+        self.assertEqual(rf.read(5), self.DATA[:5])
+
+    def test_fetch_range_checks_status_and_length(self):
+        seen = {}
+
+        def op(req, timeout):
+            seen["range"] = req.get_header("Range")
+            return _Resp(self.DATA[100:200])
+        self.assertEqual(mj.fetch_range("https://h/F", 100, 200, opener=op), self.DATA[100:200])
+        self.assertEqual(seen["range"], "bytes=100-199")
+        with self.assertRaises(IOError):
+            mj.fetch_range("https://h/F", 100, 201, opener=op)
+        with self.assertRaises(IOError):
+            mj.fetch_range("https://h/F", 0, 10, opener=lambda req, timeout: _Resp200(b"x" * 10))
+        with self.assertRaises(ValueError):
+            mj.fetch_range("https://h/F", 5, 5, opener=op)
+
+    def test_download_throttle(self):
+        data = b"q" * 1037
+        sleeps = []
+        with tempfile.TemporaryDirectory() as d:
+            n = mj.download_to("https://h/F", os.path.join(d, "F"), len(data),
+                               opener=lambda req, timeout: _Resp(data), chunk=100,
+                               max_rate=100.0, clock=lambda: 0.0, sleep=sleeps.append)
+        self.assertEqual(n, 1037)
+        self.assertEqual(len(sleeps), 11)
+        self.assertAlmostEqual(sleeps[-1], 10.37)
+        with tempfile.TemporaryDirectory() as d:
+            sleeps2 = []
+            mj.download_to("https://h/F", os.path.join(d, "F"), len(data),
+                           opener=lambda req, timeout: _Resp(data), chunk=100,
+                           clock=lambda: 0.0, sleep=sleeps2.append)
+        self.assertEqual(sleeps2, [])
+
+    def test_budget_and_peak_rss(self):
+        self.assertFalse(mj.over_budget(0.0, 10_000.0, 0))
+        self.assertFalse(mj.over_budget(0.0, 60.0, 1))
+        self.assertTrue(mj.over_budget(0.0, 61.0, 1))
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "status")
+            with open(p, "w") as fh:
+                fh.write("Name:\tpython\nVmPeak:\t 999 kB\nVmHWM:\t  2048 kB\nVmRSS:\t 1024 kB\n")
+            self.assertEqual(mj.peak_rss_mb(p), 2.0)
+            self.assertEqual(mj.peak_rss_mb(os.path.join(d, "missing")), -1.0)
+
+    @unittest.skipUnless(UPROOT is not None and NP is not None, "uproot/numpy not installed")
+    def test_uproot_reads_through_rangefile(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "t.root")
+            x = NP.arange(20000, dtype=NP.int64) * 3
+            y = NP.arange(20000, dtype=NP.float64) * 0.5
+            with UPROOT.recreate(p) as fout:
+                fout["CollectionTree"] = {"x": x, "y": y}
+            with open(p, "rb") as fh:
+                data = fh.read()
+            log = []
+
+            def fetch(url, start, stop):
+                log.append((start, stop))
+                return data[start:stop]
+            rf = mj.RangeFile("https://h/t.root", len(data), fetch=fetch, min_fetch=4096)
+            with UPROOT.open(rf) as fh:
+                t = fh["CollectionTree"]
+                self.assertEqual(int(t.num_entries), 20000)
+                got = t.arrays(["x", "y"], entry_start=5000, entry_stop=15000, library="np")
+                rngs = mj.basket_ranges(t, ["x", "y"], 5000, 15000)
+                mj.prefetch_hook(rf, workers=2)(t, ["x", "y"], 0, 20000)
+                got2 = t.arrays(["x", "y"], entry_start=0, entry_stop=20000, library="np")
+            self.assertTrue((got["x"] == x[5000:15000]).all())
+            self.assertTrue((got["y"] == y[5000:15000]).all())
+            self.assertTrue((got2["x"] == x).all())
+            self.assertTrue((got2["y"] == y).all())
+            self.assertGreater(rf.requests, 0)
+            self.assertEqual(rf.requests, len(log))
+            self.assertEqual(rf.prefetch_errors, 0, rf.errors)
+            self.assertTrue(all(0 < a < b <= len(data) for a, b in rngs))
+            # information only (not asserted): did uproot's basket reads hit the prefetched blocks?
+            print("UPROOT_PREFETCH_TEST ranges=%d blocks=%d hits=%d requests=%d" % (
+                len(rngs), rf.prefetched, rf.block_hits, rf.requests))
 
 
 @unittest.skipUnless(TS is not None, "tsplit_core.py not found next to the tests")

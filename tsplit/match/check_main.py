@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""Order guard for the tsplit match jobs (AMENDMENT-0.2.5 point 4; AMENDMENT-0.2.6 point 4).
+"""Order guard for the tsplit match jobs (AMENDMENT-0.2.5 point 4; 0.2.6 point 4; 0.2.7 point 5).
 
 Refuses to let a match job run unless, on the main branch of ttbar-threshold-opendata,
-  * AMENDMENT-0.2.5.md and AMENDMENT-0.2.6.md exist,
+  * AMENDMENT-0.2.5.md, AMENDMENT-0.2.6.md and AMENDMENT-0.2.7.md exist,
   * tsplit/match/match_job.py equals the copy shipped with this job (line endings ignored),
   * results/tsplit-keys-v1/keys_summary.json exists (job A's G0-PASSED outputs).
 Prints CHECK_MAIN lines; exit 9 on any failure. Standard library only."""
@@ -13,14 +13,15 @@ import time
 import urllib.request
 
 RAW = "https://raw.githubusercontent.com/munimtechnologies/ttbar-threshold-opendata/main/"
-AMENDMENTS = (("AMENDMENT-0.2.5.md", b"AMENDMENT 0.2.5"), ("AMENDMENT-0.2.6.md", b"AMENDMENT 0.2.6"))
+AMENDMENTS = (("AMENDMENT-0.2.5.md", b"AMENDMENT 0.2.5"), ("AMENDMENT-0.2.6.md", b"AMENDMENT 0.2.6"),
+              ("AMENDMENT-0.2.7.md", b"AMENDMENT 0.2.7"))
 
 
 def get(path):
     last = None
     for k in range(4):
         try:
-            req = urllib.request.Request(RAW + path, headers={"User-Agent": "mv2-tsplit-check/0.2"})
+            req = urllib.request.Request(RAW + path, headers={"User-Agent": "mv2-tsplit-check/0.3"})
             with urllib.request.urlopen(req, timeout=120) as fh:
                 return fh.read()
         except Exception as exc:  # noqa: BLE001
