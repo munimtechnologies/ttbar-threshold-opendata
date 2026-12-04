@@ -1,0 +1,640 @@
+{
+ "dsid": 410470,
+ "entries": 0,
+ "failed_files": 47,
+ "files": [
+  {
+   "attempts": 3,
+   "bytes": 2187740232,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 2,
+   "seconds": 273.4,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000014.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2198857637,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 6,
+   "seconds": 261.7,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000019.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2182470307,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 10,
+   "seconds": 262.0,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000025.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2181750830,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 14,
+   "seconds": 243.3,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000033.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2183904375,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 18,
+   "seconds": 268.0,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000037.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2325496882,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 22,
+   "seconds": 251.0,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000153.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2324823192,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 26,
+   "seconds": 258.6,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000201.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2330255652,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 30,
+   "seconds": 269.8,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000427.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2621799240,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 34,
+   "seconds": 256.6,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000643.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2910939939,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 38,
+   "seconds": 313.4,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000674.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2183686931,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 42,
+   "seconds": 267.1,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000014.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2179416425,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 46,
+   "seconds": 250.3,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000018.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2182034276,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 50,
+   "seconds": 251.6,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000022.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2184099984,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 54,
+   "seconds": 248.8,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000027.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2181105817,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 58,
+   "seconds": 242.3,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000031.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2181985446,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 62,
+   "seconds": 256.1,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000035.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2182837875,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 66,
+   "seconds": 244.3,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000112.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2182730319,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 70,
+   "seconds": 265.1,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000118.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2182397387,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 74,
+   "seconds": 269.3,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000124.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2180872787,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 78,
+   "seconds": 255.9,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000130.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2181684879,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 82,
+   "seconds": 254.4,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000160.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2184185185,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 86,
+   "seconds": 241.8,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000167.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2182854439,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 90,
+   "seconds": 252.0,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000172.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2183229059,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 94,
+   "seconds": 230.6,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000178.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2179062242,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 98,
+   "seconds": 253.7,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000182.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3056857747,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 102,
+   "seconds": 242.6,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000225.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3057815159,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 106,
+   "seconds": 309.1,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000230.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3057225895,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 110,
+   "seconds": 269.9,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000234.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3050695077,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 114,
+   "seconds": 257.8,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000240.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3050052136,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 118,
+   "seconds": 274.2,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000245.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2181975162,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 122,
+   "seconds": 259.7,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000251.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2180383669,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 126,
+   "seconds": 243.6,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000256.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2182827170,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 130,
+   "seconds": 249.8,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000262.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2471111585,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 134,
+   "seconds": 273.0,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000266.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2182720104,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 138,
+   "seconds": 250.9,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000270.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3049893843,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 142,
+   "seconds": 300.2,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000274.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3055594380,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 146,
+   "seconds": 281.6,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000278.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3051136300,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 150,
+   "seconds": 256.7,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000283.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2917475836,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 154,
+   "seconds": 254.6,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000290.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3051141371,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 158,
+   "seconds": 229.2,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000294.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3052364024,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 162,
+   "seconds": 289.9,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000348.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3056279380,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 166,
+   "seconds": 235.6,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000353.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2759818962,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 170,
+   "seconds": 279.5,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000357.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3050544804,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 174,
+   "seconds": 239.9,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000364.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3052629752,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 178,
+   "seconds": 262.2,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000369.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 3053923821,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 182,
+   "seconds": 261.8,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000374.pool.root.1"
+  },
+  {
+   "attempts": 3,
+   "bytes": 2180636172,
+   "errors": [
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")",
+    "TypeError(\"'ClientResponseError' object is not subscriptable\")"
+   ],
+   "file": 186,
+   "seconds": 228.6,
+   "status": "FAILED",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000417.pool.root.1"
+  }
+ ],
+ "files_total": 190,
+ "group": "nom",
+ "indices": [
+  "mc20_13TeV_MC_PhPy8EG_A14_ttbar_hdamp258p75_nonallhad_file_index.json"
+ ],
+ "keys": 41906,
+ "keys_info": {
+  "keys_summary_sha256": "fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df",
+  "parts": 6,
+  "rows": 101461,
+  "source": "parts",
+  "text_sha256": "c9c6a03d4580ed9309091470c89d8ebd1ff71bded0c0fb06350ef1397a44af3c"
+ },
+ "keys_ref": "main",
+ "keys_text_sha256": "c9c6a03d4580ed9309091470c89d8ebd1ff71bded0c0fb06350ef1397a44af3c",
+ "match_job": "0.1.1",
+ "nparts": 4,
+ "part": 2,
+ "record": 80017,
+ "rows": 0,
+ "seconds": 12196.6,
+ "tsplit_sha256": "5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0"
+}

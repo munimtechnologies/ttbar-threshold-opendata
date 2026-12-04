@@ -1,0 +1,54 @@
+MATCH_PIN tsplit/tsplit_core.py ref=main sha256=5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 blob=08c9317af2dd6065cd0b6689847e9f85e92c7f64 bytes=9290 OK
+MATCH_PIN results/tsplit-keys-v1/keys_summary.json ref=main sha256=fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df blob=d227c44290c31bc3efbceceb750bff27e1da435b bytes=6415 OK
+MATCH_KEYS_PARTS parts=6 rows=101461 text_sha256=c9c6a03d4580ed9309091470c89d8ebd1ff71bded0c0fb06350ef1397a44af3c {"part_rows_match": true, "rows_match": true, "text_sha256_match": true}
+MATCH_KEYS group=nom dsid=410470 keys=41906 rows_dsid=41906 rows_all=101461
+MATCH_VERSIONS match_job=0.1.1 tsplit_core=0.1.0 numpy=1.26.4 awkward=2.6.7 uproot=5.3.10
+MATCH_INDEX record=80017 indices=["mc20_13TeV_MC_PhPy8EG_A14_ttbar_hdamp258p75_nonallhad_file_index.json"] files=190 expected=190
+MATCH_FILE nom idx=2 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=273
+MATCH_FILE nom idx=6 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=262
+MATCH_FILE nom idx=10 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=262
+MATCH_FILE nom idx=14 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=243
+MATCH_FILE nom idx=18 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=268
+MATCH_FILE nom idx=22 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=251
+MATCH_FILE nom idx=26 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=259
+MATCH_FILE nom idx=30 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=270
+MATCH_FILE nom idx=34 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=257
+MATCH_FILE nom idx=38 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=313
+MATCH_FILE nom idx=42 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=267
+MATCH_FILE nom idx=46 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=250
+MATCH_FILE nom idx=50 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=252
+MATCH_FILE nom idx=54 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=249
+MATCH_FILE nom idx=58 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=242
+MATCH_FILE nom idx=62 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=256
+MATCH_FILE nom idx=66 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=244
+MATCH_FILE nom idx=70 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=265
+MATCH_FILE nom idx=74 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=269
+MATCH_FILE nom idx=78 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=256
+MATCH_FILE nom idx=82 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=254
+MATCH_FILE nom idx=86 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=242
+MATCH_FILE nom idx=90 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=252
+MATCH_FILE nom idx=94 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=231
+MATCH_FILE nom idx=98 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=254
+MATCH_FILE nom idx=102 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=243
+MATCH_FILE nom idx=106 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=309
+MATCH_FILE nom idx=110 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=270
+MATCH_FILE nom idx=114 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=258
+MATCH_FILE nom idx=118 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=274
+MATCH_FILE nom idx=122 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=260
+MATCH_FILE nom idx=126 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=244
+MATCH_FILE nom idx=130 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=250
+MATCH_FILE nom idx=134 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=273
+MATCH_FILE nom idx=138 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=251
+MATCH_FILE nom idx=142 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=300
+MATCH_FILE nom idx=146 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=282
+MATCH_FILE nom idx=150 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=257
+MATCH_FILE nom idx=154 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=255
+MATCH_FILE nom idx=158 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=229
+MATCH_FILE nom idx=162 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=290
+MATCH_FILE nom idx=166 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=236
+MATCH_FILE nom idx=170 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=280
+MATCH_FILE nom idx=174 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=240
+MATCH_FILE nom idx=178 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=262
+MATCH_FILE nom idx=182 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=262
+MATCH_FILE nom idx=186 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=229
+MATCH_DONE group=nom part=2/4 files=47 failed=47 entries=0 rows=0 s=12197

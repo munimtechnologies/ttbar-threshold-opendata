@@ -1,0 +1,27 @@
+test_index_files_dil_only_sorted (test_match_job.Index.test_index_files_dil_only_sorted) ... ok
+test_part_files (test_match_job.Index.test_part_files) ... ok
+test_regexes_distinct (test_match_job.Index.test_regexes_distinct) ... ok
+test_urls (test_match_job.Index.test_urls) ... ok
+test_default_plain_objects (test_match_job.Json.test_default_plain_objects) ... ok
+test_numpy_values_and_write_summary (test_match_job.Json.test_numpy_values_and_write_summary) ... ok
+test_gzip_roundtrip (test_match_job.Keys.test_gzip_roundtrip) ... ok
+test_load_keys (test_match_job.Keys.test_load_keys) ... ok
+test_negative_event_rejected (test_match_job.Keys.test_negative_event_rejected) ... ok
+test_dropped_row_is_caught (test_match_job.Parts.test_dropped_row_is_caught) ... ok
+test_header_mismatch (test_match_job.Parts.test_header_mismatch) ... ok
+test_plan_rejects_bad_summaries (test_match_job.Parts.test_plan_rejects_bad_summaries) ... ok
+test_rebuild_matches_and_keys_equal (test_match_job.Parts.test_rebuild_matches_and_keys_equal) ... ok
+test_single_part_and_header_only (test_match_job.Parts.test_single_part_and_header_only) ... ok
+test_wrong_sha_is_caught (test_match_job.Parts.test_wrong_sha_is_caught) ... ok
+test_csv_row (test_match_job.Rows.test_csv_row) ... ok
+test_entries_and_mass (test_match_job.Rows.test_entries_and_mass) ... ok
+test_hashes (test_match_job.Rows.test_hashes) ... ok
+test_raw_url_and_pin (test_match_job.Rows.test_raw_url_and_pin) ... ok
+test_samples_and_paths (test_match_job.Rows.test_samples_and_paths) ... ok
+test_truth_row_largest_and_smallest (test_match_job.WithCore.test_truth_row_largest_and_smallest) ... skipped 'tsplit_core.py not found next to the tests'
+test_truth_row_tie_and_missing (test_match_job.WithCore.test_truth_row_tie_and_missing) ... skipped 'tsplit_core.py not found next to the tests'
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.005s
+
+OK (skipped=2)

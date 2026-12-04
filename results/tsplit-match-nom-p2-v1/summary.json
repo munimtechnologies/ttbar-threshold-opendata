@@ -1,0 +1,82 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "tsplit-match-nom-p2-v1",
+ "id": "e2959d6203c2",
+ "field": "science",
+ "run": "20261203T221357Z-science",
+ "kind": "compete",
+ "status": "failed",
+ "reason": "run step exited 7",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-04T08:21:16.632600+00:00",
+ "finished_at": "2026-12-04T11:47:24.736944+00:00",
+ "duration_seconds": 12368,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 2.0,
+  "timeout_minutes": 600.0
+ },
+ "peak_memory_gb": 0.27,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q -r requirements.txt",
+   "exit": 0,
+   "seconds": 8
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python check_main.py > /out/check_main.txt 2>&1; rc=$?; cat /out/check_main.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python -m py_compile match_job.py test_match_job.py && python -m unittest -v test_match_job > /out/match_tests.txt 2>&1; rc=$?; tail -n 8 /out/match_tests.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && sha256sum match_job.py test_match_job.py requirements.txt check_main.py | tee /out/sha256.txt && pip freeze | grep -iE '^(numpy|awkward|uproot|fsspec|aiohttp)==' | tee /out/versions.txt",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python match_job.py --group nom --part 2 --nparts 4 --keys-summary-sha256 fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df --keys-ref main --tsplit-sha256 5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 --work /work --out /out > /out/run.txt 2>&1; rc=$?; grep -E '^MATCH_(KEYS|INDEX|PIN|VERSIONS|",
+   "exit": 7,
+   "seconds": 12197
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work && python -m unittest -v test_match_job > /out/match_tests_core.txt 2>&1; rc=$?; tail -n 5 /out/match_tests_core.txt; exit $rc",
+   "exit": "not run",
+   "seconds": null
+  }
+ ],
+ "out_files": [
+  "check_main.txt",
+  "match_nom_p2.csv.gz",
+  "match_nom_p2.json",
+  "match_tests.txt",
+  "run.txt",
+  "sha256.txt",
+  "versions.txt"
+ ],
+ "out_files_total": 7,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-04-cd stdout] x=146 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=282\nMATCH_FILE nom idx=150 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=257\nMATCH_FILE nom idx=154 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=255\nMATCH_FILE nom idx=158 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=229\nMATCH_FILE nom idx=162 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=290\nMATCH_FILE nom idx=166 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=236\nMATCH_FILE nom idx=170 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=280\nMATCH_FILE nom idx=174 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=240\nMATCH_FILE nom idx=178 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=262\nMATCH_FILE nom idx=182 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=262\nMATCH_FILE nom idx=186 status=FAILED entries=None rows=None foreign=None s62=None both=None att=3 s=229\nMATCH_DONE group=nom part=2/4 files=47 failed=47 entries=0 rows=0 s=12197\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261203T221357Z-science\\tsplit-match)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-tsplit-match, kept for later jobs)"
+ },
+ "note": ""
+}
