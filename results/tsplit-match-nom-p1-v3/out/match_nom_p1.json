@@ -1,0 +1,1551 @@
+{
+ "dsid": 410470,
+ "entries": 8320000,
+ "failed_files": 0,
+ "files": [
+  {
+   "attempts": 1,
+   "both": 179,
+   "bytes": 2203153603,
+   "entries": 150000,
+   "errors": [],
+   "file": 1,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 171.0,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 31143854,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2163,
+     "requests": 2175,
+     "retries": 0
+    }
+   ],
+   "rows": 179,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 179,
+   "seconds": 168.9,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000013.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000013.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 199,
+   "bytes": 2188330161,
+   "entries": 150000,
+   "errors": [],
+   "file": 5,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 218.7,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 31606505,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2163,
+     "requests": 2174,
+     "retries": 0
+    }
+   ],
+   "rows": 199,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 199,
+   "seconds": 131.7,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000018.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000018.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 201,
+   "bytes": 2181953090,
+   "entries": 150000,
+   "errors": [],
+   "file": 9,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 231.2,
+   "range_stats": [
+    {
+     "block_hits": 7537,
+     "bytes": 31075114,
+     "errors": [
+      "RemoteDisconnected('Remote end closed connection without response')",
+      "RemoteDisconnected('Remote end closed connection without response')",
+      "RemoteDisconnected('Remote end closed connection without response')"
+     ],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2162,
+     "requests": 2174,
+     "retries": 5
+    }
+   ],
+   "rows": 201,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 201,
+   "seconds": 3880.4,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000024.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000024.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 199,
+   "bytes": 2181653708,
+   "entries": 150000,
+   "errors": [],
+   "file": 13,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 231.2,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 31318485,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2149,
+     "requests": 2161,
+     "retries": 0
+    }
+   ],
+   "rows": 199,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 199,
+   "seconds": 192.2,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000031.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000031.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 187,
+   "bytes": 2183738093,
+   "entries": 150000,
+   "errors": [],
+   "file": 17,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 231.2,
+   "range_stats": [
+    {
+     "block_hits": 7537,
+     "bytes": 31931753,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2162,
+     "requests": 2174,
+     "retries": 0
+    }
+   ],
+   "rows": 187,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 187,
+   "seconds": 181.9,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000036.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000036.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 211,
+   "bytes": 2354545138,
+   "entries": 160000,
+   "errors": [],
+   "file": 21,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 237.1,
+   "range_stats": [
+    {
+     "block_hits": 8014,
+     "bytes": 33136549,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2304,
+     "requests": 2319,
+     "retries": 0
+    }
+   ],
+   "rows": 211,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 211,
+   "seconds": 188.9,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000152.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000152.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 190,
+   "bytes": 2325831946,
+   "entries": 160000,
+   "errors": [],
+   "file": 25,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 237.1,
+   "range_stats": [
+    {
+     "block_hits": 8007,
+     "bytes": 33927318,
+     "errors": [
+      "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')) <- SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')",
+      "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')) <- SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')",
+      "RemoteDisconnected('Remote end closed connection without response')"
+     ],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2316,
+     "requests": 2331,
+     "retries": 7
+    }
+   ],
+   "rows": 190,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 190,
+   "seconds": 951.3,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000164.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000164.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 215,
+   "bytes": 2329593147,
+   "entries": 160000,
+   "errors": [],
+   "file": 29,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 245.8,
+   "range_stats": [
+    {
+     "block_hits": 8007,
+     "bytes": 34101601,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2300,
+     "requests": 2315,
+     "retries": 0
+    }
+   ],
+   "rows": 215,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 215,
+   "seconds": 132.7,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000244.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000244.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 204,
+   "bytes": 2618277727,
+   "entries": 180000,
+   "errors": [],
+   "file": 33,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 249.9,
+   "range_stats": [
+    {
+     "block_hits": 9007,
+     "bytes": 37995939,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2598,
+     "requests": 2613,
+     "retries": 0
+    }
+   ],
+   "rows": 204,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 204,
+   "seconds": 156.6,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000626.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000626.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 257,
+   "bytes": 3072812158,
+   "entries": 210000,
+   "errors": [],
+   "file": 37,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 249.9,
+   "range_stats": [
+    {
+     "block_hits": 10528,
+     "bytes": 43207928,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3045,
+     "requests": 3065,
+     "retries": 0
+    }
+   ],
+   "rows": 257,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 257,
+   "seconds": 164.5,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000671.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620644._000671.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 174,
+   "bytes": 2181169069,
+   "entries": 150000,
+   "errors": [],
+   "file": 41,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 249.9,
+   "range_stats": [
+    {
+     "block_hits": 7519,
+     "bytes": 30744846,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2152,
+     "requests": 2163,
+     "retries": 0
+    }
+   ],
+   "rows": 174,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 174,
+   "seconds": 124.0,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000013.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000013.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 197,
+   "bytes": 2183438666,
+   "entries": 150000,
+   "errors": [],
+   "file": 45,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 249.9,
+   "range_stats": [
+    {
+     "block_hits": 7514,
+     "bytes": 31080151,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2160,
+     "requests": 2170,
+     "retries": 0
+    }
+   ],
+   "rows": 197,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 197,
+   "seconds": 117.4,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000017.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000017.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 176,
+   "bytes": 2180317264,
+   "entries": 150000,
+   "errors": [],
+   "file": 49,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 249.9,
+   "range_stats": [
+    {
+     "block_hits": 7519,
+     "bytes": 31327291,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2150,
+     "requests": 2161,
+     "retries": 0
+    }
+   ],
+   "rows": 176,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 176,
+   "seconds": 125.1,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000021.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000021.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 196,
+   "bytes": 2183560502,
+   "entries": 150000,
+   "errors": [],
+   "file": 53,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 252.5,
+   "range_stats": [
+    {
+     "block_hits": 7521,
+     "bytes": 30819545,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2144,
+     "requests": 2155,
+     "retries": 0
+    }
+   ],
+   "rows": 196,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 196,
+   "seconds": 125.8,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000026.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000026.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 219,
+   "bytes": 2179464768,
+   "entries": 150000,
+   "errors": [],
+   "file": 57,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 252.3,
+   "range_stats": [
+    {
+     "block_hits": 7510,
+     "bytes": 31780658,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2130,
+     "requests": 2141,
+     "retries": 0
+    }
+   ],
+   "rows": 219,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 219,
+   "seconds": 127.9,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000030.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000030.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 205,
+   "bytes": 2184803182,
+   "entries": 150000,
+   "errors": [],
+   "file": 61,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 252.3,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 31920691,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2147,
+     "requests": 2158,
+     "retries": 0
+    }
+   ],
+   "rows": 205,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 205,
+   "seconds": 122.3,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000034.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000034.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 156,
+   "bytes": 2183631330,
+   "entries": 150000,
+   "errors": [],
+   "file": 65,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 252.3,
+   "range_stats": [
+    {
+     "block_hits": 7512,
+     "bytes": 30532564,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2162,
+     "requests": 2173,
+     "retries": 0
+    }
+   ],
+   "rows": 156,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 156,
+   "seconds": 120.8,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000111.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000111.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 208,
+   "bytes": 2182223406,
+   "entries": 150000,
+   "errors": [],
+   "file": 69,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 252.3,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 31639086,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2145,
+     "requests": 2157,
+     "retries": 0
+    }
+   ],
+   "rows": 208,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 208,
+   "seconds": 123.6,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000117.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000117.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 204,
+   "bytes": 2181390816,
+   "entries": 150000,
+   "errors": [],
+   "file": 73,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 252.3,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 30871001,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2150,
+     "requests": 2161,
+     "retries": 0
+    }
+   ],
+   "rows": 204,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 204,
+   "seconds": 125.3,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000122.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000122.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 186,
+   "bytes": 2181444737,
+   "entries": 150000,
+   "errors": [],
+   "file": 77,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 254.2,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 30807470,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2162,
+     "requests": 2173,
+     "retries": 0
+    }
+   ],
+   "rows": 186,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 186,
+   "seconds": 124.6,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000129.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000129.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 187,
+   "bytes": 2181185386,
+   "entries": 150000,
+   "errors": [],
+   "file": 81,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 258.5,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 30741773,
+     "errors": [
+      "IncompleteRead(4669469 bytes read) <- IncompleteRead(16378 bytes read, 14886 more expected)"
+     ],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2153,
+     "requests": 2164,
+     "retries": 1
+    }
+   ],
+   "rows": 187,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 187,
+   "seconds": 137.9,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000159.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000159.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 179,
+   "bytes": 2181993006,
+   "entries": 150000,
+   "errors": [],
+   "file": 85,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 258.5,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 31288313,
+     "errors": [
+      "IncompleteRead(4701690 bytes read) <- IncompleteRead(0 bytes read) <- ValueError(\"invalid literal for int() with base 16: b''\")"
+     ],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2156,
+     "requests": 2167,
+     "retries": 1
+    }
+   ],
+   "rows": 179,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 179,
+   "seconds": 136.1,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000165.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000165.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 170,
+   "bytes": 2179294628,
+   "entries": 150000,
+   "errors": [],
+   "file": 89,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 258.5,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 31844373,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2162,
+     "requests": 2173,
+     "retries": 0
+    }
+   ],
+   "rows": 170,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 170,
+   "seconds": 123.4,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000171.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000171.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 172,
+   "bytes": 2196220422,
+   "entries": 150000,
+   "errors": [],
+   "file": 93,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 258.5,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 30754953,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2168,
+     "requests": 2180,
+     "retries": 0
+    }
+   ],
+   "rows": 172,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 172,
+   "seconds": 138.9,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000176.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000176.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 197,
+   "bytes": 2183082131,
+   "entries": 150000,
+   "errors": [],
+   "file": 97,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 258.5,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 30751378,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2155,
+     "requests": 2166,
+     "retries": 0
+    }
+   ],
+   "rows": 197,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 197,
+   "seconds": 135.2,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000181.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000181.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 302,
+   "bytes": 3053039364,
+   "entries": 210000,
+   "errors": [],
+   "file": 101,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 278.4,
+   "range_stats": [
+    {
+     "block_hits": 10528,
+     "bytes": 46180197,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3039,
+     "requests": 3060,
+     "retries": 0
+    }
+   ],
+   "rows": 302,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 302,
+   "seconds": 182.9,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000224.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000224.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 270,
+   "bytes": 3050700493,
+   "entries": 210000,
+   "errors": [],
+   "file": 105,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 278.4,
+   "range_stats": [
+    {
+     "block_hits": 10528,
+     "bytes": 44601747,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3022,
+     "requests": 3042,
+     "retries": 0
+    }
+   ],
+   "rows": 270,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 270,
+   "seconds": 195.7,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000229.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000229.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 295,
+   "bytes": 3051285155,
+   "entries": 210000,
+   "errors": [],
+   "file": 109,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 278.4,
+   "range_stats": [
+    {
+     "block_hits": 10528,
+     "bytes": 44329586,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3038,
+     "requests": 3059,
+     "retries": 0
+    }
+   ],
+   "rows": 295,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 295,
+   "seconds": 177.3,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000233.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000233.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 247,
+   "bytes": 3056361115,
+   "entries": 210000,
+   "errors": [],
+   "file": 113,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 278.4,
+   "range_stats": [
+    {
+     "block_hits": 10519,
+     "bytes": 43947037,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3054,
+     "requests": 3074,
+     "retries": 0
+    }
+   ],
+   "rows": 247,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 247,
+   "seconds": 173.9,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000239.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000239.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 269,
+   "bytes": 3049288312,
+   "entries": 210000,
+   "errors": [],
+   "file": 117,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 278.4,
+   "range_stats": [
+    {
+     "block_hits": 10537,
+     "bytes": 44529289,
+     "errors": [
+      "IncompleteRead(6581552 bytes read) <- IncompleteRead(0 bytes read) <- ValueError(\"invalid literal for int() with base 16: b''\")"
+     ],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3048,
+     "requests": 3069,
+     "retries": 1
+    }
+   ],
+   "rows": 269,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 269,
+   "seconds": 192.9,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000244.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000244.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 191,
+   "bytes": 2181084645,
+   "entries": 150000,
+   "errors": [],
+   "file": 121,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 278.4,
+   "range_stats": [
+    {
+     "block_hits": 7523,
+     "bytes": 31498970,
+     "errors": [
+      "IncompleteRead(4664020 bytes read) <- IncompleteRead(16378 bytes read, 16326 more expected)"
+     ],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2166,
+     "requests": 2178,
+     "retries": 1
+    }
+   ],
+   "rows": 191,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 191,
+   "seconds": 147.2,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000250.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000250.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 184,
+   "bytes": 2182841348,
+   "entries": 150000,
+   "errors": [],
+   "file": 125,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 278.4,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 30939888,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2168,
+     "requests": 2179,
+     "retries": 0
+    }
+   ],
+   "rows": 184,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 184,
+   "seconds": 124.8,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000255.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000255.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 209,
+   "bytes": 2181023964,
+   "entries": 150000,
+   "errors": [],
+   "file": 129,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 278.4,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 31240626,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2175,
+     "requests": 2187,
+     "retries": 0
+    }
+   ],
+   "rows": 209,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 209,
+   "seconds": 127.0,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000260.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000260.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 250,
+   "bytes": 2471974049,
+   "entries": 170000,
+   "errors": [],
+   "file": 133,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 278.4,
+   "range_stats": [
+    {
+     "block_hits": 8528,
+     "bytes": 36217108,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2448,
+     "requests": 2463,
+     "retries": 0
+    }
+   ],
+   "rows": 250,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 250,
+   "seconds": 168.1,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000265.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000265.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 181,
+   "bytes": 2180463917,
+   "entries": 150000,
+   "errors": [],
+   "file": 137,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 278.4,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 31036822,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2170,
+     "requests": 2182,
+     "retries": 0
+    }
+   ],
+   "rows": 181,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 181,
+   "seconds": 151.4,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000269.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000269.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 251,
+   "bytes": 3051398384,
+   "entries": 210000,
+   "errors": [],
+   "file": 141,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 278.4,
+   "range_stats": [
+    {
+     "block_hits": 10521,
+     "bytes": 44599399,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3028,
+     "requests": 3047,
+     "retries": 0
+    }
+   ],
+   "rows": 251,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 251,
+   "seconds": 187.9,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000273.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000273.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 260,
+   "bytes": 3049605253,
+   "entries": 210000,
+   "errors": [],
+   "file": 145,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 287.5,
+   "range_stats": [
+    {
+     "block_hits": 10528,
+     "bytes": 44693187,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3024,
+     "requests": 3045,
+     "retries": 0
+    }
+   ],
+   "rows": 260,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 260,
+   "seconds": 182.7,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000277.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000277.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 270,
+   "bytes": 3056702715,
+   "entries": 210000,
+   "errors": [],
+   "file": 149,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 287.5,
+   "range_stats": [
+    {
+     "block_hits": 10528,
+     "bytes": 44284410,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3063,
+     "requests": 3082,
+     "retries": 0
+    }
+   ],
+   "rows": 270,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 270,
+   "seconds": 179.5,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000282.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000282.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 234,
+   "bytes": 2910693797,
+   "entries": 200000,
+   "errors": [],
+   "file": 153,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 287.5,
+   "range_stats": [
+    {
+     "block_hits": 10000,
+     "bytes": 41058056,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2892,
+     "requests": 2907,
+     "retries": 0
+    }
+   ],
+   "rows": 234,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 234,
+   "seconds": 168.8,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000288.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000288.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 267,
+   "bytes": 3055751581,
+   "entries": 210000,
+   "errors": [],
+   "file": 157,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 287.5,
+   "range_stats": [
+    {
+     "block_hits": 10528,
+     "bytes": 44661328,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3039,
+     "requests": 3059,
+     "retries": 0
+    }
+   ],
+   "rows": 267,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 267,
+   "seconds": 175.6,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000293.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000293.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 257,
+   "bytes": 3052388574,
+   "entries": 210000,
+   "errors": [],
+   "file": 161,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 287.5,
+   "range_stats": [
+    {
+     "block_hits": 10528,
+     "bytes": 44537249,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3030,
+     "requests": 3050,
+     "retries": 0
+    }
+   ],
+   "rows": 257,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 257,
+   "seconds": 174.5,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000347.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000347.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 282,
+   "bytes": 3061038668,
+   "entries": 210000,
+   "errors": [],
+   "file": 165,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 287.5,
+   "range_stats": [
+    {
+     "block_hits": 10528,
+     "bytes": 43734489,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3044,
+     "requests": 3063,
+     "retries": 0
+    }
+   ],
+   "rows": 282,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 282,
+   "seconds": 189.9,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000351.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000351.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 280,
+   "bytes": 2908768992,
+   "entries": 200000,
+   "errors": [],
+   "file": 169,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 287.5,
+   "range_stats": [
+    {
+     "block_hits": 10028,
+     "bytes": 42081213,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2878,
+     "requests": 2894,
+     "retries": 0
+    }
+   ],
+   "rows": 280,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 280,
+   "seconds": 178.0,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000356.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000356.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 259,
+   "bytes": 3048861668,
+   "entries": 210000,
+   "errors": [],
+   "file": 173,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 287.5,
+   "range_stats": [
+    {
+     "block_hits": 10528,
+     "bytes": 44546159,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3048,
+     "requests": 3067,
+     "retries": 0
+    }
+   ],
+   "rows": 259,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 259,
+   "seconds": 175.1,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000361.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000361.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 270,
+   "bytes": 2768688941,
+   "entries": 190000,
+   "errors": [],
+   "file": 177,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 287.5,
+   "range_stats": [
+    {
+     "block_hits": 9528,
+     "bytes": 39712186,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2752,
+     "requests": 2767,
+     "retries": 0
+    }
+   ],
+   "rows": 270,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 270,
+   "seconds": 163.3,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000368.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000368.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 282,
+   "bytes": 3056839057,
+   "entries": 210000,
+   "errors": [],
+   "file": 181,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 287.5,
+   "range_stats": [
+    {
+     "block_hits": 10519,
+     "bytes": 44142248,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3033,
+     "requests": 3053,
+     "retries": 0
+    }
+   ],
+   "rows": 282,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 282,
+   "seconds": 184.2,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000372.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000372.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 261,
+   "bytes": 3056048014,
+   "entries": 210000,
+   "errors": [],
+   "file": 185,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 287.5,
+   "range_stats": [
+    {
+     "block_hits": 10523,
+     "bytes": 44231404,
+     "errors": [
+      "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'opendata.cern.ch'. (_ssl.c:1011)\")) <- SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certif",
+      "URLError(TimeoutError('_ssl.c:994: The handshake operation timed out')) <- TimeoutError('_ssl.c:994: The handshake operation timed out')",
+      "URLError(TimeoutError('_ssl.c:994: The handshake operation timed out')) <- TimeoutError('_ssl.c:994: The handshake operation timed out')"
+     ],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 3026,
+     "requests": 3045,
+     "retries": 5
+    }
+   ],
+   "rows": 261,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 261,
+   "seconds": 308.9,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000377.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000377.pool.root.1"
+  },
+  {
+   "attempts": 1,
+   "both": 198,
+   "bytes": 2184210862,
+   "entries": 150000,
+   "errors": [],
+   "file": 189,
+   "foreign_dsid": 0,
+   "ladder_errors": [],
+   "peak_rss_mb": 287.5,
+   "range_stats": [
+    {
+     "block_hits": 7528,
+     "bytes": 31758841,
+     "errors": [],
+     "method": "range-portal",
+     "prefetch_errors": 0,
+     "prefetched_blocks": 2150,
+     "requests": 2161,
+     "retries": 0
+    }
+   ],
+   "rows": 198,
+   "run_branch": "EventInfoAuxDyn.runNumber",
+   "s62": 198,
+   "seconds": 138.9,
+   "source": "range-portal",
+   "status": "OK",
+   "uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000488.pool.root.1",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37620646._000488.pool.root.1"
+  }
+ ],
+ "files_total": 190,
+ "group": "nom",
+ "indices": [
+  "mc20_13TeV_MC_PhPy8EG_A14_ttbar_hdamp258p75_nonallhad_file_index.json"
+ ],
+ "keys": 41906,
+ "keys_info": {
+  "keys_summary_sha256": "fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df",
+  "parts": 6,
+  "rows": 101461,
+  "source": "parts",
+  "text_sha256": "c9c6a03d4580ed9309091470c89d8ebd1ff71bded0c0fb06350ef1397a44af3c"
+ },
+ "keys_ref": "main",
+ "keys_text_sha256": "c9c6a03d4580ed9309091470c89d8ebd1ff71bded0c0fb06350ef1397a44af3c",
+ "match_job": "0.1.3",
+ "max_minutes": 690.0,
+ "max_rate_mbs": 5.0,
+ "methods": [
+  "range-portal",
+  "range-eos",
+  "download"
+ ],
+ "methods_used": {
+  "download": 0,
+  "range-eos": 0,
+  "range-portal": 48
+ },
+ "nparts": 4,
+ "part": 1,
+ "peak_rss_mb": 287.5,
+ "record": 80017,
+ "rows": 10637,
+ "seconds": 12114.1,
+ "skipped_time": 0,
+ "tsplit_sha256": "5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0"
+}

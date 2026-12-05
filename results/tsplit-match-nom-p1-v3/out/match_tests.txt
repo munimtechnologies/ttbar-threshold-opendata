@@ -1,0 +1,47 @@
+test_index_files_dil_only_sorted (test_match_job.Index.test_index_files_dil_only_sorted) ... ok
+test_part_files (test_match_job.Index.test_part_files) ... ok
+test_regexes_distinct (test_match_job.Index.test_regexes_distinct) ... ok
+test_urls (test_match_job.Index.test_urls) ... ok
+test_default_plain_objects (test_match_job.Json.test_default_plain_objects) ... ok
+test_numpy_values_and_write_summary (test_match_job.Json.test_numpy_values_and_write_summary) ... ok
+test_gzip_roundtrip (test_match_job.Keys.test_gzip_roundtrip) ... ok
+test_load_keys (test_match_job.Keys.test_load_keys) ... ok
+test_negative_event_rejected (test_match_job.Keys.test_negative_event_rejected) ... ok
+test_describe_exc_chain (test_match_job.Ladder.test_describe_exc_chain) ... ok
+test_download_error_leaves_nothing (test_match_job.Ladder.test_download_error_leaves_nothing) ... ok
+test_download_ok_and_size_check (test_match_job.Ladder.test_download_ok_and_size_check) ... ok
+test_ladder_falls_through_in_order (test_match_job.Ladder.test_ladder_falls_through_in_order) ... ok
+test_ladder_sticky_start_and_all_fail (test_match_job.Ladder.test_ladder_sticky_start_and_all_fail) ... ok
+test_method_plan (test_match_job.Ladder.test_method_plan) ... ok
+test_methods_fixed (test_match_job.Ladder.test_methods_fixed) ... ok
+test_probe_range (test_match_job.Ladder.test_probe_range) ... ok
+test_dropped_row_is_caught (test_match_job.Parts.test_dropped_row_is_caught) ... ok
+test_header_mismatch (test_match_job.Parts.test_header_mismatch) ... ok
+test_plan_rejects_bad_summaries (test_match_job.Parts.test_plan_rejects_bad_summaries) ... ok
+test_rebuild_matches_and_keys_equal (test_match_job.Parts.test_rebuild_matches_and_keys_equal) ... ok
+test_single_part_and_header_only (test_match_job.Parts.test_single_part_and_header_only) ... ok
+test_wrong_sha_is_caught (test_match_job.Parts.test_wrong_sha_is_caught) ... ok
+test_budget_and_peak_rss (test_match_job.RangeReads.test_budget_and_peak_rss) ... ok
+test_download_throttle (test_match_job.RangeReads.test_download_throttle) ... ok
+test_fetch_range_checks_status_and_length (test_match_job.RangeReads.test_fetch_range_checks_status_and_length) ... ok
+test_merge_ranges (test_match_job.RangeReads.test_merge_ranges) ... ok
+test_parse_methods (test_match_job.RangeReads.test_parse_methods) ... ok
+test_prefetch_hook_never_raises (test_match_job.RangeReads.test_prefetch_hook_never_raises) ... ok
+test_prefetch_serves_reads (test_match_job.RangeReads.test_prefetch_serves_reads) ... ok
+test_rangefile_matches_bytes_any_access (test_match_job.RangeReads.test_rangefile_matches_bytes_any_access) ... ok
+test_rangefile_readahead_serves_small_reads (test_match_job.RangeReads.test_rangefile_readahead_serves_small_reads) ... ok
+test_rangefile_retries_then_fails (test_match_job.RangeReads.test_rangefile_retries_then_fails) ... ok
+test_uproot_reads_through_rangefile (test_match_job.RangeReads.test_uproot_reads_through_rangefile) ... UPROOT_PREFETCH_TEST ranges=2 blocks=1 hits=2 requests=4
+ok
+test_csv_row (test_match_job.Rows.test_csv_row) ... ok
+test_entries_and_mass (test_match_job.Rows.test_entries_and_mass) ... ok
+test_hashes (test_match_job.Rows.test_hashes) ... ok
+test_raw_url_and_pin (test_match_job.Rows.test_raw_url_and_pin) ... ok
+test_samples_and_paths (test_match_job.Rows.test_samples_and_paths) ... ok
+test_truth_row_largest_and_smallest (test_match_job.WithCore.test_truth_row_largest_and_smallest) ... skipped 'tsplit_core.py not found next to the tests'
+test_truth_row_tie_and_missing (test_match_job.WithCore.test_truth_row_tie_and_missing) ... skipped 'tsplit_core.py not found next to the tests'
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.529s
+
+OK (skipped=2)
