@@ -1,0 +1,19 @@
+{
+  "name": "tsplit-grade-v1",
+  "kind": "compete",
+  "workdir": "E:/MV2-Pursuit/work/20261207T075041Z-science/tsplit-grade",
+  "image": "python:3.12",
+  "setup": ["pip install -q 'numpy==1.26.4'"],
+  "run": [
+    "cd /work && python run_grade.py prep > /out/prep.txt 2>&1; rc=$?; cat /out/prep.txt; exit $rc",
+    "cd /work && python -m py_compile grade_job.py run_grade.py test_grade_job.py && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m unittest -v test_grade_job > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED|skipped' /out/tests.txt | head -n 5; if [ $rc -ne 0 ]; then tail -n 60 /out/tests.txt; fi; exit $rc",
+    "cd /work && sha256sum grade_job.py test_grade_job.py run_grade.py NOTE-0.2.7a.md tsplit/tsplit_core.py | tee /out/sha256.txt && pip freeze > /out/versions.txt",
+    "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python run_grade.py grade /out > /out/run.txt 2>&1; rc=$?; grep -E '^RUNGRADE_(REF|FAIL|WAIT)|^GRADE_' /out/run.txt | cut -c1-600; tail -n 15 /out/run.txt; exit $rc"
+  ],
+  "network": true,
+  "data_urls": [],
+  "data_key": "tsplit-grade",
+  "cpu": 1,
+  "memory_gb": 1.5,
+  "timeout_minutes": 240
+}

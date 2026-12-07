@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""Unit tests for grade_job 0.1.1. Standard library only, except the end-to-end tests, which run
+"""Unit tests for grade_job 0.1.2. Standard library only, except the end-to-end tests, which run
 when tsplit_core.py is found in ./tsplit (job layout) or ../ (repository layout) and numpy is
-installed. The 14 tests of 0.1.0 are kept (fixtures moved to the 0.1.1 fields: match_job
-"0.1.1", keys_text_sha256 = sha256 of the uncompressed key text); 11 tests are new (25 total)."""
+installed. The 25 tests of 0.1.1 are kept, with fixtures moved to the two 0.1.2 changes
+(AMENDMENT-0.2.7 point 4: match_job "0.1.3", -v3 default folders); 1 test is new (26 total)."""
 import gzip
 import hashlib
 import json
@@ -65,8 +65,8 @@ def mrow(dsid, ev, mtt=400.0, mtt_s=345.0, run=284500, s62=1, n_t=1, n_tbar=1, f
         "nan" if mtt_s is None else "%.4f" % mtt_s, s62)
 
 
-def part_summary(group, part, keys_id, tsplit_sha="", files=None, failed=0, version="0.1.1"):
-    """A match_job 0.1.1 per-part summary (the fields grade_job 0.1.1 checks)."""
+def part_summary(group, part, keys_id, tsplit_sha="", files=None, failed=0, version="0.1.3"):
+    """A match_job 0.1.3 per-part summary (the fields grade_job 0.1.2 checks)."""
     g = gj.GROUPS[group]
     idx = range(part, g["files"], g["nparts"]) if files is None else files
     return {"match_job": version, "group": group, "dsid": g["dsid"], "part": part,
@@ -160,10 +160,13 @@ class Parse(unittest.TestCase):
         with self.assertRaises(ValueError):
             gj.parse_match("dsid,event\n")
 
-    def test_part_dirs(self):
+    def test_part_dirs(self):                                                # 0.2.7 4(2)
         d = gj.parse_part_dirs([])
         self.assertEqual(len(d), 6)
-        self.assertEqual(d[("nom", 3)], "results/tsplit-match-nom-p3-v1")
+        self.assertEqual(d[("nom", 3)], "results/tsplit-match-nom-p3-v3")
+        self.assertEqual(d[("nom", 0)], "results/tsplit-match-nom-p0-v3")
+        self.assertEqual(d[("ph7", 0)], "results/tsplit-match-ph7-v3")
+        self.assertEqual(d[("pth1", 0)], "results/tsplit-match-pth1-v3")
         d = gj.parse_part_dirs(["nom:2=results/tsplit-match-nom-p2-v2/"])
         self.assertEqual(d[("nom", 2)], "results/tsplit-match-nom-p2-v2")
         for bad in ("ph7:1=results/x", "nom:0=../x", "xx:0=a", "nom:0="):
@@ -200,13 +203,22 @@ class Parts(unittest.TestCase):
         self.assertFalse(gj.check_parts("ph7", s, "a" * 64, "d" * 64)["ok"])
         self.assertFalse(gj.check_parts("nom", [part_summary("nom", 0, "a" * 64)], "a" * 64)["ok"])
 
-    def test_requires_match_job_011(self):                                   # new (0.2.5 3b)
+    def test_requires_match_job_011(self):                                   # (0.2.5 3b)
         s = [part_summary("ph7", 0, "a" * 64, version="0.1.0")]
         r = gj.check_parts("ph7", s, "a" * 64)
         self.assertFalse(r["ok"])
         self.assertIn("part 0 match_job '0.1.0'", r["problems"])
 
-    def test_old_keys_field_not_accepted(self):                              # new (0.2.5 3b)
+    def test_requires_match_job_013(self):                                   # new (0.2.7 4(1))
+        self.assertEqual((gj.VERSION, gj.MATCH_JOB), ("0.1.2", "0.1.3"))
+        for old in ("0.1.1", "0.1.2"):
+            s = [part_summary("ph7", 0, "a" * 64, version=old)]
+            r = gj.check_parts("ph7", s, "a" * 64)
+            self.assertFalse(r["ok"])
+            self.assertIn("part 0 match_job %r" % old, r["problems"])
+        self.assertTrue(gj.check_parts("ph7", [part_summary("ph7", 0, "a" * 64)], "a" * 64)["ok"])
+
+    def test_old_keys_field_not_accepted(self):                              # (0.2.5 3b)
         s = [part_summary("ph7", 0, "a" * 64)]
         del s[0]["keys_text_sha256"]
         s[0]["keys_sha256"] = "a" * 64          # the 0.1.0 field (gzip hash) does not count
@@ -214,7 +226,7 @@ class Parts(unittest.TestCase):
         self.assertIn("part 0 keys_text_sha256 differs", r["problems"])
 
 
-class KeysParts(unittest.TestCase):                                          # new (0.2.5 3a)
+class KeysParts(unittest.TestCase):                                          # (0.2.5 3a)
     def setUp(self):
         self.text, self.ksum, _ = make_inputs(perfect=True)
         self.parts, self.ksum["keys_T"] = split_parts(self.text, 30)
@@ -256,7 +268,7 @@ class KeysParts(unittest.TestCase):                                          # n
         self.assertFalse(gj.summary_lists_parts({"keys_T": {"parts": []}}))
 
 
-class Json(unittest.TestCase):                                               # new (0.2.5 3c)
+class Json(unittest.TestCase):                                               # (0.2.5 3c)
     def test_default(self):
         class Scalar:
             def item(self):
@@ -273,14 +285,11 @@ class Json(unittest.TestCase):                                               # n
         self.assertEqual(json.loads(json.dumps({"a": Scalar(), "b": Arr(), "c": Other()},
                                                default=gj.json_default)),
                          {"a": 3, "b": [1, 2], "c": "other"})
-        tmp = tempfile.mkdtemp()
-        try:
+        with tempfile.TemporaryDirectory(prefix="mv2-tsplit-grade-test-") as tmp:
             p = os.path.join(tmp, "r.json")
             gj.write_json(p, {"x": Scalar(), "y": [Arr()]})
             with open(p) as fh:
                 self.assertEqual(json.load(fh), {"x": 3, "y": [[1, 2]]})
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
 
     @unittest.skipUnless(HAVE_NP, "numpy not available")
     def test_numpy_values(self):
@@ -373,9 +382,9 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(res["gates"]["G0"], "FAIL")
         self.assertEqual(res["H1"], "NOT GRADABLE")
 
-    def test_wrong_match_version_fails_files(self):                         # new (0.2.5 3b)
+    def test_wrong_match_version_fails_files(self):                         # (0.2.5 3b)
         text, ksum, parts = make_inputs(perfect=True)
-        parts["ph7"][0][1]["match_job"] = "0.1.0"
+        parts["ph7"][0][1]["match_job"] = "0.1.1"
         res = gj.grade(text, ksum, parts, TS, "k" * 64, boot=False)
         self.assertEqual(res["gates"]["FILES"], "FAIL")
         self.assertEqual(res["H1"], "NOT GRADABLE")
@@ -424,7 +433,7 @@ class EndToEnd(unittest.TestCase):
         return rc, out
 
     def test_main_local(self):
-        tmp = tempfile.mkdtemp()
+        tmp = tempfile.mkdtemp(prefix="mv2-tsplit-grade-test-")
         try:
             tsha, kid = self._layout(tmp, "full")
             rc, out = self._main(tmp, tsha)
@@ -436,13 +445,15 @@ class EndToEnd(unittest.TestCase):
             self.assertEqual(len(res["inputs"]), 15)   # tsplit, summary, keys_T.csv.gz, 12 match
             self.assertEqual(res["keys_info"]["source"], "full")
             self.assertEqual(res["keys_text_sha256"], kid)
+            self.assertEqual(res["grade_job"], "0.1.2")
+            self.assertIn("results/tsplit-match-ph7-v3/match_ph7_p0.json", res["inputs"])
             with open(os.path.join(out, "grade.txt")) as fh:
                 self.assertIn("GRADE_H1R ", fh.read())
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
-    def test_main_local_parts(self):                                         # new (0.2.5 3a)
-        tmp = tempfile.mkdtemp()
+    def test_main_local_parts(self):                                         # (0.2.5 3a)
+        tmp = tempfile.mkdtemp(prefix="mv2-tsplit-grade-test-")
         try:
             tsha, kid = self._layout(tmp, "parts")
             rc, out = self._main(tmp, tsha)
@@ -459,8 +470,8 @@ class EndToEnd(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
-    def test_main_local_tampered_part_exits_8(self):                         # new (0.2.5 3a)
-        tmp = tempfile.mkdtemp()
+    def test_main_local_tampered_part_exits_8(self):                         # (0.2.5 3a)
+        tmp = tempfile.mkdtemp(prefix="mv2-tsplit-grade-test-")
         try:
             tsha, _ = self._layout(tmp, "parts", tamper=True)
             with self.assertRaises(SystemExit) as cm:

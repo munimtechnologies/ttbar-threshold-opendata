@@ -1,25 +1,19 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""grade_job 0.1.1 -- the grade step of PREREG-v0.2 (tsplit), ttbar-threshold-opendata.
+"""grade_job 0.1.2 -- the grade step of PREREG-v0.2 (tsplit), ttbar-threshold-opendata.
 
-STAGED, NOT COMMITTED (2026-11-29). Commit only with AMENDMENT-0.2.5, and only after gate G0 of
-tsplit-keys-v2 has PASSED. Changes from 0.1.0 (AMENDMENT-0.2.5 point 3) and nothing else:
-  (a) keys_summary.json is read first; when it lists key parts (keys_job 0.1.1), the region-T
-      key text is rebuilt from keys_T_part<k>.csv.gz with the same rule and checks as
-      match_job 0.1.1 (every part's row count, the recorded text sha256, the total row count;
-      exit 8 otherwise) instead of reading keys_T.csv.gz. The key identity compared across
-      match parts is the sha256 of the UNCOMPRESSED key text.
-  (b) the FILES check requires match_job "0.1.1" and compares each part's keys_text_sha256
-      with that identity.
-  (c) results.json is written with json_default (NumPy scalars/arrays -> Python values, then
-      str only as a last resort).
-Classification, gates G0 to G3, closure, the split, the bootstrap seed and size, the H1/H1r
-bands and the information-only items are unchanged.
+Changes from 0.1.1 (AMENDMENT-0.2.7 point 4) and nothing else:
+  (1) the FILES check accepts only match_job "0.1.3" for the parts it grades;
+  (2) the default part folders are results/tsplit-match-nom-p<k>-v3, results/tsplit-match-ph7-v3
+      and results/tsplit-match-pth1-v3.
+Key reading (0.1.1 a), the keys_text_sha256 comparison (0.1.1 b), the JSON write (0.1.1 c),
+classification, gates G0 to G3, closure, the split, the bootstrap seed and size, the H1/H1r bands
+and the information-only items are unchanged from 0.1.1.
 
 Reads, at ONE fixed 40-hex commit of the repository (so no input can change afterwards):
   results/tsplit-keys-v1/keys_summary.json and keys_T_part<k>.csv.gz (job A, keys_job 0.1.1)
       (or keys_T.csv.gz when the summary lists no parts)
-  <part dir>/match_<group>_p<k>.csv.gz and match_<group>_p<k>.json  (match_job 0.1.1)
+  <part dir>/match_<group>_p<k>.csv.gz and match_<group>_p<k>.json  (match_job 0.1.3)
   tsplit/tsplit_core.py                                            (PINNED by sha256)
 Outputs: /out/results.json and /out/grade.txt (GRADE_* lines).
 
@@ -39,8 +33,8 @@ import sys
 import time
 import urllib.request
 
-VERSION = "0.1.1"
-MATCH_JOB = "0.1.1"
+VERSION = "0.1.2"
+MATCH_JOB = "0.1.3"
 RAW = "https://raw.githubusercontent.com/munimtechnologies/ttbar-threshold-opendata/%s/"
 KEYS_DIR = "results/tsplit-keys-v1"
 TSPLIT_PATH = "tsplit/tsplit_core.py"
@@ -67,9 +61,10 @@ REASONS = ("not_read", "edu_dup", "phys_missing", "phys_dup", "no_pair")
 
 
 def default_dirs():
-    d = {("nom", p): "results/tsplit-match-nom-p%d-v1" % p for p in range(4)}
-    d[("ph7", 0)] = "results/tsplit-match-ph7-v1"
-    d[("pth1", 0)] = "results/tsplit-match-pth1-v1"
+    """AMENDMENT-0.2.7 point 4 (2): only the -v3 parts are graded."""
+    d = {("nom", p): "results/tsplit-match-nom-p%d-v3" % p for p in range(4)}
+    d[("ph7", 0)] = "results/tsplit-match-ph7-v3"
+    d[("pth1", 0)] = "results/tsplit-match-pth1-v3"
     return d
 
 
@@ -207,8 +202,9 @@ def parse_part_dirs(overrides):
 
 # ----------------------------------------------------------------------------- checks
 def check_parts(group, summaries, keys_id, tsplit_sha=""):
-    """AMENDMENT-0.2.2 s4 / 0.2.3 s3 / 0.2.5 3(b): every file of the sample read exactly once, by
-    match_job 0.1.1, with the same key text (sha256 of the uncompressed text = keys_id)."""
+    """AMENDMENT-0.2.2 s4 / 0.2.3 s3 / 0.2.5 3(b) / 0.2.7 4(1): every file of the sample read
+    exactly once, by match_job 0.1.3, with the same key text (sha256 of the uncompressed text =
+    keys_id)."""
     g = GROUPS[group]
     probs = []
     parts = sorted(int(s.get("part", -1)) for s in summaries)
