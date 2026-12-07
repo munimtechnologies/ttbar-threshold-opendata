@@ -1,0 +1,76 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "tsplit-match-nom-p2-v3",
+ "id": "6bce32f0d367",
+ "field": "science",
+ "run": "20261204T190649Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-06T11:56:18.938277+00:00",
+ "finished_at": "2026-12-06T14:08:12.355568+00:00",
+ "duration_seconds": 7913,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 2.0,
+  "timeout_minutes": 715.0
+ },
+ "peak_memory_gb": 0.24,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q -r requirements.txt",
+   "exit": 0,
+   "seconds": 12
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python check_main.py > /out/check_main.txt 2>&1; rc=$?; cat /out/check_main.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python -m py_compile match_job.py test_match_job.py && python -m unittest -v test_match_job > /out/match_tests.txt 2>&1; rc=$?; tail -n 8 /out/match_tests.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && sha256sum match_job.py test_match_job.py requirements.txt check_main.py | tee /out/sha256.txt && pip freeze | grep -iE '^(numpy|awkward|uproot|fsspec|aiohttp)==' | tee /out/versions.txt",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && mkdir -p /data/dl-nom-p2 && rm -f /data/dl-nom-p2/*.part && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python match_job.py --group nom --part 2 --nparts 4 --keys-summary-sha256 fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df --keys-ref main --tsplit-sha256 5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 --work /work --out /out --cache-d",
+   "exit": 0,
+   "seconds": 7465
+  }
+ ],
+ "out_files": [
+  "check_main.txt",
+  "match_nom_p2.csv.gz",
+  "match_nom_p2.json",
+  "match_tests.txt",
+  "run.txt",
+  "sha256.txt",
+  "versions.txt"
+ ],
+ "out_files_total": 7,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-04-cd stdout] OK entries=150000 rows=203 foreign=0 s62=203 both=203 att=1 s=138 via=range-portal req=2157 mb=31.9 retries=0 pf=2145 hits=7528 pferr=0 hwm=229.8\nMATCH_FILE nom idx=14 status=OK entries=150000 rows=213 foreign=0 s62=213 both=213 att=1 s=132 via=range-portal req=2181 mb=31.3 retries=0 pf=2170 hits=7528 pferr=0 hwm=229.8\nMATCH_FILE nom idx=174 status=OK entries=210000 rows=257 foreign=0 s62=257 both=257 att=1 s=200 via=range-portal req=3053 mb=44.2 retries=0 pf=3034 hits=10528 pferr=0 hwm=246.8\nMATCH_FILE nom idx=178 status=OK entries=210000 rows=259 foreign=0 s62=259 both=259 att=1 s=183 via=range-portal req=3055 mb=44.8 retries=0 pf=3035 hits=10521 pferr=0 hwm=246.8\nMATCH_FILE nom idx=182 status=OK entries=210000 rows=244 foreign=0 s62=244 both=244 att=1 s=190 via=range-portal req=3041 mb=44.4 retries=0 pf=3021 hits=10528 pferr=0 hwm=246.8\nMATCH_FILE nom idx=186 status=OK entries=150000 rows=185 foreign=0 s62=185 both=185 att=1 s=141 via=range-portal req=2176 mb=31.2 retries=1 pf=2165 hits=7519 pferr=0 hwm=248.3\nMATCH_METHODS {\"download\": 0, \"range-eos\": 0, \"range-portal\": 47}\nMATCH_DONE group=nom part=2/4 files=47 failed=0 skipped_time=0 entries=8110000 rows=10408 s=7464 hwm=248.3\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261204T190649Z-science\\tsplit-match)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-tsplit-match, kept for later jobs)"
+ },
+ "note": ""
+}

@@ -1,0 +1,37 @@
+MATCH_PIN tsplit/tsplit_core.py ref=main sha256=5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 blob=08c9317af2dd6065cd0b6689847e9f85e92c7f64 bytes=9290 OK
+MATCH_PIN results/tsplit-keys-v1/keys_summary.json ref=main sha256=fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df blob=d227c44290c31bc3efbceceb750bff27e1da435b bytes=6415 OK
+MATCH_KEYS_PARTS parts=6 rows=101461 text_sha256=c9c6a03d4580ed9309091470c89d8ebd1ff71bded0c0fb06350ef1397a44af3c {"part_rows_match": true, "rows_match": true, "text_sha256_match": true}
+MATCH_KEYS group=pth1 dsid=601491 keys=37446 rows_dsid=37446 rows_all=101461
+MATCH_VERSIONS match_job=0.1.3 tsplit_core=0.1.0 numpy=1.26.4 awkward=2.6.7 uproot=5.3.10
+MATCH_SETUP methods=range-portal,range-eos,download max_rate_mbs=5.0 max_minutes=690.0
+MATCH_INDEX record=80018 indices=["mc20_13TeV_MC_PhPy8EG_A14_ttbar_pThard1_dil_file_index.json"] files=28 expected=28
+MATCH_FILE pth1 idx=0 status=OK entries=200000 rows=1332 foreign=0 s62=1332 both=1332 att=1 s=180 via=range-portal req=2819 mb=45.7 retries=0 pf=2804 hits=10054 pferr=0 hwm=189.1
+MATCH_FILE pth1 idx=1 status=OK entries=200000 rows=1349 foreign=0 s62=1349 both=1349 att=1 s=185 via=range-portal req=2813 mb=45.7 retries=0 pf=2798 hits=10059 pferr=0 hwm=239.9
+MATCH_FILE pth1 idx=2 status=OK entries=200000 rows=1327 foreign=0 s62=1327 both=1327 att=1 s=183 via=range-portal req=2798 mb=47.4 retries=0 pf=2782 hits=10055 pferr=0 hwm=253.3
+MATCH_FILE pth1 idx=3 status=OK entries=200000 rows=1364 foreign=0 s62=1364 both=1364 att=1 s=181 via=range-portal req=2821 mb=46.1 retries=0 pf=2805 hits=10052 pferr=0 hwm=255.0
+MATCH_FILE pth1 idx=4 status=OK entries=200000 rows=1300 foreign=0 s62=1300 both=1300 att=1 s=177 via=range-portal req=2789 mb=45.6 retries=0 pf=2773 hits=10049 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=5 status=OK entries=200000 rows=1326 foreign=0 s62=1326 both=1326 att=1 s=180 via=range-portal req=2802 mb=44.8 retries=0 pf=2786 hits=10044 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=6 status=OK entries=210000 rows=1371 foreign=0 s62=1371 both=1371 att=1 s=193 via=range-portal req=2993 mb=48.2 retries=0 pf=2974 hits=10687 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=7 status=OK entries=200000 rows=1355 foreign=0 s62=1355 both=1355 att=1 s=184 via=range-portal req=2844 mb=45.7 retries=0 pf=2828 hits=10178 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=8 status=OK entries=200000 rows=1290 foreign=0 s62=1290 both=1290 att=1 s=180 via=range-portal req=2842 mb=46.7 retries=0 pf=2824 hits=10200 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=9 status=OK entries=200000 rows=1342 foreign=0 s62=1342 both=1342 att=1 s=182 via=range-portal req=2844 mb=46.4 retries=0 pf=2828 hits=10202 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=10 status=OK entries=200000 rows=1316 foreign=0 s62=1316 both=1316 att=1 s=181 via=range-portal req=2835 mb=46.2 retries=0 pf=2819 hits=10212 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=11 status=OK entries=200000 rows=1339 foreign=0 s62=1339 both=1339 att=1 s=187 via=range-portal req=2825 mb=46.7 retries=0 pf=2809 hits=10147 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=12 status=OK entries=200000 rows=1252 foreign=0 s62=1252 both=1252 att=1 s=184 via=range-portal req=2847 mb=46.3 retries=0 pf=2832 hits=10181 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=13 status=OK entries=200000 rows=1374 foreign=0 s62=1374 both=1374 att=1 s=184 via=range-portal req=2843 mb=46.5 retries=0 pf=2828 hits=10199 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=14 status=OK entries=200000 rows=1353 foreign=0 s62=1353 both=1353 att=1 s=177 via=range-portal req=2832 mb=46.6 retries=0 pf=2817 hits=10178 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=15 status=OK entries=200000 rows=1263 foreign=0 s62=1263 both=1263 att=1 s=173 via=range-portal req=2831 mb=45.7 retries=0 pf=2816 hits=10165 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=16 status=OK entries=200000 rows=1252 foreign=0 s62=1252 both=1252 att=1 s=175 via=range-portal req=2849 mb=46.2 retries=0 pf=2832 hits=10203 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=17 status=OK entries=200000 rows=1348 foreign=0 s62=1348 both=1348 att=1 s=183 via=range-portal req=2818 mb=46.0 retries=0 pf=2803 hits=10144 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=18 status=OK entries=200000 rows=1305 foreign=0 s62=1305 both=1305 att=1 s=188 via=range-portal req=2831 mb=46.2 retries=0 pf=2815 hits=10183 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=19 status=OK entries=200000 rows=1298 foreign=0 s62=1298 both=1298 att=1 s=185 via=range-portal req=2835 mb=46.7 retries=0 pf=2819 hits=10172 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=20 status=OK entries=200000 rows=1310 foreign=0 s62=1310 both=1310 att=1 s=182 via=range-portal req=2833 mb=46.7 retries=0 pf=2817 hits=10193 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=21 status=OK entries=200000 rows=1292 foreign=0 s62=1292 both=1292 att=1 s=184 via=range-portal req=2856 mb=46.5 retries=0 pf=2841 hits=10222 pferr=0 hwm=255.1
+MATCH_FILE pth1 idx=22 status=OK entries=200000 rows=1335 foreign=0 s62=1335 both=1335 att=1 s=192 via=range-portal req=2843 mb=46.4 retries=1 pf=2827 hits=10170 pferr=0 hwm=258.1
+MATCH_FILE pth1 idx=23 status=OK entries=230000 rows=1523 foreign=0 s62=1523 both=1523 att=1 s=244 via=range-portal req=3250 mb=53.4 retries=2 pf=3231 hits=11691 pferr=0 hwm=257.8
+MATCH_FILE pth1 idx=24 status=OK entries=210000 rows=1339 foreign=0 s62=1339 both=1339 att=1 s=305 via=range-portal req=2967 mb=48.4 retries=5 pf=2947 hits=10601 pferr=0 hwm=259.8
+MATCH_FILE pth1 idx=25 status=OK entries=210000 rows=1370 foreign=0 s62=1370 both=1370 att=1 s=199 via=range-portal req=2963 mb=48.7 retries=0 pf=2942 hits=10612 pferr=0 hwm=259.8
+MATCH_FILE pth1 idx=26 status=OK entries=210000 rows=1398 foreign=0 s62=1398 both=1398 att=1 s=191 via=range-portal req=2954 mb=49.6 retries=0 pf=2932 hits=10612 pferr=0 hwm=260.4
+MATCH_FILE pth1 idx=27 status=OK entries=220000 rows=1423 foreign=0 s62=1423 both=1423 att=1 s=192 via=range-portal req=3092 mb=50.9 retries=0 pf=3072 hits=11111 pferr=0 hwm=262.6
+MATCH_METHODS {"download": 0, "range-eos": 0, "range-portal": 28}
+MATCH_DONE group=pth1 part=0/1 files=28 failed=0 skipped_time=0 entries=5690000 rows=37446 s=5336 hwm=262.6
