@@ -1,0 +1,14 @@
+test_cross_campaign_duplicate_is_resolved (test_grade_rk.ClassifyRk.test_cross_campaign_duplicate_is_resolved) ... ok
+test_edu_duplicate_same_run_stays_edu_dup (test_grade_rk.ClassifyRk.test_edu_duplicate_same_run_stays_edu_dup) ... ok
+test_precedence_and_other_reasons (test_grade_rk.ClassifyRk.test_precedence_and_other_reasons) ... ok
+test_run_mismatch_is_missing_not_matched (test_grade_rk.ClassifyRk.test_run_mismatch_is_missing_not_matched) ... ok
+test_same_run_duplicate_stays_phys_dup (test_grade_rk.ClassifyRk.test_same_run_duplicate_stays_phys_dup) ... ok
+test_counts (test_grade_rk.Diag.test_counts) ... ok
+test_install_on_pinned_grade_job (test_grade_rk.Install.test_install_on_pinned_grade_job) ... ok
+test_install_on_stub (test_grade_rk.Install.test_install_on_stub) ... ok
+test_fractions_and_once_keys (test_grade_rk.MatchStatsRk.test_fractions_and_once_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.355s
+
+OK

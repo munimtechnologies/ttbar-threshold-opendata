@@ -1,0 +1,11 @@
+GRADE_GATES G0=PASS FILES=PASS G1=FAIL G2=PASS G3=FAIL CLOSURE=PASS
+GRADE_SPLIT A_nom=-0.023144 A_ph7=-0.041392 Delta=0.018249 C=-0.007338 S=0.025587 R_C=-0.4021 closure=0 C_mass=-0.016578 C_bkg=0.000351 C_um=0.008889
+GRADE_G1 nom=1.0000 ph7=0.4158 pth1=1.0000
+GRADE_G2 nom_s62=1.0000 ph7_both=1.0000
+GRADE_G3 f_um_nom=0.0000 f_um_ph7=0.5580
+GRADE_H1 NOT GRADABLE (R_C=-0.4021)
+GRADE_H1R NOT GRADABLE (p16=-0.8048 p84=-0.1295 reps=200 none=0)
+GRADE_INFO pth1_R_C=0.2475 smallest_R_C=-0.2814 S_lt380_share=0.2871 single_lep_ph7=0.0017 single_lep_pth1=0.0019
+GRADE_UM nom not_read=0 edu_dup=0 phys_missing=0 phys_dup=0 no_pair=0 run_equal=41906 run_differ=0 run_absent=0
+GRADE_UM ph7 not_read=19 edu_dup=124 phys_missing=0 phys_dup=12755 no_pair=0 run_equal=9140 run_differ=0 run_absent=0
+GRADE_UM pth1 not_read=71 edu_dup=0 phys_missing=0 phys_dup=0 no_pair=0 run_equal=37446 run_differ=0 run_absent=0

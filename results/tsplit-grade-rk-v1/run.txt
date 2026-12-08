@@ -1,0 +1,38 @@
+RK_START grade_rk=0.1.0 grade_job=0.1.2+rk0.1.0 ref=1b3fa4db86e5f2105b19f542aee8e99db17c7854
+GRADE_INPUT tsplit/tsplit_core.py sha256=5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 bytes=9290
+GRADE_INPUT results/tsplit-keys-v1/keys_summary.json sha256=fa26bebca42e22843664ed504c0294c1738f8ab68fee55f70c4e9bc1f50244df bytes=6415
+GRADE_INPUT results/tsplit-keys-v1/keys_T_part0.csv.gz sha256=097bb4c76e1766b80a323cc00d04eeb8bb7f23fe69bdfe9971d21a8e16fb10ad bytes=414298
+GRADE_INPUT results/tsplit-keys-v1/keys_T_part1.csv.gz sha256=9deee8891f66a5d289b8b5066c07a00be4baf2dbda8d77fe9a1d5c69025e1333 bytes=415340
+GRADE_INPUT results/tsplit-keys-v1/keys_T_part2.csv.gz sha256=ab43afe4781fb906df0a3f1f40a2ca2ec73ce7c807ac3af66bd0f61b046599e5 bytes=409214
+GRADE_INPUT results/tsplit-keys-v1/keys_T_part3.csv.gz sha256=b08e829d01377f6ae84d79db636274b148903f23f3f34cad535b81b839b6a1df bytes=408452
+GRADE_INPUT results/tsplit-keys-v1/keys_T_part4.csv.gz sha256=0fe563d9e2fef021ea3ac2673cf33741707a7282e1df383e751f93c8a2d5e400 bytes=409286
+GRADE_INPUT results/tsplit-keys-v1/keys_T_part5.csv.gz sha256=dd7cde235584a1cc453bed74328b2aa8dffe2c140dffdc42e4de35220dc946d7 bytes=30811
+GRADE_KEYS_PARTS parts=6 rows=101461 text_sha256=c9c6a03d4580ed9309091470c89d8ebd1ff71bded0c0fb06350ef1397a44af3c {"part_rows_match": true, "rows_match": true, "text_sha256_match": true}
+GRADE_INPUT results/tsplit-match-nom-p0-v3/match_nom_p0.csv.gz sha256=1f5791a32e7d9a353c0789b8b32aadac8b85e5b137ee70c6642990d4a98cf6ef bytes=184635
+GRADE_INPUT results/tsplit-match-nom-p0-v3/match_nom_p0.json sha256=2edef39aa16b1be5d490f2e781c2cc893f9c500f93ca010fa95f50951938c3d1 bytes=40506
+GRADE_INPUT results/tsplit-match-nom-p1-v3/match_nom_p1.csv.gz sha256=594004f4e7993b15d26807f92878abe3f1ac88d530c991369f859804819ed0f7 bytes=188226
+GRADE_INPUT results/tsplit-match-nom-p1-v3/match_nom_p1.json sha256=5049542ae0fb88929316d6113ad95ff75dcdb67e2ee3caa3262e243074d238b8 bytes=41768
+GRADE_INPUT results/tsplit-match-nom-p2-v3/match_nom_p2.csv.gz sha256=49de6ad446b9306f0a0e033bb78b578d809b5401ed6de3ca97c1c153f372cf99 bytes=183704
+GRADE_INPUT results/tsplit-match-nom-p2-v3/match_nom_p2.json sha256=d12aad5758ccc60bc4cecded69b893a6a6812e5f2887806bf0cf19d1dc542128 bytes=39355
+GRADE_INPUT results/tsplit-match-nom-p3-v3/match_nom_p3.csv.gz sha256=51877bd948c689121b1c71de469a98153754352b1ccb4f76e4b6ea00f569f465 bytes=183539
+GRADE_INPUT results/tsplit-match-nom-p3-v3/match_nom_p3.json sha256=750083fda39049a2bc2c69e9c4b1a45c359dcf874f2fb5df067d2ee36c7d75fc bytes=39062
+GRADE_INPUT results/tsplit-match-ph7-v3/match_ph7_p0.csv.gz sha256=30a11827857032636280743f55b7d4694ede6c0f0e72ddd27c4b391b5c38eaca bytes=661187
+GRADE_INPUT results/tsplit-match-ph7-v3/match_ph7_p0.json sha256=7f0e25c948e2aa9f5c2f79e596d1a8639d3844a6d0c209493366b975d0eb40b7 bytes=29362
+GRADE_INPUT results/tsplit-match-pth1-v3/match_pth1_p0.csv.gz sha256=fd9717365ae577fd665819515a0af965a9b72b614397c0ba5b0a82f01d687dff bytes=635177
+GRADE_INPUT results/tsplit-match-pth1-v3/match_pth1_p0.json sha256=424260c0ae3193164ca80d9bf52679e4a4bc773c01c6730d9db8102655e39b31 bytes=25464
+GRADE_GATES G0=PASS FILES=PASS G1=FAIL G2=PASS G3=FAIL CLOSURE=PASS
+GRADE_SPLIT A_nom=-0.023144 A_ph7=-0.041392 Delta=0.018249 C=-0.007338 S=0.025587 R_C=-0.4021 closure=0 C_mass=-0.016578 C_bkg=0.000351 C_um=0.008889
+GRADE_G1 nom=1.0000 ph7=0.4158 pth1=1.0000
+GRADE_G2 nom_s62=1.0000 ph7_both=1.0000
+GRADE_G3 f_um_nom=0.0000 f_um_ph7=0.5580
+GRADE_H1 NOT GRADABLE (R_C=-0.4021)
+GRADE_H1R NOT GRADABLE (p16=-0.8048 p84=-0.1295 reps=200 none=0)
+GRADE_INFO pth1_R_C=0.2475 smallest_R_C=-0.2814 S_lt380_share=0.2871 single_lep_ph7=0.0017 single_lep_pth1=0.0019
+GRADE_UM nom not_read=0 edu_dup=0 phys_missing=0 phys_dup=0 no_pair=0 run_equal=41906 run_differ=0 run_absent=0
+GRADE_UM ph7 not_read=19 edu_dup=124 phys_missing=0 phys_dup=12755 no_pair=0 run_equal=9140 run_differ=0 run_absent=0
+GRADE_UM pth1 not_read=71 edu_dup=0 phys_missing=0 phys_dup=0 no_pair=0 run_equal=37446 run_differ=0 run_absent=0
+GRADE_DONE s=64
+RK_DIAG nom dup_keys=0 runs_distinct=0 same_run=0 edu_dup_event=0 edu_dup_runkey=0 runs={"284500": 41906}
+RK_DIAG ph7 dup_keys=12817 runs_distinct=0 same_run=12817 edu_dup_event=62 edu_dup_runkey=62 runs={"284500": 40627}
+RK_DIAG pth1 dup_keys=0 runs_distinct=0 same_run=0 edu_dup_event=0 edu_dup_runkey=0 runs={"284500": 37446}
+RK_DONE rc=0

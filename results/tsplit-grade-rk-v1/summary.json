@@ -1,0 +1,76 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "tsplit-grade-rk-v1",
+ "id": "496b46b6183a",
+ "field": "science",
+ "run": "20261208T072705Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-08T11:11:41.524926+00:00",
+ "finished_at": "2026-12-08T11:16:52.106174+00:00",
+ "duration_seconds": 310,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.0,
+  "timeout_minutes": 200.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q 'numpy==1.26.4'",
+   "exit": 0,
+   "seconds": 5
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python fetch_pinned_rk.py > /out/fetch.txt 2>&1; rc=$?; cat /out/fetch.txt | tail -n 20; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python -m py_compile grade_rk.py test_grade_rk.py grade_job.py && python -m unittest -v test_grade_rk > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED|skipped' /out/tests.txt | head -n 5; if [ $rc -ne 0 ]; then tail -n 60 /out/tests.txt; fi; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && sha256sum fetch_pinned_rk.py grade_rk.py test_grade_rk.py grade_job.py AMENDMENT-0.2.8.md RESULTS-TSPLIT-v0.2.md | tee /out/sha256.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 python grade_rk.py --out /out > /out/run.txt 2>&1; rc=$?; grep -E '^RK_|^GRADE_' /out/run.txt | grep -v GRADE_INPUT | cut -c1-700; tail -n 5 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 65
+  }
+ ],
+ "out_files": [
+  "fetch.txt",
+  "grade.txt",
+  "results.json",
+  "rk_diag.json",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt"
+ ],
+ "out_files_total": 7,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-04-cd stdout] 4=-0.1295 reps=200 none=0)\nGRADE_INFO pth1_R_C=0.2475 smallest_R_C=-0.2814 S_lt380_share=0.2871 single_lep_ph7=0.0017 single_lep_pth1=0.0019\nGRADE_UM nom not_read=0 edu_dup=0 phys_missing=0 phys_dup=0 no_pair=0 run_equal=41906 run_differ=0 run_absent=0\nGRADE_UM ph7 not_read=19 edu_dup=124 phys_missing=0 phys_dup=12755 no_pair=0 run_equal=9140 run_differ=0 run_absent=0\nGRADE_UM pth1 not_read=71 edu_dup=0 phys_missing=0 phys_dup=0 no_pair=0 run_equal=37446 run_differ=0 run_absent=0\nGRADE_DONE s=64\nRK_DIAG nom dup_keys=0 runs_distinct=0 same_run=0 edu_dup_event=0 edu_dup_runkey=0 runs={\"284500\": 41906}\nRK_DIAG ph7 dup_keys=12817 runs_distinct=0 same_run=12817 edu_dup_event=62 edu_dup_runkey=62 runs={\"284500\": 40627}\nRK_DIAG pth1 dup_keys=0 runs_distinct=0 same_run=0 edu_dup_event=0 edu_dup_runkey=0 runs={\"284500\": 37446}\nRK_DONE rc=0\nGRADE_DONE s=64\nRK_DIAG nom dup_keys=0 runs_distinct=0 same_run=0 edu_dup_event=0 edu_dup_runkey=0 runs={\"284500\": 41906}\nRK_DIAG ph7 dup_keys=12817 runs_distinct=0 same_run=12817 edu_dup_event=62 edu_dup_runkey=62 runs={\"284500\": 40627}\nRK_DIAG pth1 dup_keys=0 runs_distinct=0 same_run=0 edu_dup_event=0 edu_dup_runkey=0 runs={\"284500\": 37446}\nRK_DONE rc=0\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261208T072705Z-science\\tsplit-rk)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-tsplit-grade, kept for later jobs)"
+ },
+ "note": ""
+}

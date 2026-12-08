@@ -1,0 +1,41 @@
+{
+ "diag": {
+  "nom": {
+   "edu_event_dup_keys": 0,
+   "edu_runkey_dup_keys": 0,
+   "phys_event_dup_keys": 0,
+   "phys_event_dup_keys_runs_all_distinct": 0,
+   "phys_event_dup_keys_same_run": 0,
+   "phys_event_keys": 41906,
+   "phys_rows": 41906,
+   "phys_run_values": {
+    "284500": 41906
+   }
+  },
+  "ph7": {
+   "edu_event_dup_keys": 62,
+   "edu_runkey_dup_keys": 62,
+   "phys_event_dup_keys": 12817,
+   "phys_event_dup_keys_runs_all_distinct": 0,
+   "phys_event_dup_keys_same_run": 12817,
+   "phys_event_keys": 21957,
+   "phys_rows": 40627,
+   "phys_run_values": {
+    "284500": 40627
+   }
+  },
+  "pth1": {
+   "edu_event_dup_keys": 0,
+   "edu_runkey_dup_keys": 0,
+   "phys_event_dup_keys": 0,
+   "phys_event_dup_keys_runs_all_distinct": 0,
+   "phys_event_dup_keys_same_run": 0,
+   "phys_event_keys": 37446,
+   "phys_rows": 37446,
+   "phys_run_values": {
+    "284500": 37446
+   }
+  }
+ },
+ "grade_rk": "0.1.0"
+}
