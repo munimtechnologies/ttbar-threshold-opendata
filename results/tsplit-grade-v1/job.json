@@ -1,0 +1,50 @@
+{
+ "source": "E:\\MV2-Pursuit\\work\\20261207T075041Z-science\\compete\\tsplit-grade\\job.json",
+ "normalized": {
+  "id": "1cee088412bf",
+  "name": "tsplit-grade-v1",
+  "job_path": "E:\\MV2-Pursuit\\work\\20261207T075041Z-science\\compete\\tsplit-grade\\job.json",
+  "run": "20261207T075041Z-science",
+  "field": "science",
+  "kind": "compete",
+  "workdir": "E:\\MV2-Pursuit\\work\\20261207T075041Z-science\\tsplit-grade",
+  "image": "python:3.12",
+  "run_network": true,
+  "network": true,
+  "setup": [
+   {
+    "name": "setup-01-pip",
+    "cmd": "pip install -q 'numpy==1.26.4'",
+    "timeout_seconds": 0
+   }
+  ],
+  "run_steps": [
+   {
+    "name": "run-01-cd",
+    "cmd": "cd /work && python run_grade.py prep > /out/prep.txt 2>&1; rc=$?; cat /out/prep.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-02-cd",
+    "cmd": "cd /work && python -m py_compile grade_job.py run_grade.py test_grade_job.py && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m unittest -v test_grade_job > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED|skipped' /out/tests.txt | head -n 5; if [ $rc -ne 0 ]; then tail -n 60 /out/tests.txt; fi; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-03-cd",
+    "cmd": "cd /work && sha256sum grade_job.py test_grade_job.py run_grade.py NOTE-0.2.7a.md tsplit/tsplit_core.py | tee /out/sha256.txt && pip freeze > /out/versions.txt",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-04-cd",
+    "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python run_grade.py grade /out > /out/run.txt 2>&1; rc=$?; grep -E '^RUNGRADE_(REF|FAIL|WAIT)|^GRADE_' /out/run.txt | cut -c1-600; tail -n 15 /out/run.txt; exit $rc",
+    "timeout_seconds": 0
+   }
+  ],
+  "data_urls": [],
+  "data_key": "tsplit-grade",
+  "cpu": 1,
+  "memory_gb": 1.5,
+  "timeout_minutes": 240.0,
+  "host_choice": "any"
+ }
+}

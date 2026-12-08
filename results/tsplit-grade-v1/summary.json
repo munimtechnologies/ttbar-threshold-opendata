@@ -1,0 +1,74 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "tsplit-grade-v1",
+ "id": "1cee088412bf",
+ "field": "science",
+ "run": "20261207T075041Z-science",
+ "kind": "compete",
+ "status": "failed",
+ "reason": "run step exited 4",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-07T10:35:32.399117+00:00",
+ "finished_at": "2026-12-07T12:29:27.148514+00:00",
+ "duration_seconds": 6834,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.5,
+  "timeout_minutes": 240.0
+ },
+ "peak_memory_gb": 0.02,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q 'numpy==1.26.4'",
+   "exit": 0,
+   "seconds": 5
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python run_grade.py prep > /out/prep.txt 2>&1; rc=$?; cat /out/prep.txt; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python -m py_compile grade_job.py run_grade.py test_grade_job.py && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m unittest -v test_grade_job > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED|skipped' /out/tests.txt | head -n 5; if [ $rc -ne 0 ]; then tail -n 60 /out/tests.txt; fi; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && sha256sum grade_job.py test_grade_job.py run_grade.py NOTE-0.2.7a.md tsplit/tsplit_core.py | tee /out/sha256.txt && pip freeze > /out/versions.txt",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python run_grade.py grade /out > /out/run.txt 2>&1; rc=$?; grep -E '^RUNGRADE_(REF|FAIL|WAIT)|^GRADE_' /out/run.txt | cut -c1-600; tail -n 15 /out/run.txt; exit $rc",
+   "exit": 4,
+   "seconds": 6616
+  }
+ ],
+ "out_files": [
+  "prep.txt",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt",
+  "versions.txt"
+ ],
+ "out_files_total": 5,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-04-cd stdout] WAIT try=11/12 ref=4fefc13aeb775f6e5ee0c87a2066959e64939341 problems=[\"results/tsplit-match-nom-p0-v3/match_nom_p0.json unreadable (<HTTPError 404: 'Not Found'>)\", \"results/tsplit-match-nom-p1-v3/match_nom_p1.json unreadable (<HTTPError 404: 'Not Found'>)\", \"results/tsplit-match-nom-p2-v3/match_nom_p2.json unreadable (<HTTPError 404: 'Not Found'>)\", \"results/tsplit-match-nom-p3-v3/match_nom_p3.json unreadable (<HTTPError 404: 'Not Found'>)\"]\nRUNGRADE_FILE_OK tsplit/grade/grade_job.py sha256=904c95baa143fa00121423016c0cf2f78771211546bc3c1d5c2f500100fd80b9\nRUNGRADE_FILE_OK tsplit/grade/test_grade_job.py sha256=546f48ba5ef79eb2c7c18ef688384fd2394e8b66d2becf9d61af17326731f8f0\nRUNGRADE_WAIT try=12/12 ref=4fefc13aeb775f6e5ee0c87a2066959e64939341 problems=[\"results/tsplit-match-nom-p0-v3/match_nom_p0.json unreadable (<HTTPError 404: 'Not Found'>)\", \"results/tsplit-match-nom-p1-v3/match_nom_p1.json unreadable (<HTTPError 404: 'Not Found'>)\", \"results/tsplit-match-nom-p2-v3/match_nom_p2.json unreadable (<HTTPError 404: 'Not Found'>)\", \"results/tsplit-match-nom-p3-v3/match_nom_p3.json unreadable (<HTTPError 404: 'Not Found'>)\"]\nRUNGRADE_FAIL inputs never became public on main; nothing graded\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261207T075041Z-science\\tsplit-grade)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-tsplit-grade, kept for later jobs)"
+ },
+ "note": ""
+}

@@ -1,0 +1,95 @@
+test_foreign_and_run (test_grade_job.Classify.test_foreign_and_run) ... ok
+test_reasons_nom (test_grade_job.Classify.test_reasons_nom) ... ok
+test_reasons_ph7_single_lepton (test_grade_job.Classify.test_reasons_ph7_single_lepton) ... ok
+test_consistency_catches_bad_summary (test_grade_job.EndToEnd.test_consistency_catches_bad_summary) ... ok
+test_imperfect_not_gradable (test_grade_job.EndToEnd.test_imperfect_not_gradable) ... ok
+test_main_local (test_grade_job.EndToEnd.test_main_local) ... GRADE_INPUT tsplit/tsplit_core.py sha256=5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 bytes=9290
+GRADE_INPUT results/tsplit-keys-v1/keys_summary.json sha256=fbb3c59b4ff01e90dd822980b0cd73804a1506f745c03aae12df1e3ab10fe4d7 bytes=287
+GRADE_INPUT results/tsplit-keys-v1/keys_T.csv.gz sha256=ab29d2b024b8a071e24446b3915f9d4e5006a219bbb6025fd62f080d35aaefa0 bytes=328
+GRADE_INPUT results/tsplit-match-nom-p0-v3/match_nom_p0.csv.gz sha256=84c351af281953585174d1ae1fc0455001ec82ebad2298308b6a2cf1472ba958 bytes=227
+GRADE_INPUT results/tsplit-match-nom-p0-v3/match_nom_p0.json sha256=0e37b0fd1f5742746720dc15c42f81b0ac8fa99d6d3053646e0a1d3f87db1933 bytes=1795
+GRADE_INPUT results/tsplit-match-nom-p1-v3/match_nom_p1.csv.gz sha256=1d46d069605704650eed6f1479e230f819e5401d0219004e8c0affe20447feaf bytes=73
+GRADE_INPUT results/tsplit-match-nom-p1-v3/match_nom_p1.json sha256=9466ab15aa0f5db8fee291d9a8faf5c95e5544eab7bac4ad410a6c838feb4e03 bytes=1795
+GRADE_INPUT results/tsplit-match-nom-p2-v3/match_nom_p2.csv.gz sha256=1d46d069605704650eed6f1479e230f819e5401d0219004e8c0affe20447feaf bytes=73
+GRADE_INPUT results/tsplit-match-nom-p2-v3/match_nom_p2.json sha256=5a84f822d14cbae1c4305a9a8cbfd39e11328573847be535c30baf17701c108b bytes=1765
+GRADE_INPUT results/tsplit-match-nom-p3-v3/match_nom_p3.csv.gz sha256=1d46d069605704650eed6f1479e230f819e5401d0219004e8c0affe20447feaf bytes=73
+GRADE_INPUT results/tsplit-match-nom-p3-v3/match_nom_p3.json sha256=84c142f57225230cfdf80f144faaf5404bdf60ac400c1d6271668ac2e9a53e00 bytes=1765
+GRADE_INPUT results/tsplit-match-ph7-v3/match_ph7_p0.csv.gz sha256=0c80dfb91874567f356cc7690c46fd23a05e010215eedc04d91ea923c72c8488 bytes=202
+GRADE_INPUT results/tsplit-match-ph7-v3/match_ph7_p0.json sha256=1ce1aec1d67d989650aa17f1c3adda81351581b66ccc8e76b6ce6459d1e7a0b2 bytes=1374
+GRADE_INPUT results/tsplit-match-pth1-v3/match_pth1_p0.csv.gz sha256=ab13172e038ad9334893fde88f57111ecd6fd71537ae239c902566ed734f15d2 bytes=148
+GRADE_INPUT results/tsplit-match-pth1-v3/match_pth1_p0.json sha256=fc422bad1f5bdccc17e58e555f544da20f881bdbc03a82a118b0ce41bd693357 bytes=1165
+GRADE_GATES G0=PASS FILES=PASS G1=PASS G2=PASS G3=PASS CLOSURE=PASS
+GRADE_SPLIT A_nom=-0.023144 A_ph7=0.138997 Delta=-0.162141 C=-0.034946 S=-0.127195 R_C=0.2155 closure=2.78e-17 C_mass=-0.016411 C_bkg=-0.018535 C_um=0.000000
+GRADE_G1 nom=1.0000 ph7=1.0000 pth1=1.0000
+GRADE_G2 nom_s62=1.0000 ph7_both=1.0000
+GRADE_G3 f_um_nom=0.0000 f_um_ph7=0.0000
+GRADE_H1 ANGULAR (R_C=0.2155)
+GRADE_H1R NOT RESOLVED (p16=-0.0653 p84=0.4836 reps=200 none=0)
+GRADE_INFO pth1_R_C=0.5916 smallest_R_C=0.2122 S_lt380_share=-0.4178 single_lep_ph7=0.0000 single_lep_pth1=0.0000
+GRADE_UM nom not_read=0 edu_dup=0 phys_missing=0 phys_dup=0 no_pair=0 run_equal=40 run_differ=0 run_absent=0
+GRADE_UM ph7 not_read=0 edu_dup=0 phys_missing=0 phys_dup=0 no_pair=0 run_equal=30 run_differ=0 run_absent=0
+GRADE_UM pth1 not_read=0 edu_dup=0 phys_missing=0 phys_dup=0 no_pair=0 run_equal=10 run_differ=0 run_absent=0
+GRADE_DONE s=0
+ok
+test_main_local_parts (test_grade_job.EndToEnd.test_main_local_parts) ... GRADE_INPUT tsplit/tsplit_core.py sha256=5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 bytes=9290
+GRADE_INPUT results/tsplit-keys-v1/keys_summary.json sha256=8d35fd356fa85840452f43a3664d743fd20016a70baa4dfaa9f53d8ac40f02a1 bytes=633
+GRADE_INPUT results/tsplit-keys-v1/keys_T_part0.csv.gz sha256=11a605122547a4ee81bb7da7757e5cef4330b94675546723e348b364767642ec bytes=177
+GRADE_INPUT results/tsplit-keys-v1/keys_T_part1.csv.gz sha256=f7307367c55af58f118d1a3602c484c04e39058ed0e5108863ff9d88c30b2442 bytes=188
+GRADE_INPUT results/tsplit-keys-v1/keys_T_part2.csv.gz sha256=f04a60cd2edf0f91a967e03b3fff58d2b0c5a2f467b3a328ad6e818fdf4c4e8a bytes=163
+GRADE_KEYS_PARTS parts=3 rows=80 text_sha256=9d18d77f0b2c0d591098b7fbdb10a65cbbe203e5052b585eebf4b3b6d38ef108 {"part_rows_match": true, "rows_match": true, "text_sha256_match": true}
+GRADE_INPUT results/tsplit-match-nom-p0-v3/match_nom_p0.csv.gz sha256=84c351af281953585174d1ae1fc0455001ec82ebad2298308b6a2cf1472ba958 bytes=227
+GRADE_INPUT results/tsplit-match-nom-p0-v3/match_nom_p0.json sha256=0e37b0fd1f5742746720dc15c42f81b0ac8fa99d6d3053646e0a1d3f87db1933 bytes=1795
+GRADE_INPUT results/tsplit-match-nom-p1-v3/match_nom_p1.csv.gz sha256=1d46d069605704650eed6f1479e230f819e5401d0219004e8c0affe20447feaf bytes=73
+GRADE_INPUT results/tsplit-match-nom-p1-v3/match_nom_p1.json sha256=9466ab15aa0f5db8fee291d9a8faf5c95e5544eab7bac4ad410a6c838feb4e03 bytes=1795
+GRADE_INPUT results/tsplit-match-nom-p2-v3/match_nom_p2.csv.gz sha256=1d46d069605704650eed6f1479e230f819e5401d0219004e8c0affe20447feaf bytes=73
+GRADE_INPUT results/tsplit-match-nom-p2-v3/match_nom_p2.json sha256=5a84f822d14cbae1c4305a9a8cbfd39e11328573847be535c30baf17701c108b bytes=1765
+GRADE_INPUT results/tsplit-match-nom-p3-v3/match_nom_p3.csv.gz sha256=1d46d069605704650eed6f1479e230f819e5401d0219004e8c0affe20447feaf bytes=73
+GRADE_INPUT results/tsplit-match-nom-p3-v3/match_nom_p3.json sha256=84c142f57225230cfdf80f144faaf5404bdf60ac400c1d6271668ac2e9a53e00 bytes=1765
+GRADE_INPUT results/tsplit-match-ph7-v3/match_ph7_p0.csv.gz sha256=0c80dfb91874567f356cc7690c46fd23a05e010215eedc04d91ea923c72c8488 bytes=202
+GRADE_INPUT results/tsplit-match-ph7-v3/match_ph7_p0.json sha256=1ce1aec1d67d989650aa17f1c3adda81351581b66ccc8e76b6ce6459d1e7a0b2 bytes=1374
+GRADE_INPUT results/tsplit-match-pth1-v3/match_pth1_p0.csv.gz sha256=ab13172e038ad9334893fde88f57111ecd6fd71537ae239c902566ed734f15d2 bytes=148
+GRADE_INPUT results/tsplit-match-pth1-v3/match_pth1_p0.json sha256=fc422bad1f5bdccc17e58e555f544da20f881bdbc03a82a118b0ce41bd693357 bytes=1165
+GRADE_GATES G0=PASS FILES=PASS G1=PASS G2=PASS G3=PASS CLOSURE=PASS
+GRADE_SPLIT A_nom=-0.023144 A_ph7=0.138997 Delta=-0.162141 C=-0.034946 S=-0.127195 R_C=0.2155 closure=2.78e-17 C_mass=-0.016411 C_bkg=-0.018535 C_um=0.000000
+GRADE_G1 nom=1.0000 ph7=1.0000 pth1=1.0000
+GRADE_G2 nom_s62=1.0000 ph7_both=1.0000
+GRADE_G3 f_um_nom=0.0000 f_um_ph7=0.0000
+GRADE_H1 ANGULAR (R_C=0.2155)
+GRADE_H1R NOT RESOLVED (p16=-0.0653 p84=0.4836 reps=200 none=0)
+GRADE_INFO pth1_R_C=0.5916 smallest_R_C=0.2122 S_lt380_share=-0.4178 single_lep_ph7=0.0000 single_lep_pth1=0.0000
+GRADE_UM nom not_read=0 edu_dup=0 phys_missing=0 phys_dup=0 no_pair=0 run_equal=40 run_differ=0 run_absent=0
+GRADE_UM ph7 not_read=0 edu_dup=0 phys_missing=0 phys_dup=0 no_pair=0 run_equal=30 run_differ=0 run_absent=0
+GRADE_UM pth1 not_read=0 edu_dup=0 phys_missing=0 phys_dup=0 no_pair=0 run_equal=10 run_differ=0 run_absent=0
+GRADE_DONE s=0
+ok
+test_main_local_tampered_part_exits_8 (test_grade_job.EndToEnd.test_main_local_tampered_part_exits_8) ... GRADE_INPUT tsplit/tsplit_core.py sha256=5939aded4528a74c4d74f14c2535a4a9cabd9db61fbebe0fe8607a95794e85a0 bytes=9290
+GRADE_INPUT results/tsplit-keys-v1/keys_summary.json sha256=8d35fd356fa85840452f43a3664d743fd20016a70baa4dfaa9f53d8ac40f02a1 bytes=633
+GRADE_INPUT results/tsplit-keys-v1/keys_T_part0.csv.gz sha256=11a605122547a4ee81bb7da7757e5cef4330b94675546723e348b364767642ec bytes=177
+GRADE_INPUT results/tsplit-keys-v1/keys_T_part1.csv.gz sha256=f7307367c55af58f118d1a3602c484c04e39058ed0e5108863ff9d88c30b2442 bytes=188
+GRADE_INPUT results/tsplit-keys-v1/keys_T_part2.csv.gz sha256=d6099fc376eea6a458201c074a8885ce34dcbb4f877bc7ff115de64a6080f590 bytes=169
+GRADE_KEYS_PARTS parts=3 rows=80 text_sha256=9d18d77f0b2c0d591098b7fbdb10a65cbbe203e5052b585eebf4b3b6d38ef108 {"part_rows_match": true, "rows_match": true, "text_sha256_match": false}
+GRADE_FATAL keys parts do not reproduce keys_summary.json
+ok
+test_perfect (test_grade_job.EndToEnd.test_perfect) ... ok
+test_wrong_match_version_fails_files (test_grade_job.EndToEnd.test_wrong_match_version_fails_files) ... ok
+test_default (test_grade_job.Json.test_default) ... ok
+test_numpy_values (test_grade_job.Json.test_numpy_values) ... ok
+test_no_parts_listed (test_grade_job.KeysParts.test_no_parts_listed) ... ok
+test_plan_and_rebuild (test_grade_job.KeysParts.test_plan_and_rebuild) ... ok
+test_plan_rejects (test_grade_job.KeysParts.test_plan_rejects) ... ok
+test_tampered_part_fails_checks (test_grade_job.KeysParts.test_tampered_part_fails_checks) ... ok
+test_keys (test_grade_job.Parse.test_keys) ... ok
+test_keys_bad (test_grade_job.Parse.test_keys_bad) ... ok
+test_match (test_grade_job.Parse.test_match) ... ok
+test_part_dirs (test_grade_job.Parse.test_part_dirs) ... ok
+test_raw_url (test_grade_job.Parse.test_raw_url) ... ok
+test_complete (test_grade_job.Parts.test_complete) ... ok
+test_missing_twice_failed_sha (test_grade_job.Parts.test_missing_twice_failed_sha) ... ok
+test_old_keys_field_not_accepted (test_grade_job.Parts.test_old_keys_field_not_accepted) ... ok
+test_requires_match_job_011 (test_grade_job.Parts.test_requires_match_job_011) ... ok
+test_requires_match_job_013 (test_grade_job.Parts.test_requires_match_job_013) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.161s
+
+OK
