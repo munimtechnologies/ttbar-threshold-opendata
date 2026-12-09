@@ -1,0 +1,76 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "tsplit-grade-cd-v1",
+ "id": "8cea0aea7177",
+ "field": "science",
+ "run": "20261208T141208Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-09T02:16:05.756003+00:00",
+ "finished_at": "2026-12-09T02:22:40.708742+00:00",
+ "duration_seconds": 394,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.0,
+  "timeout_minutes": 200.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q 'numpy==1.26.4'",
+   "exit": 0,
+   "seconds": 5
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python fetch_pinned_cd.py > /out/fetch.txt 2>&1; rc=$?; cat /out/fetch.txt | tail -n 20; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python -m py_compile grade_cd.py test_grade_cd.py grade_job.py && python -m unittest -v test_grade_cd > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED|skipped' /out/tests.txt | head -n 5; if [ $rc -ne 0 ]; then tail -n 60 /out/tests.txt; fi; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && sha256sum fetch_pinned_cd.py grade_cd.py test_grade_cd.py grade_job.py AMENDMENT-0.2.9.md RESULTS-TSPLIT-v0.2.8.md | tee /out/sha256.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 python grade_cd.py --out /out > /out/run.txt 2>&1; rc=$?; grep -E '^CD_|^GRADE_' /out/run.txt | grep -v GRADE_INPUT | cut -c1-900; tail -n 5 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 27
+  }
+ ],
+ "out_files": [
+  "cd_diag.json",
+  "fetch.txt",
+  "grade.txt",
+  "results.json",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt"
+ ],
+ "out_files_total": 7,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-04-cd stdout] 12.9984957576021, \"kept_short_frac\": 0.4752572803538481}\nCD_DIAG pth1 dup_keys=0 identical=0 distinct=0 mult={} excluded_n=0 excluded_w=0.00 w_all=16412.56 k=1.00000 r=0.1232 pairs=37446\nCD_RANDOM pth1 {\"excl_mean_dphi\": null, \"excl_mean_mllbb\": null, \"excl_short_frac\": null, \"kept_mean_dphi\": 1.5991567141661942, \"kept_mean_mllbb\": 213.48259149199026, \"kept_short_frac\": 0.4889150161160626}\nCD_DONE rc=0\nCD_DIAG ph7 dup_keys=12817 identical=0 distinct=12817 mult={\"2\": 8200, \"3\": 3559, \"4\": 896, \"5\": 148, \"6\": 13, \"8\": 1} excluded_n=12879 excluded_w=9900.73 w_all=16978.51 k=2.39885 r=0.1231 pairs=9140\nCD_RANDOM ph7 {\"excl_mean_dphi\": 1.6109498513856604, \"excl_mean_mllbb\": 213.52766805263877, \"excl_short_frac\": 0.4839555152819547, \"kept_mean_dphi\": 1.6185510248935848, \"kept_mean_mllbb\": 212.9984957576021, \"kept_short_frac\": 0.4752572803538481}\nCD_DIAG pth1 dup_keys=0 identical=0 distinct=0 mult={} excluded_n=0 excluded_w=0.00 w_all=16412.56 k=1.00000 r=0.1232 pairs=37446\nCD_RANDOM pth1 {\"excl_mean_dphi\": null, \"excl_mean_mllbb\": null, \"excl_short_frac\": null, \"kept_mean_dphi\": 1.5991567141661942, \"kept_mean_mllbb\": 213.48259149199026, \"kept_short_frac\": 0.4889150161160626}\nCD_DONE rc=0\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261208T141208Z-science\\tsplit-cd)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-tsplit-grade, kept for later jobs)"
+ },
+ "note": ""
+}

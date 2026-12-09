@@ -1,0 +1,17 @@
+test_distinct_repeat_is_excluded_and_rest_scaled (test_grade_cd.Classify.test_distinct_repeat_is_excluded_and_rest_scaled) ... ok
+test_edu_dup_on_distinct_key_is_excluded_not_edu_dup (test_grade_cd.Classify.test_edu_dup_on_distinct_key_is_excluded_not_edu_dup) ... ok
+test_edu_dup_on_single_key_stays_edu_dup (test_grade_cd.Classify.test_edu_dup_on_single_key_stays_edu_dup) ... ok
+test_identical_repeat_collapses_to_match (test_grade_cd.Classify.test_identical_repeat_collapses_to_match) ... ok
+test_no_duplicates_is_identity (test_grade_cd.Classify.test_no_duplicates_is_identity) ... ok
+test_precedence_and_other_reasons (test_grade_cd.Classify.test_precedence_and_other_reasons) ... ok
+test_pass_and_fail (test_grade_cd.G4.test_pass_and_fail) ... ok
+test_install_on_pinned_grade_job (test_grade_cd.Install.test_install_on_pinned_grade_job) ... ok
+test_install_on_stub (test_grade_cd.Install.test_install_on_stub) ... ok
+test_extra_columns (test_grade_cd.ParseKeys.test_extra_columns) ... ok
+test_match_stats_on_collapsed_map (test_grade_cd.Stats.test_match_stats_on_collapsed_map) ... ok
+test_pearson (test_grade_cd.Stats.test_pearson) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.124s
+
+OK
